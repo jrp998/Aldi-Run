@@ -1109,7 +1109,9 @@ function initFirebase(){
     fbUser = u;
     if(u){
       prefs.uid = u.uid;
-      if(!prefs.name) prefs.name = (u.uid===JAY_UID)?"Jay":(u.uid===MONIKA_UID)?"Monika":(u.email||"").split("@")[0];
+      const known = (u.uid===JAY_UID) ? "Jay" : (u.uid===MONIKA_UID) ? "Monika" : "";
+      if(known) prefs.name = known;                                  // a known UID always wins
+      else if(!prefs.name) prefs.name = (u.email||"").split("@")[0];  // unknown device: fall back to email
       savePrefs();
       attachListeners();
       maybeOfferMigration();
@@ -1537,6 +1539,18 @@ function openRecentSheet(name, mem, rawText, mealName){
    In-app alerts (batched; NOT push — see settings note)
 ========================================================= */
 let bannerQueue = [];
+/* Items store whoever added them as a plain string, so anything written before the
+   UIDs were configured carries an email prefix. Resolve by UID where we can. */
+function whoName(rec){
+  if(!rec) return "Someone";
+  if(rec.addedByUid === JAY_UID) return "Jay";
+  if(rec.addedByUid === MONIKA_UID) return "Monika";
+  const n = rec.addedBy || "";
+  if(!n) return "Someone";
+  // tidy an email-ish prefix: "monika.baleska1" -> "Monika"
+  const first = n.split(/[.\-_@]/)[0];
+  return first ? first.charAt(0).toUpperCase() + first.slice(1) : "Someone";
+}
 function onRemoteAdditions(fresh){
   if(!prefs.notif) return;
   const sess = state.session;
@@ -1561,7 +1575,7 @@ function onRemoteAdditions(fresh){
       showBanner("late", "\u26A0\uFE0F Added late: "+lates.map(l=>l.name).join(", ")+" \u2014 you may need to double back.");
     } else {
       buzz(30);
-      showBanner("info", (fresh[0].addedBy||"Someone")+" added "+fresh.length+" item"+(fresh.length===1?"":"s")+" while you\u2019re shopping.");
+      showBanner("info", whoName(fresh[0])+" added "+fresh.length+" item"+(fresh.length===1?"":"s")+" while you\u2019re shopping.");
     }
     saveState();
   } else {
@@ -1569,7 +1583,7 @@ function onRemoteAdditions(fresh){
     const since = fresh.filter(f=>f.addedAt>prefs.lastSeenAdd);
     if(!since.length) return;
     if(now()-(prefs.lastNotifAt||0) > 3600000){
-      const who = since[0].addedBy||"Your other half";
+      const who = whoName(since[0]);
       showBanner("info", who+" added "+since.length+" item"+(since.length===1?"":"s")+" to the list.");
       prefs.lastNotifAt = now(); savePrefs();
       buzz(20);
@@ -1750,7 +1764,9 @@ function renderTotals(){
   const sess = state.session;
   const btn = $("#shopStart");
   if(sess && !sess.finishedAt){
-    btn.textContent = (sess.startedBy===prefs.name?"\u25B6 Resume shop":"\u{1F6D2} "+(sess.startedBy||"Someone")+" is shopping");
+    const starter = sess.startedBy || "";
+    const starterNice = (starter && /[.\-_]/.test(starter)) ? (starter.split(/[.\-_]/)[0].charAt(0).toUpperCase()+starter.split(/[.\-_]/)[0].slice(1)) : starter;
+    btn.textContent = (starter===prefs.name?"\u25B6 Resume shop":"\u{1F6D2} "+(starterNice||"Someone")+" is shopping");
   } else {
     btn.textContent = "\u{1F6D2} Shop";
   }
@@ -3025,7 +3041,7 @@ function toast(msg){
    NOTE: this sw.js is network-first for the app shell and calls skipWaiting() on install,
    so a new version arrives on its own when online — reg.waiting is effectively never set.
    We therefore detect updates by comparing a build stamp against the copy on the server. */
-const AR_BUILD = "2026.07.17-7";
+const AR_BUILD = "2026.07.17-8";
 let swReg = null, swWaiting = null;
 function showUpdateReady(){
   const b = document.getElementById("updBanner");
