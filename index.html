@@ -991,11 +991,13 @@ const FIREBASE_CONFIG = {
   authDomain:        "aldi-run.firebaseapp.com",
   databaseURL:       "https://aldi-run-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId:         "aldi-run",
+  storageBucket:     "aldi-run.firebasestorage.app",
+  messagingSenderId: "70260485314",
   appId:             "1:70260485314:web:833f2ec37f7da9e249df5b",
 };
 const HOUSEHOLD = "jay-monika";
-const JAY_UID    = "PASTE_JAY_UID_AFTER_FIRST_SIGNIN";
-const MONIKA_UID = "PASTE_MONIKA_UID_AFTER_FIRST_SIGNIN";
+const JAY_UID    = "HawUaObG8Qes6Y9esT0MZMWVzcX2";
+const MONIKA_UID = "91uzIbF5cWdpJKILtunv3XRrED12";
 /* Origins allowed to postMessage grocery imports (Plated) */
 const BRIDGE_ORIGINS = [location.origin];
 /* ========================================================= */
@@ -2993,7 +2995,7 @@ function toast(msg){
    NOTE: this sw.js is network-first for the app shell and calls skipWaiting() on install,
    so a new version arrives on its own when online — reg.waiting is effectively never set.
    We therefore detect updates by comparing a build stamp against the copy on the server. */
-const AR_BUILD = "2026.07.17-5";
+const AR_BUILD = "2026.07.17-6";
 let swReg = null, swWaiting = null;
 function showUpdateReady(){
   const b = document.getElementById("updBanner");
