@@ -470,7 +470,7 @@ body.sheet-open .bottom{
   <div class="brandrow">
     <div class="wordmark">ALDI <span>RUN</span></div>
     <div class="headright">
-      <span class="syncpill" id="syncPill">…</span>
+      <span class="syncpill" id="syncPill" title="Tap for sync detail">…</span>
       <div class="subtotal" id="headTotal"></div>
       <button class="gear" id="gearBtn" aria-label="Settings">&#9881;&#65039;</button>
     </div>
@@ -1023,12 +1023,24 @@ function now(){return Date.now();}
 function daysAgo(t){return Math.floor((now()-t)/86400000);}
 function buzz(ms){try{navigator.vibrate && navigator.vibrate(ms);}catch(e){}}
 
+function syncDetail(){
+  const lines = [
+    "Status: " + syncStatus,
+    "Firebase configured: " + (FB_READY ? "yes" : "NO — running local only"),
+    "Signed in: " + (fbUser ? ("yes ("+(prefs.name||prefs.uid||"?")+")") : "NO"),
+    "Connected: " + (fbConnected ? "yes" : "no"),
+    "Household: " + HOUSEHOLD,
+    lastSyncError ? ("Last error: " + lastSyncError) : "No write errors recorded"
+  ];
+  alert("Aldi Run sync\n\n" + lines.join("\n"));
+}
 function setSync(s){
   syncStatus=s;
   const el=$("#syncPill"); if(!el) return;
-  const map={saved:["Saved","#178841"],sync:["Syncing\u2026","#1CBBEE"],off:["Offline","#FF7800"],err:["Sync error","#D50029"],local:["Not signed in","#8FA5CE"],localonly:["Local only","#8FA5CE"]};
+  const map={saved:["Saved","#178841"],ready:["Connected","#1CBBEE"],sync:["Syncing\u2026","#1CBBEE"],off:["Offline","#FF7800"],err:["Sync error","#D50029"],local:["Not signed in","#8FA5CE"],localonly:["Local only","#8FA5CE"]};
   const m=map[s]||map.local;
   el.textContent=m[0]; el.style.background=m[1];
+  if(!el._bound){ el._bound=1; el.style.cursor="pointer"; el.onclick=()=>{ if(FB_READY && !fbUser) openSignIn(); else syncDetail(); }; }
 }
 
 function migrate(st){
@@ -1090,7 +1102,7 @@ function initFirebase(){
   fbDB   = firebase.database();
   fbDB.ref(".info/connected").on("value", s=>{
     fbConnected = !!s.val();
-    if(fbConnected){ setSync(fbUser?"saved":"local"); flushQueue(); }
+    if(fbConnected){ setSync(fbUser?"ready":"local"); flushQueue(); }
     else setSync(fbUser?"off":"local");
   });
   fbAuth.onAuthStateChanged(u=>{
@@ -1102,7 +1114,9 @@ function initFirebase(){
       attachListeners();
       maybeOfferMigration();
       renderAll();
-      setSync("saved");
+      setSync("ready");
+      // prove the round-trip: write a heartbeat and watch it come back
+      verifyWrite();
     } else {
       setSync("local");
       openSignIn();
@@ -1112,9 +1126,25 @@ function initFirebase(){
 /* record-level write with offline queue */
 function fbWrite(path, value){
   if(!FB_READY || !fbUser){ return; }
-  const doSet = ()=> fbDB.ref(hh(path)).set(value).then(()=>setSync("saved")).catch(()=>{ queueOp(path,value); setSync("err"); });
+  const doSet = ()=> fbDB.ref(hh(path)).set(value).then(()=>setSync("saved")).catch(e=>{
+    lastSyncError = (e && (e.code||e.message)) || "unknown";
+    console.error("[AldiRun] write failed for", path, "→", lastSyncError, e);
+    queueOp(path,value); setSync("err");
+  });
   if(!fbConnected){ queueOp(path,value); setSync("off"); }
   else { setSync("sync"); doSet(); }
+}
+let lastSyncError = "";
+function verifyWrite(){
+  if(!FB_READY || !fbUser || !fbDB) return;
+  const ref = fbDB.ref(hh("meta/heartbeat"));
+  ref.set({ by: prefs.uid||"?", at: now() })
+    .then(()=>{ setSync("saved"); })
+    .catch(e=>{
+      lastSyncError = (e && (e.code||e.message)) || "unknown";
+      console.error("[AldiRun] HEARTBEAT write REJECTED →", lastSyncError, e);
+      setSync("err");
+    });
 }
 function queueOp(path,value){
   try{
@@ -2995,7 +3025,7 @@ function toast(msg){
    NOTE: this sw.js is network-first for the app shell and calls skipWaiting() on install,
    so a new version arrives on its own when online — reg.waiting is effectively never set.
    We therefore detect updates by comparing a build stamp against the copy on the server. */
-const AR_BUILD = "2026.07.17-6";
+const AR_BUILD = "2026.07.17-7";
 let swReg = null, swWaiting = null;
 function showUpdateReady(){
   const b = document.getElementById("updBanner");
