@@ -1,5 +1,5 @@
 /* Aldi Run service worker — bump CACHE_VERSION whenever index.html changes */
-const CACHE_VERSION = "aldirun-v20";
+const CACHE_VERSION = "aldirun-v21";
 const APP_SHELL = [
   "./",
   "./index.html",
