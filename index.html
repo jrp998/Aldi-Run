@@ -983,7 +983,7 @@ const DICT = [
 ["Fabric softener","comfort|cuddly","\u{1F9FA}","house",5.0,"A"],
 ["Stain remover","napisan|vanish|prewash","\u{1F9FA}","house",6.0,"A"],
 ["Dishwashing liquid","dish soap|detergent|dish liquid","🧽","house",3.0,"A"],
-["Dishwasher tablets","dishy tablets|finish tablets|dishwasher pods","🍽","house",9.0,"A"],
+["Dishwasher tablets","dishy tablets|finish tablets|dishwasher pods|dishwashing tablets|dishwashing tablet|dishwasher tablet|dish washing tablets|dish washer tablets","🍽","house",9.0,"A"],
 ["Sponges","chux|cleaning cloths","\u{1F9FD}","house",2.5,"A"],
 ["Scourers","scourer|steel wool|scrubbing pads","\u{1F9FD}","house",3.0,"A"],
 ["Dishcloths","dish cloth|wash cloths","\u{1F9FA}","house",3.0,"A"],
@@ -1126,6 +1126,7 @@ const DICT = [
 ["Rice crackers","","\u{1F358}","coffee",3.5,"A"],
 ["Dark chocolate","cooking chocolate","\u{1F36B}","coffee",4,"A"],
 ["Choc milk","","\u{1F95B}","dairy",4,"A"],
+["Kitchen degreaser","degreaser|kitchen degreaser spray|degreasing spray","🧴","house",0,"A"],
 ["Glass cleaner","window cleaner|windex","\u{1FA9F}","house",4,"A"],
 ["Bathroom cleaner","mould spray","\u{1F6C1}","house",5,"A"],
 ["Fly spray","","\u{1FAB0}","house",6,"A"],
@@ -1341,11 +1342,6 @@ function findMatch(q, info){
   q = norm(q); if(!q) return null;
   let exact = ENTRIES.find(e=>norm(e.name)===q || e.aliases.some(a=>norm(a)===q));
   if(exact) return exact;
-  let starts = ENTRIES.find(e=>norm(e.name).startsWith(q) || e.aliases.some(a=>norm(a).startsWith(q)));
-  if(starts) return starts;
-  // word-level: "turkish bread" matches an alias word-set even mid-string
-  let contains = ENTRIES.find(e=>norm(e.name).includes(q) || e.aliases.some(a=>norm(a).includes(q)));
-  if(contains) return contains;
   // reverse containment: query contains a known name/alias ("big turkish bread loaf").
   // BUT only if the leftover words are packaging noise, not a real qualifier —
   // otherwise "coffee filter" wrongly collapses to "coffee". "filter" is meaningful; "big" isn't.
@@ -1354,7 +1350,7 @@ function findMatch(q, info){
   for(const e of ENTRIES){
     for(const cand of [e.name,...e.aliases]){
       const c = norm(cand);
-      if(c.length>=4 && q.includes(c) && c.length>revLen){
+      if(c.length>=4 && (" "+q+" ").includes(" "+c+" ") && c.length>revLen){
         // what's left over once we remove the matched phrase?
         const leftover = q.replace(c, ' ').split(/\s+/).filter(Boolean);
         const allNoise = leftover.every(w => NOISE.test(w));
@@ -1861,15 +1857,14 @@ function addItem(raw, mealName, opts){
   const info = {};
   const m = findMatch(text, info);
   const typed = text.charAt(0).toUpperCase()+text.slice(1);
-  // a qualified variant ("light cream cheese") keeps the shopper's wording but
-  // inherits the matched item's aisle, emoji and price
-  const name = (m && !info.keepName) ? m.name : typed;
+  // Dictionary matches supply metadata only; never replace the shopper's words.
+  const name = typed;
   const qty = opts.qty || parsed.qty || "";
   const mem = getMem(name);
   const pr = bestPrice(name, m?m.price:0);
   const item = {
     id: uid(),
-    name,
+    name, originalInput: raw,
     emoji: m ? m.emoji : "\u{1F6D2}",
     cat: (mem&&mem.cat) ? mem.cat : (m ? m.cat : "other"),
     price: pr.price, priceSrc: pr.src,
@@ -1896,7 +1891,7 @@ function removeItem(id){
 /* recent-purchase check before adding a staple */
 function maybeWarnThenAdd(text, mealName){
   const m = findMatch(text);
-  const name = m ? m.name : (text.trim().charAt(0).toUpperCase()+text.trim().slice(1));
+  const name = text.trim().charAt(0).toUpperCase()+text.trim().slice(1);
   const mem = getMem(name);
   const probe = {name, cat:(mem&&mem.cat)||(m?m.cat:"other")};
   const shelf = shelfFor(probe);
@@ -2540,7 +2535,7 @@ function renderMeals(){
     const addIng = ()=>{
       const v = inp.value.trim(); if(!v) return;
       const m = findMatch(v);
-      meal.ings.push({name:m?m.name:(v.charAt(0).toUpperCase()+v.slice(1)), emoji:m?m.emoji:"\uD83D\uDED2"});
+      meal.ings.push({name:v.charAt(0).toUpperCase()+v.slice(1), emoji:m?m.emoji:"\uD83D\uDED2"});
       meal.updatedAt=now(); inp.value = ""; saveState(); renderMeals();
     };
     card.querySelector(".ingadd button").addEventListener("click", addIng);
@@ -3713,6 +3708,7 @@ const ICON_FOR = {
   "Dishcloths":"dishcloth",
   "Tea towels":"dishcloth",
   "Dishwasher tablets":"dishwashertab",
+  "Kitchen degreaser":"dishliquid",
   "Zip lock bags":"ziplock",
   "Stain remover":"stainremover",
   "Scourers":"sponge",
@@ -3980,7 +3976,7 @@ function toast(msg){
    NOTE: this sw.js is network-first for the app shell and calls skipWaiting() on install,
    so a new version arrives on its own when online — reg.waiting is effectively never set.
    We therefore detect updates by comparing a build stamp against the copy on the server. */
-const AR_BUILD = "2026.07.19-2";
+const AR_BUILD = "2026.12.07-1";
 let swReg = null, swWaiting = null;
 function showUpdateReady(){
   const b = document.getElementById("updBanner");
