@@ -1507,6 +1507,7 @@ function initFirebase(){
   });
   fbAuth.onAuthStateChanged(u=>{
     fbUser = u;
+    if(!u) shoppingItemsReady=false;
     if(u){
       prefs.uid = u.uid;
       const known = (u.uid===JAY_UID) ? "Jay" : (u.uid===MONIKA_UID) ? "Monika" : "";
@@ -1629,6 +1630,7 @@ function attachListeners(){
     state = migrate(state);
     if(fresh.length) onRemoteAdditions(fresh);
     cacheLocal(); renderAll();
+    shoppingItemsReady=true;processShoppingHandoff();
   });
   fbDB.ref(hh("meals")).on("value", s=>{
     reconcileList(state.meals, s.val());
@@ -3976,7 +3978,7 @@ function toast(msg){
    NOTE: this sw.js is network-first for the app shell and calls skipWaiting() on install,
    so a new version arrives on its own when online — reg.waiting is effectively never set.
    We therefore detect updates by comparing a build stamp against the copy on the server. */
-const AR_BUILD = "2026.12.07-1";
+const AR_BUILD = "2026.12.19-1";
 let swReg = null, swWaiting = null;
 function showUpdateReady(){
   const b = document.getElementById("updBanner");
@@ -4010,8 +4012,46 @@ if("serviceWorker" in navigator && location.protocol==="https:"){
   });
 }
 
+/* A narrow, one-shot shopping link. Product only; never read another app's data.
+   Untrusted or missing referrers require confirmation inside ALDI Run. */
+let shoppingHandoff=null,shoppingItemsReady=false,shoppingPromptOpen=false;
+function readShoppingHandoff(firstLoad=false){
+  if(location.hash!=="#add=tampons"||shoppingHandoff)return;
+  let trusted=false;
+  if(firstLoad){try{trusted=new URL(document.referrer).origin==="https://starting-monday.jay-perry.workers.dev"}catch(e){}}
+  shoppingHandoff={item:"Tampons",trusted};
+  if(!fbUser||!shoppingItemsReady){toast("Sign in or connect to finish adding Tampons");return;}
+  processShoppingHandoff();
+}
+function clearShoppingHandoff(){
+  shoppingHandoff=null;shoppingPromptOpen=false;
+  if(location.hash==="#add=tampons")history.replaceState(history.state,"",location.pathname+location.search);
+}
+function applyShoppingHandoff(){
+  if(!shoppingHandoff||!fbUser||!shoppingItemsReady)return;
+  const name=shoppingHandoff.item;
+  const before=liveItems().find(i=>norm(i.name)===norm(name)&&!i.checked);
+  if(before){clearShoppingHandoff();switchTab("list");renderAll();toast(name+" is already on your list");return}
+  const item=addItem(name,"",{});
+  if(!item)return;
+  // Write only the new item; don't flush other collections during initial sync.
+  state.rev=(state.rev||0)+1;lastEditAt=now();cacheLocal();
+  lastSnap.items[item.id]=snapKey(item);fbWrite("items/"+item.id,item);
+  clearShoppingHandoff();switchTab("list");renderAll();toast(name+" added to your list");
+}
+function processShoppingHandoff(){
+  if(!shoppingHandoff||!fbUser||!shoppingItemsReady||shoppingPromptOpen)return;
+  if(shoppingHandoff.trusted){applyShoppingHandoff();return}
+  shoppingPromptOpen=true;
+  openSheetHtml('<div class="sheethead"><div class="emo">🛒</div><h3>Add Tampons?</h3></div><p>Add this item to your ALDI Run shopping list.</p><div class="rowbtns"><button id="shoppingAdd">Add Tampons</button><button id="shoppingCancel">Cancel</button></div>');
+  $("#shoppingAdd").onclick=()=>{closeSheetPlain();applyShoppingHandoff()};
+  $("#shoppingCancel").onclick=()=>{closeSheetPlain();clearShoppingHandoff()};
+}
+window.addEventListener("hashchange",()=>readShoppingHandoff(false));
+
 (async function init(){
   await loadAll();
+  readShoppingHandoff(true);
   // guard against a stuck scroll-lock from an interrupted shop session
   if(!state.session || state.session.finishedAt){ document.body.style.overflow=""; }
   setSync(syncStatus);
