@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071d50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ALDI Run МК">
+<link rel="icon" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>ALDI Run – Македонски</title>
+<style>
+:root{color-scheme:light;--navy:#071d50;--ink:#112344;--sub:#475974;--paper:#f2f5fa;--line:#d8e1ed;--blue:#0754a9;--pale:#e7f3ff;--yellow:#ffd746;--orange:#ff8a24;--red:#d63838}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button,a,input,select{touch-action:manipulation}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #197dd9;outline-offset:3px}
+button:disabled{cursor:default}
+button:focus:not(:focus-visible){outline:none}
+.wrap{width:min(100%,43rem);margin-inline:auto;padding-inline:clamp(.75rem,4vw,1.25rem)}
+header{background:var(--navy);color:white;padding-top:env(safe-area-inset-top)}
+.brand{min-height:4.75rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.brandname{font-size:clamp(1.55rem,7vw,2.05rem);font-weight:850;letter-spacing:-.055em;white-space:nowrap}
+.brandname strong{color:#83ddff}
+.brandname small{display:inline-block;margin-left:.52rem;padding:.14rem .33rem;border:1px solid #647797;border-radius:.32rem;vertical-align:.32em;font-size:.66rem;letter-spacing:.035em;color:white}
+.english{display:flex;align-items:center;justify-content:center;gap:.43rem;min-height:2.75rem;padding:0 .58rem;border:1px solid #637397;border-radius:.65rem;color:white;background:transparent;font-size:.82rem;font-weight:650}
+.english[aria-pressed=true]{background:#e6f2ff;color:var(--navy);border-color:#e6f2ff}
+.en-badge{border:1px solid currentColor;border-radius:.25rem;padding:0 .21rem;font-size:.65rem;line-height:1.28rem}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;padding-bottom:.7rem}
+nav button{min-height:3rem;padding:.32rem .12rem;border:1px solid transparent;border-radius:.64rem;background:#172f60;color:#e6edff;font-size:clamp(.81rem,3.6vw,.95rem);font-weight:750}
+nav button[aria-current]{color:var(--navy);background:var(--yellow)}
+.ribbons{height:4px;background:linear-gradient(90deg,#26c6f2 0 25%,#458ade 25% 50%,var(--orange) 50% 75%,var(--yellow) 75%)}
+main{padding-block:1.35rem max(2rem,env(safe-area-inset-bottom))}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:.55rem;margin-bottom:.9rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.6rem,6.6vw,2.12rem);font-weight:850;line-height:1.13;letter-spacing:-.035em}
+h2{font-size:1.14rem}
+h3{font-size:1rem}
+.count{background:#e3edf9;color:#284567;padding:.32rem .65rem;border-radius:1rem;font-size:.85rem;font-weight:750;white-space:nowrap}
+.composer,.aisle-search{background:white;border:1px solid var(--line);border-radius:.92rem;padding:.8rem;box-shadow:0 2px 4px #19356709}
+.composer{margin-bottom:1.25rem}
+label.field{display:block;margin-bottom:.38rem;font-size:.87rem;font-weight:700;color:var(--sub)}
+.input-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem}
+input[type=text],input[type=number],select{min-width:0;width:100%;min-height:3rem;border:1px solid #9caec6;border-radius:.58rem;background:#fff;color:var(--ink);padding:.5rem .62rem}
+input::placeholder{color:#63748a;opacity:1}
+.action,.pad-toggle,.secondary,.danger{min-height:2.85rem;border:0;border-radius:.55rem;font-weight:750;padding:.47rem .68rem}
+.action{color:white;background:var(--blue)}
+.action:disabled{background:#e2e9f3;color:#636f7d}
+.pad-toggle{color:#123968;background:#e8f1fc;font-size:.89rem}
+.pad-toggle[aria-expanded=true]{color:white;background:#17477f}
+.secondary{color:#123968;background:#e8f1fc}
+.danger{background:#faeaea;color:#972727}
+.keypad{margin-top:.62rem;padding:.44rem .22rem;background:#eaf0f9;border-radius:.67rem}
+.key-row{display:grid;gap:.2rem;margin:.24rem 0}
+.key-row.letters{grid-template-columns:repeat(var(--keys),minmax(0,1fr))}
+.key-row.controls{grid-template-columns:3rem minmax(4rem,1fr) 2.7rem auto}
+.key-row button{padding:0;min-height:2.65rem;color:#172b53;background:white;border:1px solid #c4d0e0;border-radius:.34rem;font-weight:770;font-size:1.04rem;box-shadow:0 1px 1px #19356712}
+.key-row.controls button{padding-inline:.25rem;font-size:.85rem}
+.key-row .key-action{background:#d3e1f3}
+.results{display:grid;gap:.12rem;margin-top:.4rem}
+.results button{display:flex;align-items:center;gap:.6rem;text-align:left;min-height:2.95rem;padding:.35rem .32rem;color:var(--ink);background:white;border:0;border-bottom:1px solid #e5ecf5}
+.results button:last-child{border-bottom:0}
+.results button:focus-visible{outline-offset:-2px}
+.results .symbol{font-size:1.22rem;width:1.65rem;text-align:center;flex:none}
+.results .names{flex:1;min-width:0}
+.results .result-cat{font-size:.74rem;color:var(--sub);font-weight:500;display:block}
+.results .result-add{flex:none;font-size:1.25rem;color:var(--blue);padding:.18rem}
+.names{font-weight:710;overflow-wrap:anywhere}
+.en-name{display:block;color:var(--sub);font-size:.79rem;font-weight:500;line-height:1.28;margin-top:.18rem}
+.empty{padding:1.5rem 1rem;text-align:center;border:1px dashed #a8b9d2;border-radius:1rem;background:#f8fbff}
+.empty-graphic{font-size:2.2rem;margin-bottom:.45rem}
+.empty p{color:var(--sub);font-size:.93rem;margin-top:.35rem}
+.shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:.37rem;margin-top:.9rem}
+.shortcuts button{min-height:2.75rem;border:1px solid #c4d4e8;border-radius:.55rem;padding:.36rem .62rem;background:white;color:var(--ink);font-weight:660}
+.list-group{margin-top:.9rem;border:1px solid var(--line);background:#fff;border-radius:.8rem;overflow:hidden}
+.group-title{padding:.43rem .72rem;background:#e5eef9;color:#173963;font-size:.88rem;font-weight:800}
+.group-title span{margin-right:.36rem}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 2.8rem;align-items:center;min-height:3.4rem;padding-inline:.15rem .22rem}
+.item+.item{border-top:1px solid #e5ecf5}
+.check{display:flex;align-items:center;gap:.65rem;text-align:left;min-height:3.3rem;padding:.4rem .5rem;border:0;background:transparent;color:var(--ink)}
+.check:focus-visible,.edit:focus-visible{outline-offset:-2px}
+.box{display:grid;place-items:center;flex:none;width:1.45rem;height:1.45rem;border:1.5px solid #8a9eb9;border-radius:.39rem;color:transparent;background:white;font-weight:850}
+.check[aria-checked=true] .box{background:#16734e;border-color:#16734e;color:white}
+.item.is-done .names{color:#535f72;text-decoration:line-through}
+.item .quantity{margin-left:.35rem;color:#475974;font-size:.78rem;white-space:nowrap;text-decoration:none;display:inline-block}
+.edit{min-width:2.75rem;min-height:2.75rem;border:0;border-radius:.45rem;background:transparent;color:var(--blue);font-size:1.2rem;line-height:1;padding:0}
+.list-actions{display:flex;justify-content:flex-end;margin-top:.55rem}
+.list-actions button{background:transparent;border:0;min-height:2.75rem;padding:.3rem .53rem;color:var(--blue);font-weight:700}
+.aisle-search{margin-bottom:.8rem}
+.aisle-search .input-row{grid-template-columns:minmax(0,1fr) auto}
+.aisle-intro{color:var(--sub);font-size:.9rem;margin:.3rem 0 .85rem}
+.aisle{margin-bottom:.55rem;border:1px solid #c4d4e8;border-radius:.75rem;background:white;overflow:hidden}
+.aisle summary{cursor:pointer;display:flex;align-items:center;gap:.53rem;min-height:3.44rem;padding:.54rem .72rem;background:#e7f0fc;color:#123662;font-size:.95rem;font-weight:800;list-style:none}
+.aisle summary::-webkit-details-marker{display:none}
+.aisle summary::after{margin-left:auto;content:"⌄";font-size:1.2rem;color:#214f7e}
+.aisle[open] summary::after{content:"⌃"}
+.aisle summary:focus-visible{outline-offset:-4px}
+.aisle-emoji{font-size:1.24rem}
+.aisle-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;padding:.52rem}
+.product{position:relative;display:flex;flex-direction:column;gap:.18rem;align-items:center;justify-content:flex-start;min-width:0;min-height:6rem;padding:.41rem .15rem .48rem;background:#f6f9fd;border:1px solid #dce6f1;border-radius:.55rem;color:var(--ink);text-align:center}
+.product[aria-disabled=true]{background:#edf7f1;border-color:#a5d1ba}
+.product .names{font-size:.81rem;line-height:1.22}
+.product .en-name{font-size:.71rem}
+.product-icon{height:2.55rem;display:grid;place-items:center;font-size:1.65rem;line-height:1}
+.product-icon svg{width:2.73rem;height:2.73rem}
+.product .selected{position:absolute;top:.18rem;right:.2rem;background:#16734e;color:white;border-radius:50%;width:1.04rem;height:1.04rem;line-height:1.04rem;font-size:.66rem;font-weight:800}
+.special-hero{min-height:8.8rem;display:flex;align-items:center;gap:1rem;padding:1.25rem;border-radius:1rem;background:var(--navy);color:white;border-bottom:4px solid var(--orange);margin-bottom:.85rem}
+.special-hero p{color:#cfe0fc;margin-top:.27rem}
+.special-hero .visual{display:grid;place-items:center;width:3.8rem;height:3.8rem;background:#233e6c;border-radius:.8rem;font-size:2rem;flex:none}
+.special-link{min-height:4.5rem;display:flex;align-items:center;gap:.8rem;margin-top:.55rem;padding:.7rem .83rem;border:1px solid var(--line);border-radius:.7rem;background:white;text-decoration:none;color:var(--ink)}
+.special-link strong{display:block}
+.special-link small{color:var(--sub);font-size:.82rem}
+.special-link .arrow{margin-left:auto;color:var(--blue);font-size:1.35rem;font-weight:800}
+dialog{width:min(calc(100% - 1.5rem),26rem);max-height:calc(100% - 1.5rem);padding:1rem;border:1px solid #acc0d9;border-radius:1rem;color:var(--ink)}
+dialog::backdrop{background:#081a46a8}
+dialog h2{margin-bottom:.72rem}
+dialog .field{margin-top:.64rem}
+.dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.42rem;margin-top:1rem}
+.dialog-actions .danger{margin-right:auto}
+.toast{position:fixed;z-index:3;bottom:max(.65rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;align-items:center;gap:.45rem;width:min(calc(100% - 1.25rem),30rem);min-height:3.2rem;padding:.35rem .5rem .35rem .75rem;border-radius:.65rem;background:var(--navy);color:white;box-shadow:0 4px 14px #061b4f44}
+.toast button{min-height:2.55rem;border:0;border-radius:.38rem;padding:0 .54rem;background:var(--yellow);color:var(--navy);font-weight:750}
+.storage-warning{margin-bottom:.65rem;padding:.5rem .65rem;border-radius:.5rem;background:#fff0d8;color:#653e0c;font-weight:700}
+@media(min-width:40rem){.aisle-products{grid-template-columns:repeat(4,minmax(0,1fr))}.product .names{font-size:.91rem}.key-row button{min-height:2.9rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <div class="brandname"><span lang="en">ALDI <strong>Run</strong></span><small>МК</small></div>
+    <button class="english" id="english" type="button" aria-label="Прикажи ги и англиските имиња" aria-pressed="false"><span class="en-badge" aria-hidden="true">EN</span> Англиски</button>
+  </div>
+  <nav class="wrap" aria-label="Главно мени">
+    <button type="button" data-view="list" aria-current="page">Список</button>
+    <button type="button" data-view="aisles">Оддели</button>
+    <button type="button" data-view="specials">Каталози</button>
+  </nav>
+  <div class="ribbons" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+  <p id="storageWarning" class="storage-warning" role="status" hidden>Списокот не може да се зачува во овој прелистувач.</p>
+  <section id="listView">
+    <div class="panel-title"><h1 tabindex="-1">Мојот список</h1><span id="remaining" class="count" aria-live="polite" hidden></span></div>
+    <form class="composer" id="addForm">
+      <label class="field" for="itemInput">Што да купам?</label>
+      <div class="input-row">
+        <input type="text" id="itemInput" placeholder="Пр. млеко" maxlength="100" autocomplete="off" autocapitalize="none" enterkeyhint="go">
+        <button type="button" class="pad-toggle" id="listPadToggle" aria-expanded="false" aria-controls="listPad" aria-label="Македонска тастатура">АБВ</button>
+        <button type="submit" class="action" id="addButton" disabled>Додај</button>
+      </div>
+      <div class="keypad" id="listPad" hidden></div>
+      <div class="results" id="suggestions"></div>
+    </form>
+    <div id="shoppingList"></div>
+    <div class="list-actions" id="listActions" hidden><button id="clearChecked" type="button">Тргни ги купените</button></div>
+  </section>
+  <section id="aislesView" hidden>
+    <div class="panel-title"><h1 tabindex="-1">Оддели во продавницата</h1></div>
+    <div class="aisle-search">
+      <label class="field" for="aisleInput">Најди производ</label>
+      <div class="input-row">
+        <input type="text" id="aisleInput" placeholder="Пр. домати" maxlength="100" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="pad-toggle" id="aislePadToggle" aria-expanded="false" aria-controls="aislePad" aria-label="Македонска тастатура">АБВ</button>
+      </div>
+      <div class="keypad" id="aislePad" hidden></div>
+    </div>
+    <p class="aisle-intro" id="aisleIntro">Отвори оддел и допри производ за да го додадеш.</p>
+    <div id="aisleList"></div>
+  </section>
+  <section id="specialsView" hidden>
+    <div class="panel-title"><h1 tabindex="-1">Каталози</h1></div>
+    <div class="special-hero">
+      <div class="visual" aria-hidden="true">🛍️</div>
+      <div><h2>Специјални понуди</h2><p>Каталозите на ALDI Australia се на англиски.</p></div>
+    </div>
+    <a class="special-link" href="https://catalogues.aldi.com.au/" target="_blank" rel="noopener noreferrer">
+      <span><strong>Разгледај ги каталозите</strong><small>Избери продавница за да ги видиш каталозите за твоето место.</small></span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="special-link" href="https://www.aldi.com.au/special-buys" target="_blank" rel="noopener noreferrer">
+      <span><strong>Неделни специјални понуди</strong><small>Понуди за среда и сабота.</small></span><span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form id="editForm">
+    <h2 id="editorTitle">Уреди производ</h2>
+    <div id="editProduct" class="names" hidden></div>
+    <div id="editNameGroup">
+      <label for="editName" class="field">Име на производот</label>
+      <div class="input-row" style="grid-template-columns:minmax(0,1fr) auto">
+        <input type="text" id="editName" maxlength="100" autocomplete="off">
+        <button type="button" class="pad-toggle" id="editPadToggle" aria-expanded="false" aria-controls="editPad" aria-label="Македонска тастатура">АБВ</button>
+      </div>
+      <div class="keypad" id="editPad" hidden></div>
+    </div>
+    <label for="editCategory" class="field">Оддел</label>
+    <select id="editCategory"></select>
+    <label for="editQuantity" class="field">Количина</label>
+    <input type="number" id="editQuantity" min="1" max="999" step="1" inputmode="numeric">
+    <div class="dialog-actions">
+      <button type="button" id="deleteItem" class="danger">Избриши</button>
+      <button type="button" id="cancelEdit" class="secondary">Откажи</button>
+      <button type="submit" id="saveItem" class="action">Зачувај</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" hidden><span id="toastText" role="status"></span><button type="button" id="undo" hidden>Врати</button></div>
+<svg id="arIcons" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+
+
+
+
+<g id="ic_chippacket"><path d="M28 30h44v50a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="#E8A93C" stroke="#B07914" stroke-width="3"/><path d="M28 30l6-8h32l6 8z" fill="#F2C94C" stroke="#B07914" stroke-width="3"/><ellipse cx="50" cy="58" rx="16" ry="12" fill="#FBEBB4"/><g fill="#D9A03C"><ellipse cx="45" cy="55" rx="5" ry="3.5" transform="rotate(-20 45 55)"/><ellipse cx="55" cy="60" rx="5" ry="3.5" transform="rotate(15 55 60)"/></g></g>
+<g id="ic_zucchini"><g transform="rotate(-30 50 54)"><rect x="24" y="42" width="54" height="24" rx="12" fill="#4E7E2A" stroke="#33591A" stroke-width="3"/><g fill="#6B9C3C" opacity=".7"><ellipse cx="40" cy="50" rx="8" ry="3"/><ellipse cx="58" cy="56" rx="8" ry="3"/></g><rect x="20" y="49" width="8" height="10" rx="3" fill="#8FB45C"/></g></g>
+<g id="ic_popcorn"><path d="M32 48h36l-4 34a5 5 0 0 1-5 4H41a5 5 0 0 1-5-4z" fill="#F2F6FA" stroke="#93A8C0" stroke-width="3"/><g stroke="#C4432F" stroke-width="6"><path d="M40 50v34M50 50v36M60 50v34"/></g><path d="M32 48h36l-4 34a5 5 0 0 1-5 4H41a5 5 0 0 1-5-4z" fill="none" stroke="#93A8C0" stroke-width="3"/><g fill="#FBF4DE" stroke="#DDD2B0" stroke-width="2"><circle cx="38" cy="40" r="8"/><circle cx="52" cy="34" r="9"/><circle cx="64" cy="42" r="8"/></g></g>
+<g id="ic_nuts"><g fill="#B08A54" stroke="#7E5F30" stroke-width="2.5"><ellipse cx="38" cy="50" rx="11" ry="9" transform="rotate(-20 38 50)"/><ellipse cx="60" cy="46" rx="11" ry="9" transform="rotate(18 60 46)"/><ellipse cx="44" cy="68" rx="11" ry="9" transform="rotate(10 44 68)"/><ellipse cx="64" cy="66" rx="11" ry="9" transform="rotate(-14 64 66)"/></g><g stroke="#8E6A38" stroke-width="2"><path d="M32 48l12 4M54 44l12 4M38 66l12 4"/></g></g>
+<g id="ic_olives"><g fill="#5E6B2A" stroke="#3D4718" stroke-width="2.5"><ellipse cx="38" cy="52" rx="12" ry="15" transform="rotate(-12 38 52)"/><ellipse cx="60" cy="60" rx="12" ry="15" transform="rotate(14 60 60)"/></g><ellipse cx="38" cy="50" rx="4" ry="6" fill="#C4432F"/><ellipse cx="60" cy="58" rx="4" ry="6" fill="#C4432F"/></g>
+<g id="ic_pesto"><path d="M32 42h36v40a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#EDF3F9" stroke="#93A8C0" stroke-width="3"/><rect x="29" y="30" width="42" height="14" rx="4" fill="#5E8C2E"/><path d="M36 54h28v26H36z" fill="#6B9C3C"/><g fill="#8FC15A"><circle cx="44" cy="62" r="3"/><circle cx="56" cy="68" r="3"/></g></g>
+<g id="ic_energydrink"><path d="M36 30h28v46a10 10 0 0 1-10 10H46a10 10 0 0 1-10-10z" fill="#3D3D3D" stroke="#1F1F1F" stroke-width="3"/><ellipse cx="50" cy="30" rx="14" ry="5" fill="#8E9CAE" stroke="#1F1F1F" stroke-width="2.5"/><path d="M52 44l-8 16h8l-4 12 12-18h-8z" fill="#C9F03C"/></g>
+
+<g id="ic_meatballs"><circle cx="36" cy="60" r="14" fill="#8E4A2E" stroke="#5E2C16" stroke-width="2.5"/><circle cx="62" cy="54" r="14" fill="#9B5433" stroke="#5E2C16" stroke-width="2.5"/><circle cx="50" cy="74" r="12" fill="#7E3F26" stroke="#5E2C16" stroke-width="2.5"/><g fill="#B0714C" opacity=".5"><circle cx="31" cy="55" r="4"/><circle cx="57" cy="49" r="4"/></g></g>
+<g id="ic_dicedbeef"><g fill="#A5432F" stroke="#6E2617" stroke-width="2.5"><rect x="26" y="42" width="20" height="18" rx="4" transform="rotate(-12 36 51)"/><rect x="52" y="38" width="20" height="18" rx="4" transform="rotate(14 62 47)"/><rect x="34" y="62" width="20" height="18" rx="4" transform="rotate(8 44 71)"/><rect x="58" y="60" width="20" height="18" rx="4" transform="rotate(-16 68 69)"/></g><g fill="#C4674F" opacity=".55"><rect x="31" y="46" width="8" height="5" rx="2"/><rect x="57" y="42" width="8" height="5" rx="2"/></g></g>
+<g id="ic_cornedbeef"><g transform="rotate(-8 50 56)"><rect x="22" y="40" width="56" height="32" rx="8" fill="#B34A3C" stroke="#7E2A20" stroke-width="3"/><path d="M22 52h56M22 62h56" stroke="#C96A5A" stroke-width="3"/></g><g fill="#E8A99C" opacity=".6"><circle cx="38" cy="48" r="3"/><circle cx="60" cy="60" r="3"/></g></g>
+<g id="ic_lambleg"><path d="M64 22c10 2 14 12 10 22-3 9-12 14-19 20L36 80c-6 5-14 4-18-2s-3-13 3-17l18-15c7-6 12-16 20-20 2-1 4-3 5-4z" fill="#B4553F" stroke="#7E2E1E" stroke-width="3"/><path d="M28 66l-10 9" stroke="#F0E6D2" stroke-width="10" stroke-linecap="round"/><path d="M28 66l-10 9" stroke="#CFC0A2" stroke-width="3" stroke-linecap="round"/><path d="M52 38c6-3 12-2 15 2" fill="none" stroke="#D0836E" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_chop"><path d="M30 34c14-6 34-4 42 6 6 8 4 20-4 26-10 8-28 8-38 0-8-6-10-24 0-32z" fill="#C4553E" stroke="#8E3524" stroke-width="3"/><ellipse cx="52" cy="52" rx="11" ry="9" fill="#E8A99C"/><path d="M30 72c8 6 30 6 38 0l4 12c-14 6-32 6-46 0z" fill="#F0E6D2" stroke="#C9B99A" stroke-width="2.5"/></g>
+<g id="ic_patties"><g><ellipse cx="50" cy="62" rx="27" ry="11" fill="#8E4A2E" stroke="#5E2C16" stroke-width="3"/><ellipse cx="50" cy="50" rx="27" ry="11" fill="#A5563A" stroke="#5E2C16" stroke-width="3"/><ellipse cx="50" cy="38" rx="27" ry="11" fill="#B4603F" stroke="#5E2C16" stroke-width="3"/></g><g fill="#C97F5E" opacity=".5"><circle cx="42" cy="36" r="3"/><circle cx="58" cy="39" r="3"/></g></g>
+<g id="ic_roastchook"><ellipse cx="50" cy="56" rx="27" ry="22" fill="#D9A04A" stroke="#A56F22" stroke-width="3"/><path d="M30 46c8-8 32-8 40 0" fill="none" stroke="#F0C888" stroke-width="4" stroke-linecap="round"/><g fill="#F0E6D2" stroke="#C9B99A" stroke-width="2"><path d="M26 70c-5-2-9 0-9 4s4 5 8 3"/><path d="M74 70c5-2 9 0 9 4s-4 5-8 3"/></g><circle cx="42" cy="54" r="2.5" fill="#B0770F" opacity=".5"/><circle cx="58" cy="58" r="2.5" fill="#B0770F" opacity=".5"/></g>
+<g id="ic_salmonfillet"><g transform="rotate(-14 50 54)"><path d="M20 44c10-7 44-7 54 4 5 5 3 12-5 16-13 7-38 6-49-2-4-3-4-13 0-18z" fill="#EE8F6B" stroke="#C25B3A" stroke-width="3"/><g stroke="#F8C6B0" stroke-width="3.5"><path d="M26 46c11-4 32-4 41 3M25 54c11-3 32-3 41 4"/></g></g><path d="M22 40c-4-6-2-12 2-14 3 4 4 10 2 14z" fill="#C25B3A"/></g>
+<g id="ic_hamslices"><g transform="rotate(-10 50 56)"><ellipse cx="50" cy="60" rx="28" ry="16" fill="#E88A94" stroke="#B4515E" stroke-width="3"/><ellipse cx="50" cy="52" rx="28" ry="16" fill="#F09AA4" stroke="#B4515E" stroke-width="3"/><ellipse cx="50" cy="44" rx="28" ry="16" fill="#F5A8B0" stroke="#B4515E" stroke-width="3"/></g><g fill="#FBD5D9" opacity=".7"><ellipse cx="42" cy="40" rx="6" ry="3"/><ellipse cx="60" cy="46" rx="5" ry="3"/></g></g>
+<g id="ic_freshpasta"><ellipse cx="50" cy="58" rx="28" ry="20" fill="#F0DFA8" stroke="#C2A353" stroke-width="3"/><g fill="none" stroke="#E0C77C" stroke-width="4" stroke-linecap="round"><path d="M28 54c10-8 24-8 34 0M26 62c12-8 30-8 42 0M32 70c10-6 22-6 32 0"/></g><ellipse cx="50" cy="42" rx="18" ry="6" fill="#F7EBC8"/></g>
+<g id="ic_tofu"><g transform="rotate(-6 50 56)"><rect x="26" y="38" width="48" height="34" rx="5" fill="#F7F2E0" stroke="#C9BC98" stroke-width="3"/><path d="M50 38v34M26 55h48" stroke="#DDD2B0" stroke-width="2.5"/></g><g fill="#E6DCC0" opacity=".8"><rect x="30" y="42" width="14" height="10" rx="2"/></g></g>
+<g id="ic_dipstub"><path d="M28 44h44l-2 36a7 7 0 0 1-7 6H37a7 7 0 0 1-7-6z" fill="#FBFCFE" stroke="#8FA0B5" stroke-width="3"/><rect x="24" y="34" width="52" height="13" rx="4" fill="#7FA84A" stroke="#5A7E2E" stroke-width="2.5"/><rect x="35" y="56" width="30" height="18" rx="3" fill="#EDF4E2"/><g fill="#8FB45C"><circle cx="44" cy="64" r="3"/><circle cx="56" cy="67" r="3"/></g></g>
+<g id="ic_muesli"><path d="M26 44h48l-5 38a6 6 0 0 1-6 5H37a6 6 0 0 1-6-5z" fill="#D9BE8A" stroke="#A88B52" stroke-width="3"/><rect x="22" y="34" width="56" height="12" rx="4" fill="#A88B52"/><g fill="#8E6A38"><circle cx="40" cy="58" r="3"/><circle cx="54" cy="62" r="3"/><circle cx="62" cy="56" r="2.5"/><circle cx="46" cy="70" r="2.5"/></g><g fill="#C4432F"><circle cx="58" cy="70" r="2.5"/><circle cx="36" cy="66" r="2.5"/></g></g>
+<g id="ic_snackbar"><g transform="rotate(-12 50 54)"><rect x="20" y="42" width="60" height="22" rx="5" fill="#B08A54" stroke="#7E5F30" stroke-width="3"/><g fill="#8E6A38"><circle cx="34" cy="50" r="2.5"/><circle cx="48" cy="55" r="2.5"/><circle cx="62" cy="49" r="2.5"/><circle cx="40" cy="58" r="2"/><circle cx="68" cy="57" r="2"/></g></g></g>
+<g id="ic_milotin"><path d="M32 34h36v48a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#3D7A2E" stroke="#255019" stroke-width="3"/><ellipse cx="50" cy="34" rx="18" ry="6" fill="#4E9639" stroke="#255019" stroke-width="2.5"/><rect x="37" y="50" width="26" height="20" rx="3" fill="#F2C94C"/><path d="M42 60h16" stroke="#3D7A2E" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="ic_tinnedfish"><ellipse cx="50" cy="46" rx="30" ry="12" fill="#DDE4EC" stroke="#8593A6" stroke-width="3"/><path d="M20 46v16c0 7 13 12 30 12s30-5 30-12V46" fill="#C6CFDA" stroke="#8593A6" stroke-width="3"/><path d="M34 44c6-4 12-4 16 0-4 4-10 4-16 0z" fill="#7E8DA0"/><circle cx="66" cy="42" r="5" fill="none" stroke="#8593A6" stroke-width="3"/></g>
+<g id="ic_saucejar"><path d="M32 40h36v42a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#C4432F" stroke="#8E2A1A" stroke-width="3"/><rect x="29" y="28" width="42" height="14" rx="4" fill="#7E2418"/><rect x="38" y="54" width="24" height="20" rx="3" fill="#F0D8CE"/></g>
+<g id="ic_squeezebottle"><path d="M38 44h24a5 5 0 0 1 5 5v33a5 5 0 0 1-5 5H38a5 5 0 0 1-5-5V49a5 5 0 0 1 5-5z" fill="#F2EDD8" stroke="#B7A87F" stroke-width="3"/><path d="M44 44V30h12v14" fill="none" stroke="#B7A87F" stroke-width="3"/><path d="M45 22h10l-2 8h-6z" fill="#B7A87F"/><rect x="37" y="58" width="26" height="16" rx="3" fill="#FBF7E8"/></g>
+<g id="ic_oilbottle"><path d="M40 44h20a7 7 0 0 1 7 7v32a5 5 0 0 1-5 5H38a5 5 0 0 1-5-5V51a7 7 0 0 1 7-7z" fill="#D9C96B" stroke="#8E8130" stroke-width="3"/><path d="M46 44V26h8v18" fill="none" stroke="#8E8130" stroke-width="3"/><rect x="44" y="16" width="12" height="11" rx="3" fill="#8E8130"/><rect x="37" y="58" width="26" height="16" rx="3" fill="#F5F0D2"/></g>
+<g id="ic_syrupbottle"><path d="M38 42h24a6 6 0 0 1 6 6v34a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5V48a6 6 0 0 1 6-6z" fill="#A56A28" stroke="#6E4212" stroke-width="3"/><path d="M45 42V28h10v14" fill="none" stroke="#6E4212" stroke-width="3"/><rect x="43" y="18" width="14" height="11" rx="3" fill="#6E4212"/><rect x="37" y="56" width="26" height="18" rx="3" fill="#E0BE86"/></g>
+<g id="ic_vegemite"><path d="M34 40h32v42a5 5 0 0 1-5 5H39a5 5 0 0 1-5-5z" fill="#3D2A14" stroke="#1F1508" stroke-width="3"/><rect x="31" y="28" width="38" height="14" rx="4" fill="#C4432F"/><rect x="39" y="54" width="22" height="20" rx="3" fill="#F2C94C"/></g>
+<g id="ic_jam"><path d="M32 40h36v42a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#EDF3F9" stroke="#93A8C0" stroke-width="3"/><rect x="29" y="28" width="42" height="14" rx="4" fill="#B4304E"/><path d="M36 52h28v28H36z" fill="#C4425E"/><g fill="#E0708A"><circle cx="44" cy="62" r="3"/><circle cx="56" cy="68" r="3"/></g></g>
+<g id="ic_riceboxpack"><path d="M28 38h44v46a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#F2F6FA" stroke="#93A8C0" stroke-width="3"/><rect x="25" y="28" width="50" height="12" rx="4" fill="#5AA9E6"/><ellipse cx="50" cy="62" rx="16" ry="11" fill="#FBFDFF" stroke="#C6D3E2" stroke-width="2"/><g fill="#DCE6F0"><ellipse cx="45" cy="59" rx="4" ry="2.5" transform="rotate(-20 45 59)"/><ellipse cx="55" cy="63" rx="4" ry="2.5" transform="rotate(15 55 63)"/></g></g>
+<g id="ic_noodlepack"><path d="M28 40h44v44a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#E8A93C" stroke="#B07914" stroke-width="3"/><rect x="25" y="30" width="50" height="12" rx="4" fill="#C4432F"/><g fill="none" stroke="#F7DFA8" stroke-width="3.5" stroke-linecap="round"><path d="M36 56c8-5 20-5 28 0M36 66c8-5 20-5 28 0M38 76c7-4 17-4 24 0"/></g></g>
+<g id="ic_tissuebox"><path d="M24 46h52v34a5 5 0 0 1-5 5H29a5 5 0 0 1-5-5z" fill="#7FBCE0" stroke="#3D7FA8" stroke-width="3"/><path d="M24 46l6-12h40l6 12z" fill="#9DCDE8" stroke="#3D7FA8" stroke-width="3"/><path d="M42 40c4-8 12-8 16 0-4 6-12 6-16 0z" fill="#FBFDFF" stroke="#C6D3E2" stroke-width="2"/><rect x="32" y="60" width="36" height="6" rx="3" fill="#FBFDFF" opacity=".7"/></g>
+<g id="ic_cottonbuds"><path d="M32 44h36v40a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#EDF3F9" stroke="#93A8C0" stroke-width="3"/><g stroke="#C6D3E2" stroke-width="3"><path d="M40 44V26M50 44V20M60 44V26"/></g><g fill="#FBFDFF" stroke="#C6D3E2" stroke-width="2"><circle cx="40" cy="24" r="5"/><circle cx="50" cy="18" r="5"/><circle cx="60" cy="24" r="5"/></g></g>
+<g id="ic_padsbox"><path d="M26 40h48v44a5 5 0 0 1-5 5H31a5 5 0 0 1-5-5z" fill="#F2E0EC" stroke="#B888A8" stroke-width="3"/><rect x="23" y="30" width="54" height="12" rx="4" fill="#B888A8"/><g fill="#FBF4F8" stroke="#D9B8CC" stroke-width="2"><rect x="34" y="52" width="32" height="12" rx="6"/><rect x="34" y="68" width="32" height="12" rx="6"/></g></g>
+<g id="ic_tamponbox"><path d="M28 40h44v44a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#E4EAF6" stroke="#8FA0C4" stroke-width="3"/><rect x="25" y="30" width="50" height="12" rx="4" fill="#8FA0C4"/><g fill="#FBFDFF" stroke="#C6D3E2" stroke-width="2"><rect x="36" y="52" width="10" height="26" rx="5"/><rect x="54" y="52" width="10" height="26" rx="5"/></g></g>
+<g id="ic_dishcloth"><g transform="rotate(-8 50 56)"><rect x="24" y="34" width="52" height="46" rx="6" fill="#8FD4C8" stroke="#3D8C7E" stroke-width="3"/><g stroke="#5FB4A4" stroke-width="2.5"><path d="M24 48h52M24 62h52M40 34v46M58 34v46"/></g></g></g>
+<g id="ic_dishwashertab"><path d="M28 38h44v46a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#5AA9E6" stroke="#2E6FA8" stroke-width="3"/><rect x="25" y="28" width="50" height="12" rx="4" fill="#2E6FA8"/><g fill="#EAF4FC" stroke="#93C8EC" stroke-width="2"><rect x="36" y="52" width="12" height="12" rx="3"/><rect x="52" y="52" width="12" height="12" rx="3"/><rect x="36" y="68" width="12" height="12" rx="3"/><rect x="52" y="68" width="12" height="12" rx="3"/></g></g>
+<g id="ic_ziplock"><path d="M26 34h48v52H26z" fill="#E8F2FA" stroke="#8FB4CC" stroke-width="3" opacity=".9"/><rect x="26" y="34" width="48" height="9" rx="2" fill="#7FBCE0"/><g stroke="#B4D2E4" stroke-width="2"><path d="M34 52v28M50 52v28M66 52v28"/></g></g>
+<g id="ic_stainremover"><path d="M34 44h32a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V50a6 6 0 0 1 6-6z" fill="#F2C94C" stroke="#B08F14" stroke-width="3"/><path d="M50 44V32h10" fill="none" stroke="#B08F14" stroke-width="3.5"/><path d="M60 32l6 4-6 4" fill="#B08F14"/><rect x="43" y="24" width="12" height="10" rx="3" fill="#B08F14"/><rect x="34" y="58" width="32" height="18" rx="3" fill="#FBF0C8"/></g>
+<g id="ic_softdrink"><path d="M34 34h32v42a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10z" fill="#C4432F" stroke="#8E2A1A" stroke-width="3"/><ellipse cx="50" cy="34" rx="16" ry="6" fill="#DDE4EC" stroke="#8E2A1A" stroke-width="2.5"/><rect x="38" y="50" width="24" height="18" rx="3" fill="#F0D8CE"/></g>
+<g id="ic_water"><path d="M40 32h20a4 4 0 0 1 4 4v6l4 6v36a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V48l4-6v-6a4 4 0 0 1 4-4z" fill="#DCEFF9" stroke="#7FB4D4" stroke-width="3"/><rect x="41" y="20" width="18" height="13" rx="3" fill="#5AA9E6"/><rect x="37" y="58" width="26" height="16" rx="3" fill="#B4DCF0"/></g>
+<g id="ic_batteries"><g transform="rotate(-10 42 56)"><rect x="30" y="36" width="20" height="42" rx="4" fill="#3D3D3D" stroke="#1F1F1F" stroke-width="2.5"/><rect x="36" y="30" width="8" height="7" rx="2" fill="#C9A233"/><rect x="30" y="52" width="20" height="12" fill="#C9A233"/></g><g transform="rotate(12 62 58)"><rect x="52" y="40" width="20" height="42" rx="4" fill="#3D3D3D" stroke="#1F1F1F" stroke-width="2.5"/><rect x="58" y="34" width="8" height="7" rx="2" fill="#C9A233"/><rect x="52" y="56" width="20" height="12" fill="#C9A233"/></g></g>
+
+<g id="ic_foil"><path d="M28 30h44v52a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#C6CFDA" stroke="#7E8DA0" stroke-width="3"/><path d="M28 30h44l-8 10H36z" fill="#E4EAF1"/><g stroke="#9AA9BC" stroke-width="2"><path d="M38 46v34M50 46v34M62 46v34"/></g><rect x="32" y="66" width="36" height="8" rx="2" fill="#8E9CAE"/></g>
+<g id="ic_clingwrap"><path d="M28 30h44v52a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#BFE4F0" stroke="#5A9CB4" stroke-width="3"/><path d="M28 30h44l-8 10H36z" fill="#E2F4FA"/><g stroke="#8CC6D8" stroke-width="2"><path d="M38 46v34M50 46v34M62 46v34"/></g><rect x="32" y="66" width="36" height="8" rx="2" fill="#7EB8CC"/></g>
+<g id="ic_bakingpaper"><path d="M28 30h44v52a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#E8DCC0" stroke="#B7A47A" stroke-width="3"/><path d="M28 30h44l-8 10H36z" fill="#F4EDDC"/><g stroke="#C9B894" stroke-width="2"><path d="M38 46v34M50 46v34M62 46v34"/></g><rect x="32" y="66" width="36" height="8" rx="2" fill="#B7A47A"/></g>
+<g id="ic_chocblock"><g transform="rotate(-8 50 54)"><rect x="24" y="34" width="52" height="42" rx="4" fill="#5A3520" stroke="#38200F" stroke-width="3"/><g stroke="#7B4B2A" stroke-width="2.5"><path d="M41 34v42M58 34v42M24 48h52M24 62h52"/></g></g></g>
+<g id="ic_cocoa"><path d="M32 40h36v42a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6z" fill="#7B4B2A" stroke="#4E2C14" stroke-width="3"/><rect x="29" y="28" width="42" height="14" rx="4" fill="#4E2C14"/><circle cx="50" cy="62" r="12" fill="#E8D5BF"/><path d="M44 62c3-4 9-4 12 0" fill="none" stroke="#7B4B2A" stroke-width="3"/></g>
+<g id="ic_vitamins"><path d="M34 42h32a5 5 0 0 1 5 5v35a5 5 0 0 1-5 5H34a5 5 0 0 1-5-5V47a5 5 0 0 1 5-5z" fill="#F2C94C" stroke="#B08F14" stroke-width="3"/><rect x="31" y="30" width="38" height="13" rx="4" fill="#B08F14"/><rect x="37" y="56" width="26" height="18" rx="3" fill="#FBF0C8"/><path d="M50 60v10M45 65h10" stroke="#E88A2C" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="ic_toothbrush"><g transform="rotate(-35 50 54)"><rect x="44" y="22" width="12" height="52" rx="6" fill="#5AA9E6" stroke="#2E6FA8" stroke-width="3"/><rect x="41" y="16" width="18" height="12" rx="4" fill="#EDF3F9" stroke="#2E6FA8" stroke-width="2.5"/><g stroke="#93C8EC" stroke-width="2.5"><path d="M45 18v6M50 18v6M55 18v6"/></g></g></g>
+<g id="ic_cordial"><path d="M36 34h28v48a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6z" fill="#E8557A" stroke="#A82E4E" stroke-width="3"/><path d="M42 34V24h16v10" fill="none" stroke="#A82E4E" stroke-width="3"/><rect x="41" y="14" width="18" height="11" rx="3" fill="#A82E4E"/><rect x="40" y="52" width="20" height="20" rx="3" fill="#FBE0E7"/></g>
+
+<g id="ic_weetbix"><path d="M26 40h48v42a5 5 0 0 1-5 5H31a5 5 0 0 1-5-5z" fill="#E8B33C" stroke="#B4841E" stroke-width="3"/><rect x="24" y="30" width="52" height="12" rx="4" fill="#B4841E"/><g fill="#B98232"><rect x="34" y="52" width="32" height="9" rx="2"/><rect x="34" y="65" width="32" height="9" rx="2"/></g><g stroke="#8E6318" stroke-width="1.5"><path d="M40 52v9M48 52v9M56 52v9M40 65v9M48 65v9M56 65v9"/></g></g>
+<g id="ic_timtam"><g transform="rotate(-14 50 56)"><rect x="24" y="42" width="52" height="26" rx="4" fill="#5A3520" stroke="#38200F" stroke-width="3"/><rect x="24" y="49" width="52" height="5" fill="#8E6142"/><rect x="24" y="58" width="52" height="4" fill="#8E6142"/></g><path d="M70 34c6 2 8 8 5 12" fill="none" stroke="#8E6142" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_oreo"><circle cx="50" cy="54" r="24" fill="#2E2119" stroke="#171009" stroke-width="3"/><circle cx="50" cy="54" r="15" fill="#F4EFE6"/><g fill="#4A382C"><circle cx="50" cy="34" r="2.5"/><circle cx="64" cy="40" r="2.5"/><circle cx="70" cy="54" r="2.5"/><circle cx="64" cy="68" r="2.5"/><circle cx="50" cy="74" r="2.5"/><circle cx="36" cy="68" r="2.5"/><circle cx="30" cy="54" r="2.5"/><circle cx="36" cy="40" r="2.5"/></g></g>
+<g id="ic_biscuits"><g transform="rotate(-10 42 58)"><circle cx="42" cy="58" r="17" fill="#D9A961" stroke="#A87B32" stroke-width="2.5"/><g fill="#A87B32"><circle cx="37" cy="53" r="2.5"/><circle cx="47" cy="56" r="2.5"/><circle cx="41" cy="64" r="2.5"/></g></g><g transform="rotate(14 64 50)"><circle cx="64" cy="50" r="17" fill="#E3B771" stroke="#A87B32" stroke-width="2.5"/><g fill="#A87B32"><circle cx="59" cy="46" r="2.5"/><circle cx="69" cy="49" r="2.5"/><circle cx="63" cy="56" r="2.5"/></g></g></g>
+<g id="ic_shampoo"><path d="M36 42h28a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V48a6 6 0 0 1 6-6z" fill="#C48ED4" stroke="#8B5AA0" stroke-width="3"/><path d="M44 42V30h12v12" fill="none" stroke="#8B5AA0" stroke-width="3"/><rect x="43" y="18" width="14" height="13" rx="4" fill="#8B5AA0"/><rect x="35" y="58" width="30" height="18" rx="3" fill="#F0E2F5"/></g>
+<g id="ic_conditioner"><path d="M36 42h28a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V48a6 6 0 0 1 6-6z" fill="#7FC8D9" stroke="#3D8CA3" stroke-width="3"/><path d="M44 42V30h12v12" fill="none" stroke="#3D8CA3" stroke-width="3"/><rect x="43" y="18" width="14" height="13" rx="4" fill="#3D8CA3"/><rect x="35" y="58" width="30" height="18" rx="3" fill="#E0F2F6"/></g>
+<g id="ic_moisturiser"><path d="M30 50h40v28a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#F5E0D8" stroke="#C99B8A" stroke-width="3"/><rect x="34" y="38" width="32" height="14" rx="4" fill="#C99B8A"/><rect x="38" y="62" width="24" height="14" rx="3" fill="#FBF2EE"/></g>
+<g id="ic_handsoap"><path d="M34 46h32a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V52a6 6 0 0 1 6-6z" fill="#8FD4A8" stroke="#3D8C5E" stroke-width="3"/><path d="M50 46V34h10" fill="none" stroke="#3D8C5E" stroke-width="3.5"/><path d="M60 34l6 4-6 4" fill="#3D8C5E"/><rect x="44" y="26" width="12" height="10" rx="3" fill="#3D8C5E"/><rect x="34" y="60" width="32" height="18" rx="3" fill="#E4F6EA"/></g>
+<g id="ic_sanitiser"><path d="M36 48h28a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6z" fill="#EDF3F9" stroke="#93A8C0" stroke-width="3"/><path d="M50 48V36h10" fill="none" stroke="#93A8C0" stroke-width="3.5"/><path d="M60 36l6 4-6 4" fill="#93A8C0"/><rect x="44" y="28" width="12" height="10" rx="3" fill="#93A8C0"/><path d="M50 62v14M43 69h14" stroke="#5AA9E6" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ic_barsoap"><g transform="rotate(-10 50 56)"><rect x="24" y="42" width="52" height="28" rx="10" fill="#F7D9E4" stroke="#C97E9C" stroke-width="3"/><ellipse cx="50" cy="56" rx="14" ry="8" fill="#FBEFF4"/></g><g fill="#FBFDFF" opacity=".8"><circle cx="70" cy="34" r="5"/><circle cx="78" cy="42" r="3.5"/></g></g>
+<g id="ic_mustard"><path d="M38 40h24a5 5 0 0 1 5 5v37a5 5 0 0 1-5 5H38a5 5 0 0 1-5-5V45a5 5 0 0 1 5-5z" fill="#E8C33C" stroke="#B08F14" stroke-width="3"/><path d="M44 40V28h12v12" fill="none" stroke="#B08F14" stroke-width="3"/><rect x="43" y="18" width="14" height="11" rx="3" fill="#B08F14"/><rect x="37" y="56" width="26" height="16" rx="3" fill="#FAF0C4"/></g>
+<g id="ic_bbqsauce"><path d="M38 40h24a5 5 0 0 1 5 5v37a5 5 0 0 1-5 5H38a5 5 0 0 1-5-5V45a5 5 0 0 1 5-5z" fill="#7B3A22" stroke="#4E2210" stroke-width="3"/><path d="M44 40V28h12v12" fill="none" stroke="#4E2210" stroke-width="3"/><rect x="43" y="18" width="14" height="11" rx="3" fill="#4E2210"/><rect x="37" y="56" width="26" height="16" rx="3" fill="#E8CDBC"/></g>
+<g id="ic_jarspread"><path d="M32 42h36v40a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#EDF3F9" stroke="#93A8C0" stroke-width="3"/><rect x="29" y="30" width="42" height="14" rx="4" fill="#8B5A2B"/><path d="M36 54h28v26H36z" fill="#8E5B2E"/><ellipse cx="50" cy="54" rx="14" ry="4" fill="#A97240"/></g>
+<g id="ic_tahini"><path d="M32 42h36v40a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#EDF3F9" stroke="#93A8C0" stroke-width="3"/><rect x="29" y="30" width="42" height="14" rx="4" fill="#C4B389"/><path d="M36 54h28v26H36z" fill="#E4D9BC"/><ellipse cx="50" cy="54" rx="14" ry="4" fill="#F0E8D2"/></g>
+<g id="ic_relish"><path d="M32 42h36v40a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#EDF3F9" stroke="#93A8C0" stroke-width="3"/><rect x="29" y="30" width="42" height="14" rx="4" fill="#5E8C2E"/><path d="M36 54h28v26H36z" fill="#7FA84A"/><g fill="#5E8C2E"><circle cx="43" cy="62" r="3"/><circle cx="55" cy="66" r="3"/><circle cx="47" cy="72" r="3"/></g></g>
+<g id="ic_snowpeas"><g transform="rotate(-20 44 52)"><path d="M22 46c8-6 32-6 42 0 4 3 4 9 0 12-10 6-34 6-42 0-3-3-3-9 0-12z" fill="#A8D06A" stroke="#5E8C2E" stroke-width="3"/><g fill="#7FA84A"><circle cx="34" cy="52" r="3.5"/><circle cx="46" cy="52" r="3.5"/><circle cx="58" cy="52" r="3.5"/></g></g><g transform="rotate(12 54 70)"><path d="M32 64c8-5 28-5 36 0 4 3 4 8 0 10-9 5-29 5-36 0-3-2-3-7 0-10z" fill="#8FC15A" stroke="#5E8C2E" stroke-width="3"/></g></g>
+<g id="ic_corncob"><g transform="rotate(-12 50 54)"><ellipse cx="50" cy="52" rx="15" ry="27" fill="#F2C94C" stroke="#C29A1E" stroke-width="3"/><g fill="#DBAE28"><circle cx="45" cy="38" r="2.6"/><circle cx="55" cy="38" r="2.6"/><circle cx="50" cy="45" r="2.6"/><circle cx="43" cy="50" r="2.6"/><circle cx="57" cy="50" r="2.6"/><circle cx="50" cy="58" r="2.6"/><circle cx="44" cy="64" r="2.6"/><circle cx="56" cy="64" r="2.6"/></g></g><path d="M36 74c-8 4-12 10-10 16 8-2 13-8 15-14z" fill="#5FA34C"/><path d="M64 74c8 4 12 10 10 16-8-2-13-8-15-14z" fill="#4E8C3F"/></g>
+<g id="ic_salami"><circle cx="50" cy="54" r="24" fill="#C4553E" stroke="#8E3524" stroke-width="3"/><g fill="#F0DCCE"><circle cx="42" cy="44" r="4"/><circle cx="58" cy="47" r="4.5"/><circle cx="48" cy="57" r="4"/><circle cx="61" cy="62" r="3.5"/><circle cx="39" cy="60" r="3.5"/><circle cx="52" cy="68" r="3.5"/></g></g>
+
+<g id="ic_raspberry"><circle cx="50" cy="56" r="10" fill="#C42A52"/><circle cx="38" cy="48" r="9" fill="#D63B63"/><circle cx="62" cy="48" r="9" fill="#D63B63"/><circle cx="44" cy="66" r="8.5" fill="#B22449"/><circle cx="58" cy="66" r="8.5" fill="#B22449"/><circle cx="50" cy="40" r="8" fill="#E24C74"/><g fill="#E88BA6" opacity=".55"><circle cx="36" cy="45" r="3"/><circle cx="60" cy="45" r="3"/><circle cx="48" cy="53" r="3"/></g><path d="M50 32c-6-6-14-6-18-2 5 4 12 5 18 2z" fill="#4E8C3F"/><path d="M50 32c6-6 14-6 18-2-5 4-12 5-18 2z" fill="#5FA34C"/></g>
+<g id="ic_blackberry"><circle cx="50" cy="58" r="10" fill="#3B2352"/><circle cx="38" cy="50" r="9" fill="#4A2C66"/><circle cx="62" cy="50" r="9" fill="#4A2C66"/><circle cx="44" cy="68" r="8.5" fill="#2E1B42"/><circle cx="58" cy="68" r="8.5" fill="#2E1B42"/><circle cx="50" cy="42" r="8" fill="#5A3679"/><g fill="#8F6BAF" opacity=".5"><circle cx="37" cy="47" r="3"/><circle cx="61" cy="47" r="3"/><circle cx="49" cy="55" r="3"/></g><path d="M50 34c-6-6-14-6-18-2 5 4 12 5 18 2zM50 34c6-6 14-6 18-2-5 4-12 5-18 2z" fill="#4E8C3F"/></g>
+<g id="ic_dates"><ellipse cx="38" cy="52" rx="11" ry="17" fill="#7B4A22" transform="rotate(-16 38 52)"/><ellipse cx="58" cy="58" rx="11" ry="17" fill="#8E5A2C" transform="rotate(12 58 58)"/><ellipse cx="35" cy="46" rx="4" ry="7" fill="#A67142" opacity=".55" transform="rotate(-16 35 46)"/><ellipse cx="55" cy="52" rx="4" ry="7" fill="#A67142" opacity=".5" transform="rotate(12 55 52)"/><path d="M38 34l2-6M58 40l3-6" stroke="#4E3218" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_plum"><circle cx="50" cy="56" r="24" fill="#6B2D5C"/><path d="M50 32c-4 10-4 38 0 48" stroke="#4E1F44" stroke-width="3" fill="none"/><ellipse cx="40" cy="46" rx="6" ry="9" fill="#9B5088" opacity=".45" transform="rotate(-20 40 46)"/><path d="M50 32c1-6 6-10 12-10-1 6-5 10-12 10z" fill="#4E8C3F"/><path d="M50 32V24" stroke="#5A3A22" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_apricot"><circle cx="50" cy="56" r="23" fill="#E8944A"/><path d="M50 33c-3 10-3 36 0 46" stroke="#C4732F" stroke-width="2.5" fill="none"/><ellipse cx="40" cy="47" rx="6" ry="8" fill="#F5BC80" opacity=".45" transform="rotate(-20 40 47)"/><path d="M50 33c2-6 8-9 13-8-2 6-7 9-13 8z" fill="#4E8C3F"/></g>
+<g id="ic_mandarin"><circle cx="50" cy="58" r="23" fill="#F08A2C"/><g stroke="#D06E12" stroke-width="2" fill="none"><path d="M50 35v46M31 52c12 6 26 6 38 0M31 64c12-6 26-6 38 0"/></g><path d="M50 35c-2-6-8-9-14-8 3 6 8 9 14 8z" fill="#4E8C3F"/><ellipse cx="40" cy="48" rx="5" ry="7" fill="#F7B268" opacity=".45" transform="rotate(-25 40 48)"/></g>
+<g id="ic_rockmelon"><circle cx="50" cy="54" r="26" fill="#E5B77A"/><g stroke="#C99B5E" stroke-width="2.5" fill="none"><path d="M28 44c14 4 30 4 44 0M26 56c16 5 32 5 48 0M30 66c12 4 28 4 40 0M40 30c-4 16-4 32 0 48M60 30c4 16 4 32 0 48"/></g><path d="M24 54a26 26 0 0 1 26-26v52a26 26 0 0 1-26-26z" fill="#EFC98F" opacity=".35"/></g>
+<g id="ic_honeydew"><circle cx="50" cy="54" r="26" fill="#CFE0A0"/><path d="M50 28a26 26 0 0 1 0 52z" fill="#BFD68C"/><ellipse cx="40" cy="44" rx="8" ry="11" fill="#E3EEC4" opacity=".55" transform="rotate(-20 40 44)"/><path d="M50 28v-6" stroke="#7C9130" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ic_passionfruit"><circle cx="50" cy="54" r="25" fill="#5E2B4E"/><path d="M50 29a25 25 0 0 1 0 50z" fill="#4A1F3D"/><circle cx="50" cy="54" r="16" fill="#F0B93C"/><g fill="#4A3212"><ellipse cx="45" cy="49" rx="2.5" ry="3.5"/><ellipse cx="55" cy="51" rx="2.5" ry="3.5"/><ellipse cx="48" cy="59" rx="2.5" ry="3.5"/><ellipse cx="57" cy="60" rx="2.5" ry="3.5"/><ellipse cx="41" cy="57" rx="2.5" ry="3.5"/></g></g>
+<g id="ic_lettuce"><circle cx="50" cy="56" r="25" fill="#8FC15A"/><path d="M50 31c-14 0-25 11-25 25 0 4 1 8 3 12 8-4 14-12 16-22 2-8 4-12 6-15z" fill="#A8D472"/><path d="M50 31c14 0 25 11 25 25 0 4-1 8-3 12-8-4-14-12-16-22-2-8-4-12-6-15z" fill="#7BAF48"/><path d="M34 68c8-6 24-6 32 0" fill="none" stroke="#6B9C3C" stroke-width="3"/></g>
+<g id="ic_cabbage"><circle cx="50" cy="56" r="25" fill="#B6D48F"/><g fill="none" stroke="#8CB463" stroke-width="3"><path d="M50 31c-12 8-18 24-14 40M50 31c12 8 18 24 14 40M28 50c14-4 30-4 44 0M30 64c12-4 28-4 40 0"/></g><ellipse cx="42" cy="44" rx="7" ry="9" fill="#D3E5B8" opacity=".5" transform="rotate(-25 42 44)"/></g>
+<g id="ic_sprouts"><circle cx="36" cy="60" r="13" fill="#7FB04A"/><circle cx="60" cy="52" r="13" fill="#8FC15A"/><circle cx="54" cy="72" r="11" fill="#6B9C3C"/><g fill="none" stroke="#5A8532" stroke-width="2.5"><path d="M36 47v26M60 39v26M54 61v22"/></g></g>
+<g id="ic_celery"><g fill="#A8D06A" stroke="#6B9C3C" stroke-width="2.5"><path d="M34 78V44c0-8 4-14 8-16v50z"/><path d="M46 78V36c0-8 4-12 8-14v56z"/><path d="M58 78V42c0-8 4-14 8-16v52z"/></g><g fill="#4E8C3F"><ellipse cx="42" cy="26" rx="7" ry="5"/><ellipse cx="54" cy="20" rx="7" ry="5"/><ellipse cx="66" cy="24" rx="7" ry="5"/></g></g>
+<g id="ic_bokchoy"><path d="M50 80c-10 0-16-6-16-14 0-10 4-22 4-30 0-6 4-10 12-10s12 4 12 10c0 8 4 20 4 30 0 8-6 14-16 14z" fill="#EAF3D8" stroke="#A8C47A" stroke-width="2.5"/><path d="M38 44c6-14 18-14 24 0 4 10 4 20 0 26-8 6-16 6-24 0-4-6-4-16 0-26z" fill="#5FA34C"/><path d="M50 30v46" stroke="#EAF3D8" stroke-width="3.5"/></g>
+<g id="ic_kale"><path d="M50 82V44" stroke="#5A8532" stroke-width="4" stroke-linecap="round"/><g fill="#3F7A34"><path d="M50 44c-10-14-24-14-30-6 8 2 12 8 14 14 6 4 12 2 16-8z"/><path d="M50 44c10-14 24-14 30-6-8 2-12 8-14 14-6 4-12 2-16-8z"/><path d="M50 58c-8-10-20-10-24-4 6 2 10 6 12 11 5 3 10 1 12-7z"/><path d="M50 58c8-10 20-10 24-4-6 2-10 6-12 11-5 3-10 1-12-7z"/></g></g>
+<g id="ic_leek"><path d="M44 82V46h12v36z" fill="#F2F7E4" stroke="#B8CC96" stroke-width="2.5"/><path d="M44 46c0-8 2-12 6-12s6 4 6 12z" fill="#DDEBC2"/><g fill="#4E8C3F"><path d="M50 34c-4-12-2-20 2-24 4 6 4 16 2 24z"/><path d="M50 34c-8-8-14-10-20-8 5 6 12 10 20 12z"/><path d="M50 34c8-8 14-10 20-8-5 6-12 10-20 12z"/></g></g>
+<g id="ic_herbs"><g fill="#4E8C3F"><ellipse cx="36" cy="42" rx="9" ry="13" transform="rotate(-30 36 42)"/><ellipse cx="62" cy="40" rx="9" ry="13" transform="rotate(28 62 40)"/><ellipse cx="49" cy="34" rx="9" ry="13"/></g><g fill="#6EA352"><ellipse cx="34" cy="58" rx="8" ry="11" transform="rotate(-25 34 58)"/><ellipse cx="64" cy="56" rx="8" ry="11" transform="rotate(24 64 56)"/></g><path d="M50 78V38" stroke="#5A8532" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ic_cauliflower"><circle cx="50" cy="50" r="22" fill="#F5F1E0"/><g fill="#EDE7CE"><circle cx="40" cy="44" r="9"/><circle cx="58" cy="42" r="9"/><circle cx="50" cy="54" r="10"/><circle cx="38" cy="58" r="8"/><circle cx="62" cy="56" r="8"/></g><g fill="#5FA34C"><path d="M28 62c-6 4-8 12-4 18 6-2 10-8 12-14z"/><path d="M72 62c6 4 8 12 4 18-6-2-10-8-12-14z"/><path d="M44 68c-2 8 0 14 6 16 6-2 8-8 6-16z"/></g></g>
+<g id="ic_beetroot"><path d="M50 34c14 0 22 12 20 26-2 12-12 22-20 22s-18-10-20-22c-2-14 6-26 20-26z" fill="#8E1F4E"/><ellipse cx="42" cy="48" rx="6" ry="9" fill="#B23A6C" opacity=".45" transform="rotate(-20 42 48)"/><g fill="#4E8C3F"><path d="M50 34c-2-10-8-16-16-18 2 10 8 16 16 18z"/><path d="M50 34c2-10 8-16 16-18-2 10-8 16-16 18z"/><path d="M50 34c0-10 2-18 6-22-6 4-8 12-6 22z"/></g></g>
+<g id="ic_parsnip"><path d="M56 26c8 0 12 4 12 10 0 10-8 30-14 42-3 6-9 6-12 0-6-12-14-32-14-42 0-6 4-10 12-10z" fill="#EDE2C2" stroke="#C4B389" stroke-width="2.5"/><g stroke="#C4B389" stroke-width="2"><path d="M40 44h20M42 56h16M45 68h10"/></g><g fill="#5FA34C"><ellipse cx="42" cy="20" rx="8" ry="5" transform="rotate(-20 42 20)"/><ellipse cx="58" cy="18" rx="8" ry="5" transform="rotate(18 58 18)"/></g></g>
+<g id="ic_asparagus"><g fill="#5FA34C" stroke="#3F7A34" stroke-width="2"><path d="M36 84V40c0-8 2-14 5-16 3 2 5 8 5 16v44z"/><path d="M48 84V32c0-8 2-14 5-16 3 2 5 8 5 16v52z"/><path d="M60 84V44c0-8 2-14 5-16 3 2 5 8 5 16v40z"/></g><g fill="#4E8C3F"><path d="M38 30c1-4 2-6 3-8 1 2 2 4 3 8zM50 22c1-4 2-6 3-8 1 2 2 4 3 8zM62 34c1-4 2-6 3-8 1 2 2 4 3 8z"/></g><rect x="30" y="62" width="44" height="7" rx="3" fill="#D8503F"/></g>
+<g id="ic_springonion"><g><path d="M40 84V40c0-6 2-10 5-10s5 4 5 10v44z" fill="#EAF3D8" stroke="#B8CC96" stroke-width="2"/><path d="M52 84V44c0-6 2-10 5-10s5 4 5 10v40z" fill="#EAF3D8" stroke="#B8CC96" stroke-width="2"/></g><g fill="#4E8C3F"><path d="M45 30c-3-12-2-20 0-24 3 6 3 16 0 24zM45 30c-7-6-12-8-17-6 4 6 10 8 17 8zM57 34c-3-10-2-18 0-22 3 6 3 14 0 22zM57 34c7-6 12-8 17-6-4 6-10 8-17 8z"/></g></g>
+<g id="ic_cherrytom"><circle cx="36" cy="58" r="13" fill="#D8503F"/><circle cx="62" cy="54" r="13" fill="#E0604D"/><circle cx="50" cy="72" r="11" fill="#C4432F"/><g fill="#4E8C3F"><path d="M36 45c-4-4-8-5-12-3 3 4 7 5 12 4zM36 45c4-4 8-5 12-3-3 4-7 5-12 4zM62 41c-4-4-8-5-12-3 3 4 7 5 12 4z"/></g><g fill="#EE8A78" opacity=".5"><circle cx="31" cy="53" r="3.5"/><circle cx="57" cy="49" r="3.5"/></g></g>
+<g id="ic_saladmix"><path d="M22 60c0-4 4-6 8-6h40c4 0 8 2 8 6 0 12-12 22-28 22s-28-10-28-22z" fill="#EDF4E0" stroke="#B8CC96" stroke-width="2.5"/><g fill="#5FA34C"><ellipse cx="36" cy="52" rx="11" ry="8" transform="rotate(-18 36 52)"/><ellipse cx="58" cy="50" rx="11" ry="8" transform="rotate(16 58 50)"/><ellipse cx="47" cy="60" rx="10" ry="7"/></g><circle cx="63" cy="62" r="5" fill="#D8503F"/><ellipse cx="34" cy="64" rx="6" ry="4" fill="#F0A93C"/></g>
+<g id="ic_englishmuffin"><ellipse cx="50" cy="52" rx="27" ry="10" fill="#E8D5AE" stroke="#C0A87A" stroke-width="2.5"/><path d="M23 52v10c0 6 12 10 27 10s27-4 27-10V52" fill="#DDC79A" stroke="#C0A87A" stroke-width="2.5"/><g fill="#C9AE7E"><circle cx="40" cy="50" r="3"/><circle cx="54" cy="53" r="2.5"/><circle cx="62" cy="49" r="2.5"/></g></g>
+<g id="ic_bakingpowder"><path d="M32 36h36v46a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#F2F6FA" stroke="#93A8C0" stroke-width="3"/><rect x="30" y="24" width="40" height="14" rx="4" fill="#C4453A"/><rect x="38" y="50" width="24" height="22" rx="3" fill="#DCE6F0"/><path d="M44 58h12M44 65h8" stroke="#93A8C0" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_vanilla"><path d="M42 40h16v40a8 8 0 0 1-16 0z" fill="#4E2C14" stroke="#331A08" stroke-width="2.5"/><rect x="40" y="28" width="20" height="14" rx="3" fill="#8B5A2B"/><rect x="45" y="18" width="10" height="12" rx="3" fill="#331A08"/><rect x="44" y="52" width="12" height="18" rx="2" fill="#E8D5BF"/></g>
+<g id="ic_cakemix"><path d="M30 34h40v48a5 5 0 0 1-5 5H35a5 5 0 0 1-5-5z" fill="#F7D9E4" stroke="#C97E9C" stroke-width="3"/><path d="M30 34c6-8 34-8 40 0" fill="#EFC2D4" stroke="#C97E9C" stroke-width="3"/><circle cx="50" cy="58" r="13" fill="#FBEFF4"/><path d="M43 60c3-6 11-6 14 0" fill="none" stroke="#C97E9C" stroke-width="3"/><circle cx="50" cy="49" r="3" fill="#D8503F"/></g>
+<g id="ic_salt"><path d="M36 40h28l4 42a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6z" fill="#F6F9FC" stroke="#93A8C0" stroke-width="3"/><path d="M36 40c0-8 4-12 14-12s14 4 14 12z" fill="#C6D3E2" stroke="#93A8C0" stroke-width="3"/><g fill="#93A8C0"><circle cx="45" cy="33" r="2"/><circle cx="55" cy="33" r="2"/><circle cx="50" cy="28" r="2"/></g></g>
+<g id="ic_pepper"><path d="M36 40h28l4 42a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6z" fill="#4A5568" stroke="#2D3748" stroke-width="3"/><path d="M36 40c0-8 4-12 14-12s14 4 14 12z" fill="#2D3748"/><g fill="#8FA0B5"><circle cx="45" cy="33" r="2"/><circle cx="55" cy="33" r="2"/><circle cx="50" cy="28" r="2"/></g></g>
+<g id="ic_spices"><path d="M30 44h18v40a5 5 0 0 1-5 5H35a5 5 0 0 1-5-5z" fill="#D97A2B" stroke="#A3541A" stroke-width="2.5"/><rect x="29" y="36" width="20" height="9" rx="3" fill="#A3541A"/><path d="M54 44h18v40a5 5 0 0 1-5 5H59a5 5 0 0 1-5-5z" fill="#8B3A2E" stroke="#5E2419" stroke-width="2.5"/><rect x="53" y="36" width="20" height="9" rx="3" fill="#5E2419"/></g>
+<g id="ic_dumplings"><path d="M24 62c0-12 10-20 26-20s26 8 26 20c0 6-4 10-8 10H32c-4 0-8-4-8-10z" fill="#F5EEDC" stroke="#C9BC98" stroke-width="3"/><path d="M28 54c4-4 8 0 12-3s8 1 12-2 8 1 12-2 8 1 10 3" fill="none" stroke="#C9BC98" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="74" rx="30" ry="6" fill="#DDD2B0"/></g>
+<g id="ic_springroll"><g transform="rotate(-30 50 55)"><rect x="30" y="42" width="42" height="20" rx="10" fill="#E0BE7E" stroke="#B4924E" stroke-width="3"/><path d="M38 42v20M50 42v20M62 42v20" stroke="#B4924E" stroke-width="2" opacity=".6"/></g><g transform="rotate(20 50 68)"><rect x="32" y="60" width="40" height="18" rx="9" fill="#D9B36E" stroke="#B4924E" stroke-width="3"/></g></g>
+<g id="ic_gnocchi"><g fill="#F0E4C8" stroke="#C4B389" stroke-width="2.5"><ellipse cx="36" cy="48" rx="12" ry="9" transform="rotate(-20 36 48)"/><ellipse cx="62" cy="46" rx="12" ry="9" transform="rotate(18 62 46)"/><ellipse cx="40" cy="66" rx="12" ry="9" transform="rotate(12 40 66)"/><ellipse cx="64" cy="66" rx="12" ry="9" transform="rotate(-16 64 66)"/></g><g stroke="#C4B389" stroke-width="1.8" opacity=".8"><path d="M31 45l10 4M57 43l10 4M35 63l10 4M59 63l10 4"/></g></g>
+<g id="ic_sultanas"><g fill="#6B4423"><ellipse cx="38" cy="46" rx="7" ry="5" transform="rotate(-20 38 46)"/><ellipse cx="56" cy="42" rx="7" ry="5" transform="rotate(15 56 42)"/><ellipse cx="46" cy="56" rx="7" ry="5" transform="rotate(8 46 56)"/><ellipse cx="64" cy="56" rx="7" ry="5" transform="rotate(-12 64 56)"/><ellipse cx="36" cy="66" rx="7" ry="5" transform="rotate(20 36 66)"/><ellipse cx="54" cy="68" rx="7" ry="5" transform="rotate(-8 54 68)"/></g><g fill="#8E5F35" opacity=".6"><ellipse cx="36" cy="44" rx="2.5" ry="1.8"/><ellipse cx="54" cy="40" rx="2.5" ry="1.8"/><ellipse cx="44" cy="54" rx="2.5" ry="1.8"/></g></g>
+<g id="ic_cornflakes"><path d="M28 44h44l-5 38a6 6 0 0 1-6 5H39a6 6 0 0 1-6-5z" fill="#F2C14E" stroke="#C1932A" stroke-width="3"/><rect x="24" y="34" width="52" height="12" rx="4" fill="#C1932A"/><g fill="#E8A93C"><ellipse cx="42" cy="58" rx="6" ry="4" transform="rotate(-20 42 58)"/><ellipse cx="58" cy="60" rx="6" ry="4" transform="rotate(18 58 60)"/><ellipse cx="50" cy="70" rx="6" ry="4"/></g></g>
+
+<g id="ic_custardtub"><path d="M28 38h44l-2 42a7 7 0 0 1-7 6H37a7 7 0 0 1-7-6z" fill="#FBFCFE" stroke="#8FA0B5" stroke-width="3"/><rect x="24" y="28" width="52" height="13" rx="4" fill="#F0B93C" stroke="#B88A18" stroke-width="2.5"/><rect x="35" y="52" width="30" height="20" rx="3" fill="#FBF0D8"/><path d="M42 62c5-4 11-4 16 0" fill="none" stroke="#F0B93C" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="ic_yoghurt"><path d="M27 36h46l-3 42a7 7 0 0 1-7 6H37a7 7 0 0 1-7-6z" fill="#FBFCFE" stroke="#8FA0B5" stroke-width="3"/><rect x="23" y="26" width="54" height="13" rx="4" fill="#E24A6B" stroke="#B22449" stroke-width="2.5"/><rect x="34" y="50" width="32" height="22" rx="3" fill="#F4E4EA"/><path d="M41 58h18M41 65h11" stroke="#E24A6B" stroke-width="3.5" stroke-linecap="round"/><path d="M74 30l8-10" stroke="#8FA0B5" stroke-width="4" stroke-linecap="round"/><ellipse cx="83" cy="17" rx="6" ry="8" fill="#DCE6F0" stroke="#8FA0B5" stroke-width="2.5" transform="rotate(24 83 17)"/></g>
+<g id="ic_yogpouch"><path d="M34 30h32l6 11v37a9 9 0 0 1-9 9H37a9 9 0 0 1-9-9V41z" fill="#F7B8CC" stroke="#C4557E" stroke-width="3"/><path d="M34 30l-6 11h44l-6-11z" fill="#E895B4"/><rect x="43" y="14" width="14" height="18" rx="6" fill="#C4557E"/><rect x="36" y="52" width="28" height="22" rx="3" fill="#FBEAF1"/><path d="M43 62h14M43 69h9" stroke="#C4557E" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="ic_milkcarton"><path d="M30 34h40v50a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" fill="#F4F8FC" stroke="#8FA5C4" stroke-width="3"/><path d="M30 34l20-18 20 18z" fill="#DCE7F3" stroke="#8FA5C4" stroke-width="3"/><rect x="36" y="48" width="28" height="16" rx="3" fill="#2C7BD4"/><path d="M40 74h20" stroke="#8FA5C4" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ic_butter"><path d="M18 46l16-12h50l-12 14v26H18z" fill="#F7D774" stroke="#C9A233" stroke-width="3"/><path d="M18 46h54v28" fill="none" stroke="#C9A233" stroke-width="3"/><rect x="26" y="54" width="36" height="12" rx="3" fill="#FBEBB4"/></g>
+<g id="ic_mince"><path d="M22 58c0-14 12-22 28-22s28 8 28 22v10a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="#C4553E" stroke="#8E3524" stroke-width="3"/><circle cx="38" cy="52" r="4" fill="#9E4230"/><circle cx="54" cy="48" r="4" fill="#9E4230"/><circle cx="64" cy="58" r="4" fill="#9E4230"/><circle cx="44" cy="62" r="3.5" fill="#9E4230"/><rect x="16" y="72" width="68" height="10" rx="4" fill="#DCE4EE" stroke="#A8B7C9" stroke-width="2.5"/></g>
+<g id="ic_bacon"><path d="M18 34c14-6 26 6 40 0s24 6 24 6-10 10-24 8-26 8-40 2z" fill="#E58A7A" stroke="#B4523F" stroke-width="3"/><path d="M18 34c14-6 26 6 40 0" fill="none" stroke="#F7D2C8" stroke-width="5" stroke-linecap="round"/><path d="M18 58c14-6 26 6 40 0s24 6 24 6-10 10-24 8-26 8-40 2z" fill="#E58A7A" stroke="#B4523F" stroke-width="3"/><path d="M18 58c14-6 26 6 40 0" fill="none" stroke="#F7D2C8" stroke-width="5" stroke-linecap="round"/></g>
+<g id="ic_sausages"><path d="M22 40c0-8 8-12 16-10l34 10c8 2 10 10 6 16s-12 6-18 4L26 50c-3-1-4-6-4-10z" fill="#B9563D" stroke="#873A26" stroke-width="3"/><path d="M22 66c0-8 8-12 16-10l34 10c8 2 10 10 6 16s-12 6-18 4L26 76c-3-1-4-6-4-10z" fill="#C4603F" stroke="#873A26" stroke-width="3"/></g>
+<g id="ic_shredded"><path d="M24 44h52a4 4 0 0 1 4 4v30a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V48a4 4 0 0 1 4-4z" fill="#FDF3D8" stroke="#C9A233" stroke-width="3"/><rect x="30" y="30" width="40" height="16" rx="4" fill="#E9C25A"/><g stroke="#E8A93C" stroke-width="4" stroke-linecap="round"><path d="M30 56h16M52 56h18M30 66h22M58 66h12M34 76h14"/></g></g>
+<g id="ic_cheeseslice"><rect x="20" y="30" width="52" height="40" rx="4" fill="#F7C948" stroke="#C9932A" stroke-width="3"/><rect x="28" y="40" width="52" height="40" rx="4" fill="#FBD971" stroke="#C9932A" stroke-width="3"/><circle cx="46" cy="56" r="4" fill="#E5AE33"/><circle cx="62" cy="66" r="3.5" fill="#E5AE33"/></g>
+<g id="ic_cheesewedge"><path d="M16 70l30-42h38v42z" fill="#F7C948" stroke="#C9932A" stroke-width="3"/><circle cx="56" cy="54" r="5" fill="#E5AE33"/><circle cx="72" cy="62" r="4" fill="#E5AE33"/><circle cx="44" cy="62" r="3.5" fill="#E5AE33"/></g>
+<g id="ic_flour"><path d="M28 34h44v48a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="#EFE3CE" stroke="#B79E77" stroke-width="3"/><path d="M28 34c6-8 38-8 44 0" fill="#E2D2B6" stroke="#B79E77" stroke-width="3"/><rect x="36" y="50" width="28" height="20" rx="3" fill="#FBF6EC"/><path d="M42 58h16M42 64h10" stroke="#B79E77" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_sugar"><path d="M28 36h44v46a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="#F6F8FB" stroke="#9FB2C8" stroke-width="3"/><path d="M28 36c6-8 38-8 44 0" fill="#E6EDF5" stroke="#9FB2C8" stroke-width="3"/><g fill="#CBD8E6"><rect x="38" y="54" width="8" height="8" rx="2"/><rect x="52" y="54" width="8" height="8" rx="2"/><rect x="45" y="66" width="8" height="8" rx="2"/></g></g>
+<g id="ic_laundry"><path d="M32 34h36a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z" fill="#5AA9E6" stroke="#2E6FA8" stroke-width="3"/><rect x="42" y="16" width="16" height="20" rx="4" fill="#2E6FA8"/><rect x="34" y="52" width="32" height="20" rx="3" fill="#EAF4FC"/><path d="M40 60h20" stroke="#5AA9E6" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ic_dishliquid"><path d="M36 40h28a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z" fill="#7ED07A" stroke="#3D8C42" stroke-width="3"/><path d="M44 40V26h12v14" fill="none" stroke="#3D8C42" stroke-width="3"/><rect x="44" y="12" width="12" height="14" rx="3" fill="#3D8C42"/><rect x="36" y="56" width="28" height="16" rx="3" fill="#E8F8E7"/></g>
+<g id="ic_toiletroll"><ellipse cx="50" cy="34" rx="26" ry="10" fill="#F4F7FB" stroke="#A9BBD0" stroke-width="3"/><path d="M24 34v34c0 6 12 10 26 10s26-4 26-10V34" fill="#F4F7FB" stroke="#A9BBD0" stroke-width="3"/><ellipse cx="50" cy="34" rx="9" ry="4" fill="#C9A98A" stroke="#A9BBD0" stroke-width="2"/></g>
+<g id="ic_sponge"><rect x="18" y="38" width="64" height="26" rx="6" fill="#F7D774" stroke="#C9A233" stroke-width="3"/><rect x="18" y="58" width="64" height="16" rx="6" fill="#5AA9E6" stroke="#2E6FA8" stroke-width="3"/><g fill="#E8C25A"><circle cx="34" cy="48" r="3"/><circle cx="50" cy="52" r="3"/><circle cx="66" cy="46" r="3"/></g></g>
+<g id="ic_binbag"><path d="M30 40h40l-4 44a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6z" fill="#4A5568" stroke="#2D3748" stroke-width="3"/><path d="M26 32h48v10H26z" fill="#2D3748"/><path d="M40 26c0-4 4-6 10-6s10 2 10 6" fill="none" stroke="#2D3748" stroke-width="3"/></g>
+<g id="ic_eggs"><rect x="16" y="44" width="68" height="34" rx="6" fill="#D8C6A8" stroke="#A8906A" stroke-width="3"/><ellipse cx="34" cy="48" rx="12" ry="14" fill="#FBF3E4" stroke="#C9B08A" stroke-width="2.5"/><ellipse cx="58" cy="48" rx="12" ry="14" fill="#FBF3E4" stroke="#C9B08A" stroke-width="2.5"/></g>
+<g id="ic_drumstick"><path d="M62 24c10 0 16 8 14 18-2 8-10 12-16 18l-14 14c-5 5-13 5-18 0s-5-13 0-18l14-14c6-6 10-14 18-16 1-1 1-2 2-2z" fill="#C98A4B" stroke="#8E5B28" stroke-width="3"/><path d="M32 68l-12 12" stroke="#F0E6D2" stroke-width="9" stroke-linecap="round"/><path d="M32 68l-12 12" stroke="#C9B99A" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_chickenbreast"><path d="M26 46c8-14 32-18 44-8 10 8 10 24 0 32-12 10-32 6-42-6-4-5-5-13-2-18z" fill="#F2D9C4" stroke="#C49A78" stroke-width="3"/><path d="M36 52c8-4 20-4 26 2" fill="none" stroke="#D9B294" stroke-width="3.5" stroke-linecap="round"/><path d="M34 62c8-3 20-3 26 2" fill="none" stroke="#D9B294" stroke-width="3" stroke-linecap="round"/></g>
+<g id="ic_creamtub"><path d="M28 38h44l-2 42a7 7 0 0 1-7 6H37a7 7 0 0 1-7-6z" fill="#FBFCFE" stroke="#8FA0B5" stroke-width="3"/><rect x="24" y="28" width="52" height="13" rx="4" fill="#2C7BD4" stroke="#1B579B" stroke-width="2.5"/><rect x="35" y="52" width="30" height="20" rx="3" fill="#E4EDF7"/><path d="M42 62c5-4 11-4 16 0" fill="none" stroke="#2C7BD4" stroke-width="3.5" stroke-linecap="round"/></g>
+<g id="ic_sourcream"><path d="M28 38h44l-2 42a7 7 0 0 1-7 6H37a7 7 0 0 1-7-6z" fill="#FBFCFE" stroke="#8FA0B5" stroke-width="3"/><rect x="24" y="28" width="52" height="13" rx="4" fill="#3D8C42" stroke="#28642C" stroke-width="2.5"/><rect x="35" y="52" width="30" height="20" rx="3" fill="#E8F2E9"/><circle cx="50" cy="62" r="7" fill="#FBFCFE" stroke="#B9C7D8" stroke-width="2"/></g>
+<g id="ic_bread"><path d="M20 50c0-12 14-20 30-20s30 8 30 20v24a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="#D9A05B" stroke="#A56F30" stroke-width="3"/><path d="M20 56h60" stroke="#A56F30" stroke-width="3"/><path d="M30 42c6-6 34-6 40 0" fill="none" stroke="#EFC78E" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ic_pasta"><path d="M32 30h36v46a18 18 0 0 1-36 0z" fill="#F0DFA8" stroke="#C2A353" stroke-width="3"/><g stroke="#E0C77C" stroke-width="3"><path d="M40 34v40M50 34v42M60 34v40"/></g><rect x="28" y="24" width="44" height="12" rx="4" fill="#C2453A"/></g>
+<g id="ic_ricebag"><path d="M28 36h44v46a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="#F6F1E4" stroke="#B7A87F" stroke-width="3"/><path d="M28 36c6-8 38-8 44 0" fill="#E9E0C9" stroke="#B7A87F" stroke-width="3"/><g fill="#D8CBA6"><ellipse cx="42" cy="58" rx="5" ry="3" transform="rotate(-20 42 58)"/><ellipse cx="56" cy="62" rx="5" ry="3" transform="rotate(15 56 62)"/><ellipse cx="48" cy="70" rx="5" ry="3" transform="rotate(-8 48 70)"/></g></g>
+<g id="ic_oil"><path d="M40 40h20a8 8 0 0 1 8 8v34a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V48a8 8 0 0 1 8-8z" fill="#C9D96B" stroke="#7C9130" stroke-width="3"/><path d="M46 40V24h8v16" fill="none" stroke="#7C9130" stroke-width="3"/><rect x="44" y="14" width="12" height="12" rx="3" fill="#7C9130"/><rect x="38" y="56" width="24" height="18" rx="3" fill="#F2F7DC"/></g>
+<g id="ic_tinned"><path d="M28 34h44v48a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4z" fill="#C6CFDA" stroke="#8593A6" stroke-width="3"/><ellipse cx="50" cy="34" rx="22" ry="7" fill="#DDE4EC" stroke="#8593A6" stroke-width="3"/><rect x="28" y="48" width="44" height="24" fill="#D8503F"/><path d="M36 60h28" stroke="#F7D2C8" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ic_frozenpeas"><path d="M28 36h44v46a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="#DCEAF6" stroke="#7FA3C4" stroke-width="3"/><path d="M28 36c6-8 38-8 44 0" fill="#C7DCEE" stroke="#7FA3C4" stroke-width="3"/><g fill="#5FA34C"><circle cx="42" cy="58" r="6"/><circle cx="56" cy="56" r="6"/><circle cx="48" cy="70" r="6"/><circle cx="62" cy="70" r="5"/></g></g>
+<g id="ic_juice"><path d="M32 34h36v50a5 5 0 0 1-5 5H37a5 5 0 0 1-5-5z" fill="#FBBF4A" stroke="#C1811A" stroke-width="3"/><path d="M32 34l18-16 18 16z" fill="#E8A62F" stroke="#C1811A" stroke-width="3"/><circle cx="50" cy="60" r="11" fill="#FDE7B8"/><path d="M50 50v20M40 60h20" stroke="#F0A93C" stroke-width="3"/></g>
+<g id="ic_coffee"><path d="M30 34h40v48a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z" fill="#7B4B2A" stroke="#4E2C14" stroke-width="3"/><rect x="26" y="24" width="48" height="12" rx="4" fill="#4E2C14"/><ellipse cx="50" cy="58" rx="13" ry="9" fill="#E8D5BF"/><path d="M50 50c4 3 4 13 0 16" fill="none" stroke="#7B4B2A" stroke-width="3"/></g>
+</defs></svg>
+<script>
+"use strict";
+const departments = [{"id":"fresh","name":"Овошје и зеленчук","emoji":"🥕"},{"id":"meat","name":"Месо, риба и морски плодови","emoji":"🥩"},{"id":"deli","name":"Готови јадења и деликатеси","emoji":"🍱"},{"id":"coffee","name":"Бисквити, кафе и чај","emoji":"☕"},{"id":"dairy","name":"Млечни производи и намази","emoji":"🧀"},{"id":"centre","name":"Средишни оддели и понуди","emoji":"🛍️"},{"id":"cereal","name":"Житарки и појадок","emoji":"🥣"},{"id":"house","name":"За дома, хигиена и миленици","emoji":"🧺"},{"id":"freezer","name":"Замрзнати производи","emoji":"🧊"},{"id":"pantry","name":"Чипс, тестенини и намирници","emoji":"🍝"},{"id":"bakery","name":"Леб, јајца и производи за печење","emoji":"🥖"},{"id":"other","name":"Други производи","emoji":"❓"}];
+const products = [
+  {"en":"Bananas","mk":"Банани","emoji":"🍌","cat":"fresh","icon":"","pop":10,"aliases":["banana","nanas","банана"]},
+  {"en":"Apples","mk":"Јаболка","emoji":"🍎","cat":"fresh","icon":"","pop":9,"aliases":["apple","pink lady","granny smith","royal gala","fuji","јаболко"]},
+  {"en":"Oranges","mk":"Портокали","emoji":"🍊","cat":"fresh","icon":"","pop":7,"aliases":["orange","navel","портокал","помаранџа"]},
+  {"en":"Mandarins","mk":"Мандарини","emoji":"🍊","cat":"fresh","icon":"mandarin","pop":6,"aliases":["mandarin","mandies","imperial mandarins","мандарина"]},
+  {"en":"Strawberries","mk":"Јагоди","emoji":"🍓","cat":"fresh","icon":"","pop":7,"aliases":["strawberry","strawbs","јагода"]},
+  {"en":"Blueberries","mk":"Боровинки","emoji":"🫐","cat":"fresh","icon":"","pop":6,"aliases":["blueberry","blueys","боровинка"]},
+  {"en":"Raspberries","mk":"Малини","emoji":"🫐","cat":"fresh","icon":"raspberry","pop":5,"aliases":["raspberry","малина"]},
+  {"en":"Grapes","mk":"Грозје","emoji":"🍇","cat":"fresh","icon":"","pop":6,"aliases":["grape","red grapes","green grapes"]},
+  {"en":"Watermelon","mk":"Лубеница","emoji":"🍉","cat":"fresh","icon":"","pop":5,"aliases":["melon","seedless watermelon"]},
+  {"en":"Rockmelon","mk":"Диња","emoji":"🍈","cat":"fresh","icon":"rockmelon","pop":3,"aliases":["cantaloupe"]},
+  {"en":"Honeydew","mk":"Зелена диња","emoji":"🍈","cat":"fresh","icon":"honeydew","pop":3,"aliases":["honey dew"]},
+  {"en":"Pineapple","mk":"Ананас","emoji":"🍍","cat":"fresh","icon":"","pop":5,"aliases":[]},
+  {"en":"Kiwifruit","mk":"Киви","emoji":"🥝","cat":"fresh","icon":"","pop":5,"aliases":["kiwi","kiwi fruit"]},
+  {"en":"Pears","mk":"Круши","emoji":"🍐","cat":"fresh","icon":"","pop":6,"aliases":["pear","packham","nashi","круша"]},
+  {"en":"Peaches","mk":"Праски","emoji":"🍑","cat":"fresh","icon":"","pop":3,"aliases":["peach","nectarine","stone fruit","праска"]},
+  {"en":"Plums","mk":"Сливи","emoji":"🍇","cat":"fresh","icon":"plum","pop":3,"aliases":["plum","слива"]},
+  {"en":"Apricots","mk":"Кајсии","emoji":"🍑","cat":"fresh","icon":"apricot","pop":3,"aliases":["apricot","кајсија"]},
+  {"en":"Cherries","mk":"Цреши","emoji":"🍒","cat":"fresh","icon":"","pop":3,"aliases":["cherry","цреша"]},
+  {"en":"Mango","mk":"Манго","emoji":"🥭","cat":"fresh","icon":"","pop":5,"aliases":["mangoes","mangos"]},
+  {"en":"Passionfruit","mk":"Маракуја","emoji":"🍈","cat":"fresh","icon":"passionfruit","pop":3,"aliases":["passion fruit"]},
+  {"en":"Avocado","mk":"Авокадо","emoji":"🥑","cat":"fresh","icon":"","pop":7,"aliases":["avo","avocados","avos"]},
+  {"en":"Lemons","mk":"Лимони","emoji":"🍋","cat":"fresh","icon":"","pop":8,"aliases":["lemon","лимон"]},
+  {"en":"Limes","mk":"Лимети","emoji":"🍋‍🟩","cat":"fresh","icon":"","pop":4,"aliases":["lime"]},
+  {"en":"Dates","mk":"Урми","emoji":"🌴","cat":"fresh","icon":"dates","pop":3,"aliases":["medjool dates"]},
+  {"en":"Tomatoes","mk":"Домати","emoji":"🍅","cat":"fresh","icon":"","pop":9,"aliases":["tomato","truss tomatoes","roma","домат","црвен патлиџан","патлиџани","патлиџан"]},
+  {"en":"Cherry tomatoes","mk":"Шери домати","emoji":"🍅","cat":"fresh","icon":"cherrytom","pop":7,"aliases":["cherry tom","grape tomatoes","cherry toms"]},
+  {"en":"Cucumber","mk":"Краставица","emoji":"🥒","cat":"fresh","icon":"","pop":8,"aliases":["cukes","lebanese cucumber","continental cucumber","qukes","краставици"]},
+  {"en":"Lettuce","mk":"Марула","emoji":"🥬","cat":"fresh","icon":"lettuce","pop":7,"aliases":["iceberg","cos","butter lettuce","зелена салата"]},
+  {"en":"Salad mix","mk":"Мешавина за салата","emoji":"🥗","cat":"fresh","icon":"saladmix","pop":4,"aliases":["salad bag","mixed leaves","rocket","arugula","garden salad"]},
+  {"en":"Coleslaw mix","mk":"Мешавина од зелка и морков","emoji":"🥗","cat":"fresh","icon":"saladmix","pop":4,"aliases":["coleslaw","slaw"]},
+  {"en":"Baby spinach","mk":"Млад спанаќ","emoji":"🍃","cat":"fresh","icon":"","pop":8,"aliases":["spinach","english spinach"]},
+  {"en":"Kale","mk":"Кељ","emoji":"🌿","cat":"fresh","icon":"kale","pop":3,"aliases":[]},
+  {"en":"Broccoli","mk":"Брокула","emoji":"🥦","cat":"fresh","icon":"","pop":8,"aliases":["brocolli","broc","broccolini"]},
+  {"en":"Cauliflower","mk":"Карфиол","emoji":"🥦","cat":"fresh","icon":"cauliflower","pop":6,"aliases":["cauli"]},
+  {"en":"Cabbage","mk":"Зелка","emoji":"🥬","cat":"fresh","icon":"cabbage","pop":5,"aliases":["red cabbage","savoy","wombok"]},
+  {"en":"Brussels sprouts","mk":"Прокељ","emoji":"🥬","cat":"fresh","icon":"sprouts","pop":3,"aliases":["brussel sprouts","sprouts"]},
+  {"en":"Carrots","mk":"Моркови","emoji":"🥕","cat":"fresh","icon":"","pop":9,"aliases":["carrot","морков","шаргарепа"]},
+  {"en":"Potatoes","mk":"Компири","emoji":"🥔","cat":"fresh","icon":"","pop":9,"aliases":["potato","spuds","washed potatoes","brushed potatoes","baby potatoes","chat potatoes","компир"]},
+  {"en":"Sweet potato","mk":"Сладок компир","emoji":"🍠","cat":"fresh","icon":"","pop":7,"aliases":["kumara","sweet potatoes","батат"]},
+  {"en":"Pumpkin","mk":"Тиква","emoji":"🎃","cat":"fresh","icon":"","pop":7,"aliases":["butternut","kent pumpkin","jap pumpkin"]},
+  {"en":"Onions","mk":"Кромид","emoji":"🧅","cat":"fresh","icon":"","pop":9,"aliases":["onion","brown onion","brown onions"]},
+  {"en":"Red onion","mk":"Црвен кромид","emoji":"🧅","cat":"fresh","icon":"","pop":6,"aliases":["spanish onion","red onions"]},
+  {"en":"Garlic","mk":"Лук","emoji":"🧄","cat":"fresh","icon":"","pop":8,"aliases":["garlic bulb","minced garlic","crushed garlic"]},
+  {"en":"Ginger","mk":"Ѓумбир","emoji":"🫚","cat":"fresh","icon":"","pop":6,"aliases":["fresh ginger","minced ginger","джумбир","djum bir","djumbir"]},
+  {"en":"Chillies","mk":"Лути пиперчиња","emoji":"🌶️","cat":"fresh","icon":"","pop":6,"aliases":["chilli","chili","red chilli","birdseye","лута пиперка","феферони"]},
+  {"en":"Capsicum","mk":"Пиперки","emoji":"🫑","cat":"fresh","icon":"","pop":8,"aliases":["capsicums","red capsicum","green capsicum","bell pepper","пиперка","бабури","бабура","благ пипер"]},
+  {"en":"Zucchini","mk":"Тиквички","emoji":"🥒","cat":"fresh","icon":"zucchini","pop":7,"aliases":["zuchini","courgette","zucchinis","тиквичка"]},
+  {"en":"Eggplant","mk":"Модар патлиџан","emoji":"🍆","cat":"fresh","icon":"","pop":5,"aliases":["aubergine","модри патлиџани","црн патлиџан"]},
+  {"en":"Mushrooms","mk":"Печурки","emoji":"🍄","cat":"fresh","icon":"","pop":7,"aliases":["mushroom","mushies","button mushrooms","cup mushrooms","portobello"]},
+  {"en":"Celery","mk":"Целер","emoji":"🥬","cat":"fresh","icon":"celery","pop":6,"aliases":[]},
+  {"en":"Leek","mk":"Праз","emoji":"🌿","cat":"fresh","icon":"leek","pop":5,"aliases":["leeks"]},
+  {"en":"Corn cobs","mk":"Пченка во кочан","emoji":"🌽","cat":"fresh","icon":"corncob","pop":4,"aliases":["corn","sweet corn","corn on the cob","свежа пченка"]},
+  {"en":"Green beans","mk":"Боранија","emoji":"🫛","cat":"fresh","icon":"","pop":6,"aliases":["beans fresh","fresh beans","зелена боранија","грав во мешунки"]},
+  {"en":"Snow peas","mk":"Шеќерен грашок","emoji":"🫛","cat":"fresh","icon":"snowpeas","pop":5,"aliases":["sugar snap","sugar snap peas"]},
+  {"en":"Asparagus","mk":"Аспарагус","emoji":"🌱","cat":"fresh","icon":"asparagus","pop":5,"aliases":[]},
+  {"en":"Beetroot","mk":"Цвекло","emoji":"🟣","cat":"fresh","icon":"beetroot","pop":5,"aliases":["fresh beetroot","beets","цвекло","црвено цвекло"]},
+  {"en":"Parsnip","mk":"Пашканат","emoji":"🥕","cat":"fresh","icon":"parsnip","pop":3,"aliases":["parsnips"]},
+  {"en":"Spring onions","mk":"Млад кромид","emoji":"🌱","cat":"fresh","icon":"springonion","pop":7,"aliases":["green onion","green onions","scallions"]},
+  {"en":"Fresh herbs","mk":"Свежи билки","emoji":"🌿","cat":"fresh","icon":"herbs","pop":7,"aliases":["cilantro"]},
+  {"en":"Bok choy","mk":"Кинеска зелка (бок чој)","emoji":"🥬","cat":"fresh","icon":"bokchoy","pop":5,"aliases":["pak choy","asian greens","choy sum"]},
+  {"en":"Silverbeet","mk":"Блитва","emoji":"🌿","cat":"fresh","icon":"kale","pop":3,"aliases":["swiss chard","swede"]},
+  {"en":"Parsley","mk":"Магдонос","emoji":"🌿","cat":"fresh","icon":"herbs","pop":4,"aliases":["flat leaf parsley","curly parsley"]},
+  {"en":"Dill","mk":"Копар","emoji":"🌿","cat":"fresh","icon":"herbs","pop":4,"aliases":["fresh dill"]},
+  {"en":"Rosemary","mk":"Рузмарин","emoji":"🌿","cat":"fresh","icon":"herbs","pop":4,"aliases":["fresh rosemary"]},
+  {"en":"Thyme","mk":"Мајчина душица","emoji":"🌿","cat":"fresh","icon":"herbs","pop":4,"aliases":["fresh thyme"]},
+  {"en":"Chives","mk":"Власец","emoji":"🌱","cat":"fresh","icon":"springonion","pop":4,"aliases":["fresh chives"]},
+  {"en":"Rhubarb","mk":"Рабарбара","emoji":"🌿","cat":"fresh","icon":"celery","pop":4,"aliases":[]},
+  {"en":"Radish","mk":"Ротквици","emoji":"🫐","cat":"fresh","icon":"beetroot","pop":4,"aliases":["radishes"]},
+  {"en":"Shallots","mk":"Шалот","emoji":"🧅","cat":"fresh","icon":"springonion","pop":4,"aliases":["eschalots","french shallots"]},
+  {"en":"Iceberg lettuce","mk":"Ајсберг марула","emoji":"🥬","cat":"fresh","icon":"lettuce","pop":4,"aliases":["cos lettuce","baby cos"]},
+  {"en":"Roma tomatoes","mk":"Рома домати","emoji":"🍅","cat":"fresh","icon":"cherrytom","pop":4,"aliases":[]},
+  {"en":"Field mushrooms","mk":"Полски печурки","emoji":"🍄","cat":"fresh","icon":"saladmix","pop":4,"aliases":["swiss brown mushrooms"]},
+  {"en":"Baby carrots","mk":"Мали моркови","emoji":"🥕","cat":"fresh","icon":"parsnip","pop":4,"aliases":["dutch carrots"]},
+  {"en":"Coriander","mk":"Коријандер","emoji":"🌿","cat":"fresh","icon":"herbs","pop":4,"aliases":["continental parsley"]},
+  {"en":"Basil","mk":"Босилек","emoji":"🌿","cat":"fresh","icon":"herbs","pop":4,"aliases":["fresh basil"]},
+  {"en":"Mint","mk":"Нане","emoji":"🍃","cat":"fresh","icon":"herbs","pop":4,"aliases":["fresh mint"]},
+  {"en":"Lemongrass","mk":"Лимонова трева","emoji":"🌾","cat":"fresh","icon":"springonion","pop":4,"aliases":["kaffir lime leaves","curry leaves"]},
+  {"en":"Bean sprouts","mk":"Никулци од грав","emoji":"🌱","cat":"fresh","icon":"springonion","pop":4,"aliases":["snow pea sprouts"]},
+  {"en":"Fennel","mk":"Анасон","emoji":"🥬","cat":"fresh","icon":"celery","pop":4,"aliases":["witlof","radicchio","endive"]},
+  {"en":"Turnip","mk":"Репка","emoji":"🧄","cat":"fresh","icon":"parsnip","pop":4,"aliases":["choko","kohlrabi"]},
+  {"en":"Figs","mk":"Смокви","emoji":"🍄","cat":"fresh","icon":"dates","pop":4,"aliases":["pomegranate","lychee","dragon fruit","custard apple","persimmon"]},
+  {"en":"Nectarines","mk":"Нектарини","emoji":"🍑","cat":"fresh","icon":"apricot","pop":4,"aliases":[]},
+  {"en":"Chicken breast","mk":"Пилешки гради","emoji":"🍗","cat":"meat","icon":"chickenbreast","pop":9,"aliases":["chicken breasts","breast fillets","пилешки стек","пилешко филе","бело пилешко месо"]},
+  {"en":"Chicken thigh","mk":"Пилешки наткопани","emoji":"🍗","cat":"meat","icon":"chickenbreast","pop":8,"aliases":["chicken thighs","thigh fillets"]},
+  {"en":"Chicken drumsticks","mk":"Пилешки копани","emoji":"🍟","cat":"meat","icon":"drumstick","pop":6,"aliases":["drumsticks","wings","копани","пилешки батаци"]},
+  {"en":"Whole chicken","mk":"Цело пиле","emoji":"🐔","cat":"meat","icon":"","pop":6,"aliases":["whole chook","raw whole chicken"]},
+  {"en":"Chicken mince","mk":"Мелено пилешко месо","emoji":"🐔","cat":"meat","icon":"mince","pop":4,"aliases":["minced chicken"]},
+  {"en":"Beef mince","mk":"Мелено говедско месо","emoji":"🍔","cat":"meat","icon":"mince","pop":9,"aliases":["mince","minced beef","ground beef","premium mince","lean mince","мелено месо","говедска мелена","мелено телешко"]},
+  {"en":"Pork mince","mk":"Мелено свинско месо","emoji":"🥓","cat":"meat","icon":"mince","pop":5,"aliases":["minced pork"]},
+  {"en":"Turkey mince","mk":"Мелено мисиркино месо","emoji":"🦃","cat":"meat","icon":"mince","pop":4,"aliases":["turkey","turkey breast"]},
+  {"en":"Sausages","mk":"Колбаси","emoji":"🌭","cat":"meat","icon":"sausages","pop":8,"aliases":["snags","beef sausages","pork sausages","chipolatas","bangers"]},
+  {"en":"Kransky","mk":"Колбаси Крањски","emoji":"🌭","cat":"meat","icon":"","pop":4,"aliases":["kranskies","cheese kransky","kransky sausages","cheesy kransky"]},
+  {"en":"Frankfurts","mk":"Франкфуртски виршли","emoji":"🌭","cat":"meat","icon":"","pop":4,"aliases":["frankfurters","hot dogs","cocktail frankfurts","saveloys"]},
+  {"en":"Chorizo","mk":"Колбас чоризо","emoji":"🌭","cat":"meat","icon":"sausages","pop":4,"aliases":[]},
+  {"en":"Bacon","mk":"Сланина","emoji":"🥓","cat":"meat","icon":"bacon","pop":8,"aliases":["short cut bacon","middle bacon","streaky bacon","bacon rashers"]},
+  {"en":"Steak","mk":"Говедски стек","emoji":"🥩","cat":"meat","icon":"","pop":7,"aliases":["porterhouse","rump","sirloin","eye fillet","t-bone"]},
+  {"en":"Lamb chops","mk":"Јагнешки кременадли","emoji":"🍖","cat":"meat","icon":"chop","pop":5,"aliases":["lamb loin chops","cutlets","forequarter chops"]},
+  {"en":"Lamb leg","mk":"Јагнешки бут","emoji":"🍗","cat":"meat","icon":"lambleg","pop":4,"aliases":["lamb roast","lamb shoulder"]},
+  {"en":"Lamb mince","mk":"Мелено јагнешко месо","emoji":"🍖","cat":"meat","icon":"mince","pop":4,"aliases":["minced lamb"]},
+  {"en":"Pork chops","mk":"Свински кременадли","emoji":"🍖","cat":"meat","icon":"chop","pop":6,"aliases":["pork loin","pork cutlets"]},
+  {"en":"Pork belly","mk":"Свинска потрбушина","emoji":"🥓","cat":"meat","icon":"bacon","pop":4,"aliases":["pork roast","pork shoulder"]},
+  {"en":"Diced beef","mk":"Говедско месо на коцки","emoji":"🍲","cat":"meat","icon":"dicedbeef","pop":5,"aliases":["casserole beef","chuck","stewing beef","stir fry beef"]},
+  {"en":"Corned beef","mk":"Саламурено говедско месо","emoji":"🥪","cat":"meat","icon":"cornedbeef","pop":4,"aliases":["silverside"]},
+  {"en":"Meatballs","mk":"Ќофтиња","emoji":"🍙","cat":"meat","icon":"meatballs","pop":5,"aliases":["beef meatballs"]},
+  {"en":"Burger patties","mk":"Плескавици","emoji":"🍔","cat":"meat","icon":"patties","pop":4,"aliases":["burgers","beef patties"]},
+  {"en":"Schnitzel","mk":"Шницла","emoji":"🧆","cat":"meat","icon":"chickenbreast","pop":5,"aliases":["chicken schnitzel","crumbed chicken","kiev","chicken kiev"]},
+  {"en":"Marinated meat","mk":"Маринирано месо","emoji":"🍢","cat":"meat","icon":"patties","pop":4,"aliases":["honey soy chicken","bbq meat"]},
+  {"en":"Salmon","mk":"Лосос","emoji":"🍣","cat":"meat","icon":"salmonfillet","pop":6,"aliases":["salmon fillets","atlantic salmon"]},
+  {"en":"Fish fillets","mk":"Рибни филети","emoji":"🐟","cat":"meat","icon":"","pop":7,"aliases":["basa","white fish","hoki","flathead"]},
+  {"en":"Prawns","mk":"Ракчиња","emoji":"🦐","cat":"meat","icon":"","pop":6,"aliases":["fresh prawns","cooked prawns","шкампи"]},
+  {"en":"Kangaroo","mk":"Месо од кенгур","emoji":"🦘","cat":"meat","icon":"","pop":2,"aliases":["roo mince","kangaroo steak"]},
+  {"en":"Duck","mk":"Патка","emoji":"🦆","cat":"meat","icon":"","pop":2,"aliases":["duck breast"]},
+  {"en":"Roast chicken","mk":"Печено пиле","emoji":"🍗","cat":"meat","icon":"roastchook","pop":4,"aliases":["whole roast chicken","roast chook"]},
+  {"en":"Rotisserie chicken","mk":"Пиле печено на ражен","emoji":"🐔","cat":"meat","icon":"roastchook","pop":5,"aliases":["hot chicken","bbq chicken","cooked chicken","charcoal chicken"]},
+  {"en":"Scotch fillet","mk":"Рибај стек","emoji":"🥩","cat":"meat","icon":"chop","pop":4,"aliases":[]},
+  {"en":"Lamb cutlets","mk":"Јагнешки котлети","emoji":"🍖","cat":"meat","icon":"chop","pop":4,"aliases":[]},
+  {"en":"Gravy beef","mk":"Говедско месо за вариво","emoji":"🍲","cat":"meat","icon":"dicedbeef","pop":4,"aliases":["chuck steak"]},
+  {"en":"Rissoles","mk":"Месни плескавички","emoji":"🍔","cat":"meat","icon":"patties","pop":4,"aliases":[]},
+  {"en":"Sardines fresh","mk":"Свежи сардини","emoji":"🐟","cat":"meat","icon":"salmonfillet","pop":4,"aliases":["whitebait"]},
+  {"en":"Chicken wings","mk":"Пилешки крилца","emoji":"🍗","cat":"meat","icon":"drumstick","pop":4,"aliases":[]},
+  {"en":"Chicken tenderloins","mk":"Пилешко внатрешно филе","emoji":"🍗","cat":"meat","icon":"chickenbreast","pop":4,"aliases":["tenderloins"]},
+  {"en":"Beef strips","mk":"Говедско месо на ленти","emoji":"🥪","cat":"meat","icon":"dicedbeef","pop":4,"aliases":["stir-fry strips"]},
+  {"en":"Rump steak","mk":"Говедски стек од бут","emoji":"🥩","cat":"meat","icon":"chop","pop":4,"aliases":[]},
+  {"en":"Lamb shanks","mk":"Јагнешки коленици","emoji":"🍖","cat":"meat","icon":"lambleg","pop":4,"aliases":["shanks"]},
+  {"en":"Pork ribs","mk":"Свински ребра","emoji":"🍖","cat":"meat","icon":"chop","pop":4,"aliases":["beef ribs","ribs"]},
+  {"en":"Osso bucco","mk":"Осо буко","emoji":"🍲","cat":"meat","icon":"dicedbeef","pop":4,"aliases":[]},
+  {"en":"Barramundi","mk":"Риба барамунди","emoji":"🐟","cat":"meat","icon":"salmonfillet","pop":4,"aliases":["snapper","whiting"]},
+  {"en":"Calamari","mk":"Лигњи","emoji":"🦑","cat":"meat","icon":"tinnedfish","pop":4,"aliases":["squid","calamari rings"]},
+  {"en":"Mussels","mk":"Школки","emoji":"🦪","cat":"meat","icon":"tinnedfish","pop":4,"aliases":["oysters","scallops","marinara mix"]},
+  {"en":"Ham","mk":"Шунка","emoji":"🥪","cat":"deli","icon":"hamslices","pop":4,"aliases":["sliced ham","leg ham","ham off the bone"]},
+  {"en":"Salami","mk":"Салама","emoji":"🍕","cat":"deli","icon":"salami","pop":4,"aliases":["pepperoni sliced","mild salami"]},
+  {"en":"Prosciutto","mk":"Пршута","emoji":"🥓","cat":"deli","icon":"bacon","pop":4,"aliases":[]},
+  {"en":"Kabana","mk":"Колбас кабана","emoji":"🌭","cat":"deli","icon":"sausages","pop":4,"aliases":["cabanossi","twiggy sticks"]},
+  {"en":"Turkey slices","mk":"Мисиркини парчиња","emoji":"🦃","cat":"deli","icon":"hamslices","pop":4,"aliases":["shaved turkey","shaved chicken","chicken slices"]},
+  {"en":"Fresh pasta","mk":"Свежи тестенини","emoji":"🥟","cat":"deli","icon":"freshpasta","pop":4,"aliases":["filled pasta","ravioli","tortellini","fettuccine fresh"]},
+  {"en":"Fresh gnocchi","mk":"Свежи њоки","emoji":"🥟","cat":"deli","icon":"gnocchi","pop":4,"aliases":["gnocchi"]},
+  {"en":"Chilled ready meal","mk":"Готов оброк од фрижидер","emoji":"🍱","cat":"deli","icon":"","pop":4,"aliases":["ready meal","lasagne chilled","butter chicken meal","meal kit chilled"]},
+  {"en":"Fresh pizza","mk":"Свежа пица","emoji":"🍕","cat":"deli","icon":"","pop":4,"aliases":["chilled pizza"]},
+  {"en":"Quiche","mk":"Киш","emoji":"🥧","cat":"deli","icon":"","pop":4,"aliases":[]},
+  {"en":"Fresh soup","mk":"Свежа супа","emoji":"🍲","cat":"deli","icon":"","pop":4,"aliases":["chilled soup"]},
+  {"en":"Tofu","mk":"Тофу","emoji":"🧊","cat":"deli","icon":"tofu","pop":4,"aliases":["firm tofu","silken tofu"]},
+  {"en":"Sushi","mk":"Суши","emoji":"🍣","cat":"deli","icon":"","pop":4,"aliases":["sushi rolls","sushi pack"]},
+  {"en":"Olives","mk":"Маслинки","emoji":"🫒","cat":"deli","icon":"olives","pop":4,"aliases":["marinated olives","kalamata"]},
+  {"en":"Shaved ham","mk":"Тенко сечена шунка","emoji":"🥪","cat":"deli","icon":"hamslices","pop":4,"aliases":["devon","fritz","luncheon"]},
+  {"en":"Smoked salmon","mk":"Чаден лосос","emoji":"🍣","cat":"deli","icon":"salmonfillet","pop":4,"aliases":[]},
+  {"en":"Coffee beans","mk":"Кафе во зрно","emoji":"☕","cat":"coffee","icon":"coffee","pop":4,"aliases":["beans coffee","whole beans"]},
+  {"en":"Ground coffee","mk":"Мелено кафе","emoji":"☕","cat":"coffee","icon":"coffee","pop":8,"aliases":["coffee","espresso coffee","plunger coffee","кафе","турско кафе"]},
+  {"en":"Instant coffee","mk":"Инстант кафе","emoji":"☕","cat":"coffee","icon":"coffee","pop":4,"aliases":["nescafe","moccona"]},
+  {"en":"Coffee pods","mk":"Капсули за кафе","emoji":"☕","cat":"coffee","icon":"","pop":4,"aliases":["expressi","pods","capsules","nespresso pods"]},
+  {"en":"Tea bags","mk":"Чај во кесички","emoji":"🫖","cat":"coffee","icon":"","pop":4,"aliases":["tea","black tea","breakfast tea","earl grey"]},
+  {"en":"Green tea","mk":"Зелен чај","emoji":"🍵","cat":"coffee","icon":"","pop":4,"aliases":["herbal tea","peppermint tea","chamomile"]},
+  {"en":"Chai","mk":"Зачинет чај","emoji":"🍵","cat":"coffee","icon":"","pop":4,"aliases":["chai latte"]},
+  {"en":"Hot chocolate","mk":"Топло чоколадо","emoji":"☕","cat":"coffee","icon":"","pop":4,"aliases":["drinking chocolate"]},
+  {"en":"Milo","mk":"Мило (какао пијалак)","emoji":"🥤","cat":"coffee","icon":"milotin","pop":4,"aliases":[]},
+  {"en":"Biscuits","mk":"Бисквити","emoji":"🍪","cat":"coffee","icon":"biscuits","pop":6,"aliases":["bickies","sweet biscuits","choc chip cookies","cookies","scotch fingers","monte carlo"]},
+  {"en":"Tim Tams","mk":"Тим Там бисквити","emoji":"🍪","cat":"coffee","icon":"timtam","pop":4,"aliases":["timtams","tim tam"]},
+  {"en":"Oreos","mk":"Орео бисквити","emoji":"🍪","cat":"coffee","icon":"oreo","pop":4,"aliases":["oreo"]},
+  {"en":"Chocolate block","mk":"Чоколадо","emoji":"🍫","cat":"coffee","icon":"chocblock","pop":4,"aliases":["choc block","dairy fine","chocolate","choccy","milk chocolate"]},
+  {"en":"Lollies","mk":"Бонбони","emoji":"🍬","cat":"coffee","icon":"","pop":4,"aliases":["snakes","party mix","gummies","jelly babies","sour lollies"]},
+  {"en":"Crackers","mk":"Крекери","emoji":"🧈","cat":"coffee","icon":"biscuits","pop":6,"aliases":["water crackers","jatz","cruskits","vita weat","sao"]},
+  {"en":"Muesli bars","mk":"Мусли плочки","emoji":"🍫","cat":"coffee","icon":"snackbar","pop":5,"aliases":["snack bars","lcms","le snak","nut bars","oat bars","breakfast bars"]},
+  {"en":"Protein bars","mk":"Протеински плочки","emoji":"💪","cat":"coffee","icon":"snackbar","pop":4,"aliases":["protein powder","protein shake"]},
+  {"en":"Shortbread","mk":"Путер бисквити","emoji":"🍪","cat":"coffee","icon":"biscuits","pop":4,"aliases":[]},
+  {"en":"Rice crackers","mk":"Оризови крекери","emoji":"🍘","cat":"coffee","icon":"biscuits","pop":4,"aliases":[]},
+  {"en":"Dark chocolate","mk":"Темно чоколадо","emoji":"🍫","cat":"coffee","icon":"chocblock","pop":4,"aliases":["cooking chocolate"]},
+  {"en":"Milk","mk":"Млеко","emoji":"🥛","cat":"dairy","icon":"milkcarton","pop":10,"aliases":["full cream milk","lite milk","skim milk","2 litre milk","3 litre milk"]},
+  {"en":"Lactose free milk","mk":"Млеко без лактоза","emoji":"🍼","cat":"dairy","icon":"milkcarton","pop":4,"aliases":["zymil"]},
+  {"en":"Long life milk","mk":"Трајно млеко","emoji":"📦","cat":"dairy","icon":"milkcarton","pop":5,"aliases":["uht milk","longlife milk"]},
+  {"en":"Oat milk","mk":"Овесно млеко","emoji":"🌾","cat":"dairy","icon":"milkcarton","pop":5,"aliases":[]},
+  {"en":"Almond milk","mk":"Бадемово млеко","emoji":"🌰","cat":"dairy","icon":"milkcarton","pop":5,"aliases":["soy milk","plant milk"]},
+  {"en":"Buttermilk","mk":"Матеница","emoji":"🧈","cat":"dairy","icon":"milkcarton","pop":2,"aliases":[]},
+  {"en":"Kefir","mk":"Кефир","emoji":"🍶","cat":"dairy","icon":"milkcarton","pop":2,"aliases":["yoghurt drink","yakult","probiotic drink"]},
+  {"en":"Yoghurt","mk":"Јогурт","emoji":"🍦","cat":"dairy","icon":"yoghurt","pop":8,"aliases":["yogurt","vanilla yoghurt","natural yoghurt","јогурт","кисело млеко","yogurt"]},
+  {"en":"Yoghurt pouches","mk":"Јогурт во кесички","emoji":"🍦","cat":"dairy","icon":"yogpouch","pop":4,"aliases":["kids yoghurt","squeezie yoghurt","yoghurt squeezies"]},
+  {"en":"Cheese block","mk":"Кашкавал во парче","emoji":"🧀","cat":"dairy","icon":"cheesewedge","pop":9,"aliases":["tasty cheese","cheddar","colby","vintage cheese","кашкавал","cheese"]},
+  {"en":"Shredded cheese","mk":"Рендан кашкавал","emoji":"🍕","cat":"dairy","icon":"shredded","pop":8,"aliases":["grated cheese","mozzarella shredded","pizza cheese"]},
+  {"en":"Cheese slices","mk":"Кашкавал на парчиња","emoji":"🥪","cat":"dairy","icon":"cheeseslice","pop":6,"aliases":["sandwich cheese"]},
+  {"en":"Cheese sticks","mk":"Стапчиња од кашкавал","emoji":"🧀","cat":"dairy","icon":"cheeseslice","pop":4,"aliases":["cheese snacks","babybel","cheese dippers"]},
+  {"en":"Feta","mk":"Фета сирење","emoji":"🧊","cat":"dairy","icon":"cheesewedge","pop":6,"aliases":["fetta","сирење","бело сирење","фета"]},
+  {"en":"Parmesan","mk":"Пармезан","emoji":"🍝","cat":"dairy","icon":"cheesewedge","pop":6,"aliases":["shaved parmesan","grated parmesan","pecorino"]},
+  {"en":"Haloumi","mk":"Халуми","emoji":"🍳","cat":"dairy","icon":"cheesewedge","pop":5,"aliases":["halloumi"]},
+  {"en":"Brie","mk":"Бри","emoji":"🧀","cat":"dairy","icon":"cheesewedge","pop":3,"aliases":["camembert","double cream brie","triple cream"]},
+  {"en":"Blue cheese","mk":"Сино сирење","emoji":"🧀","cat":"dairy","icon":"cheesewedge","pop":3,"aliases":["gorgonzola","stilton","blue vein"]},
+  {"en":"Goat cheese","mk":"Козјо сирење","emoji":"🐐","cat":"dairy","icon":"cheesewedge","pop":3,"aliases":["chevre","goats cheese","goat's cheese"]},
+  {"en":"Bocconcini","mk":"Топчиња моцарела","emoji":"🥚","cat":"dairy","icon":"cheesewedge","pop":3,"aliases":["fresh mozzarella","mozzarella ball"]},
+  {"en":"Ricotta","mk":"Рикота","emoji":"🥄","cat":"dairy","icon":"creamtub","pop":5,"aliases":["ricotta cheese"]},
+  {"en":"Cottage cheese","mk":"Зрнесто свежо сирење","emoji":"🥄","cat":"dairy","icon":"creamtub","pop":3,"aliases":["cottage"]},
+  {"en":"Mascarpone","mk":"Маскарпоне","emoji":"🧀","cat":"dairy","icon":"creamtub","pop":3,"aliases":["mascarpone cheese"]},
+  {"en":"Cream cheese","mk":"Крем сирење","emoji":"🥯","cat":"dairy","icon":"creamtub","pop":6,"aliases":["philadelphia","philly"]},
+  {"en":"Butter","mk":"Путер","emoji":"🧈","cat":"dairy","icon":"butter","pop":9,"aliases":["salted butter","unsalted butter"]},
+  {"en":"Margarine","mk":"Маргарин","emoji":"🧈","cat":"dairy","icon":"butter","pop":6,"aliases":["spread","nuttelex","olive spread"]},
+  {"en":"Cream","mk":"Слатка павлака","emoji":"🍦","cat":"dairy","icon":"creamtub","pop":7,"aliases":["pouring cream","double cream","слатка сметана"]},
+  {"en":"Sour cream","mk":"Кисела павлака","emoji":"🥄","cat":"dairy","icon":"sourcream","pop":7,"aliases":["light sour cream","павлака","кисела сметана"]},
+  {"en":"Custard","mk":"Ванила крем","emoji":"🍮","cat":"dairy","icon":"custardtub","pop":5,"aliases":["vanilla custard"]},
+  {"en":"Dessert","mk":"Десерт","emoji":"🍰","cat":"dairy","icon":"","pop":4,"aliases":["chocolate mousse","cheesecake","tiramisu","jelly cups","panna cotta"]},
+  {"en":"Dips","mk":"Намази","emoji":"🥘","cat":"dairy","icon":"dipstub","pop":4,"aliases":["hommus"]},
+  {"en":"Juice","mk":"Сок","emoji":"🧃","cat":"dairy","icon":"juice","pop":7,"aliases":["oj","tropical juice"]},
+  {"en":"Iced coffee","mk":"Ладно кафе","emoji":"🥛","cat":"dairy","icon":"juice","pop":4,"aliases":["flavoured milk","up and go"]},
+  {"en":"Hummus","mk":"Хумус","emoji":"🧆","cat":"dairy","icon":"dipstub","pop":4,"aliases":["hommous"]},
+  {"en":"Tzatziki","mk":"Ѕаѕики","emoji":"🥒","cat":"dairy","icon":"dipstub","pop":4,"aliases":["цацики","таратор"]},
+  {"en":"Guacamole","mk":"Гвакамоле","emoji":"🥑","cat":"dairy","icon":"dipstub","pop":4,"aliases":["guac"]},
+  {"en":"French onion dip","mk":"Намаз од кромид","emoji":"🧅","cat":"dairy","icon":"dipstub","pop":4,"aliases":["onion dip"]},
+  {"en":"Beetroot dip","mk":"Намаз од цвекло","emoji":"🟣","cat":"dairy","icon":"dipstub","pop":4,"aliases":[]},
+  {"en":"Greek yoghurt","mk":"Грчки јогурт","emoji":"🥛","cat":"dairy","icon":"yoghurt","pop":7,"aliases":["greek style yoghurt","грчки јогурт","грчко кисело млеко"]},
+  {"en":"Thickened cream","mk":"Згусната слатка павлака","emoji":"🍦","cat":"dairy","icon":"creamtub","pop":4,"aliases":[]},
+  {"en":"Choc milk","mk":"Чоколадно млеко","emoji":"🥛","cat":"dairy","icon":"milkcarton","pop":4,"aliases":[]},
+  {"en":"A2 milk","mk":"А2 млеко","emoji":"🥛","cat":"dairy","icon":"milkcarton","pop":4,"aliases":["a2"]},
+  {"en":"Pure cream","mk":"Слатка павлака без згуснувач","emoji":"🍦","cat":"dairy","icon":"creamtub","pop":4,"aliases":[]},
+  {"en":"Soft drink","mk":"Газиран сок","emoji":"🥤","cat":"centre","icon":"softdrink","pop":4,"aliases":["coke","soda","pepsi","solo","fanta","sprite"]},
+  {"en":"Sparkling water","mk":"Газирана вода","emoji":"💧","cat":"centre","icon":"water","pop":4,"aliases":["soda water","mineral water"]},
+  {"en":"Bottled water","mk":"Флаширана вода","emoji":"💧","cat":"centre","icon":"water","pop":4,"aliases":["water bottles","spring water"]},
+  {"en":"Cordial","mk":"Сируп за разредување","emoji":"🧃","cat":"centre","icon":"cordial","pop":4,"aliases":[]},
+  {"en":"Iced tea","mk":"Леден чај","emoji":"🧃","cat":"centre","icon":"","pop":4,"aliases":[]},
+  {"en":"Energy drink","mk":"Енергетски пијалак","emoji":"⚡","cat":"centre","icon":"energydrink","pop":4,"aliases":["red bull","v drink","monster"]},
+  {"en":"Sports drink","mk":"Спортски пијалак","emoji":"⚡","cat":"centre","icon":"energydrink","pop":4,"aliases":["gatorade","powerade","electrolytes","hydralyte"]},
+  {"en":"Kombucha","mk":"Комбуха","emoji":"🧃","cat":"centre","icon":"","pop":4,"aliases":[]},
+  {"en":"Special Buys","mk":"Специјални понуди","emoji":"🛍️","cat":"centre","icon":"","pop":4,"aliases":["specials","middle aisle","aisle of wonder"]},
+  {"en":"Batteries","mk":"Батерии","emoji":"🔋","cat":"centre","icon":"batteries","pop":4,"aliases":["aa batteries","aaa","battery"]},
+  {"en":"Light globes","mk":"Сијалици","emoji":"💡","cat":"centre","icon":"","pop":4,"aliases":["light bulbs","globes"]},
+  {"en":"Candles","mk":"Свеќи","emoji":"🕯️","cat":"centre","icon":"","pop":4,"aliases":["matches","lighters"]},
+  {"en":"Lemonade","mk":"Лимонада","emoji":"🍋","cat":"centre","icon":"softdrink","pop":4,"aliases":["lemon squash"]},
+  {"en":"Cola","mk":"Кола","emoji":"🥤","cat":"centre","icon":"softdrink","pop":4,"aliases":["coke zero","diet coke","pepsi max"]},
+  {"en":"Ginger beer","mk":"Безалкохолен пијалак од ѓумбир","emoji":"🫙","cat":"centre","icon":"softdrink","pop":4,"aliases":["ginger ale"]},
+  {"en":"Tonic water","mk":"Тоник","emoji":"🥂","cat":"centre","icon":"water","pop":4,"aliases":[]},
+  {"en":"Orange juice","mk":"Сок од портокал","emoji":"🍊","cat":"centre","icon":"juice","pop":4,"aliases":[]},
+  {"en":"Apple juice","mk":"Сок од јаболко","emoji":"🍎","cat":"centre","icon":"juice","pop":4,"aliases":[]},
+  {"en":"Cranberry juice","mk":"Сок од брусница","emoji":"🔴","cat":"centre","icon":"juice","pop":4,"aliases":[]},
+  {"en":"Coconut water","mk":"Кокосова вода","emoji":"🥥","cat":"centre","icon":"water","pop":4,"aliases":[]},
+  {"en":"Beer","mk":"Пиво","emoji":"🍺","cat":"centre","icon":"softdrink","pop":4,"aliases":["stubbies","cans of beer","six pack"]},
+  {"en":"Wine","mk":"Вино","emoji":"🍷","cat":"centre","icon":"oilbottle","pop":4,"aliases":["red wine","white wine","bottle of wine"]},
+  {"en":"Sparkling wine","mk":"Пенливо вино","emoji":"🍾","cat":"centre","icon":"oilbottle","pop":4,"aliases":["prosecco","champagne"]},
+  {"en":"Weet-Bix","mk":"Вит-Бикс (пченични плочки)","emoji":"🍪","cat":"cereal","icon":"weetbix","pop":4,"aliases":["weetbix","wheat biscuits"]},
+  {"en":"Cereal","mk":"Житарки за појадок","emoji":"🥣","cat":"cereal","icon":"cornflakes","pop":7,"aliases":["corn flakes","rice bubbles","cheerios","sultana bran","special k","coco pops"]},
+  {"en":"Nutri-Grain","mk":"Нутри-Грејн","emoji":"🌾","cat":"cereal","icon":"cornflakes","pop":4,"aliases":["nutrigrain"]},
+  {"en":"Oats","mk":"Овесни снегулки","emoji":"🌾","cat":"cereal","icon":"","pop":7,"aliases":["rolled oats","quick oats","steel cut oats"]},
+  {"en":"Porridge sachets","mk":"Кесички овесна каша","emoji":"🥣","cat":"cereal","icon":"","pop":4,"aliases":["porridge","oat sachets","instant porridge"]},
+  {"en":"Muesli","mk":"Мусли","emoji":"🌰","cat":"cereal","icon":"muesli","pop":4,"aliases":["granola","toasted muesli"]},
+  {"en":"Pancake mix","mk":"Мешавина за палачинки","emoji":"🥞","cat":"cereal","icon":"","pop":4,"aliases":["pancake shaker","pancakes"]},
+  {"en":"Breakfast drink","mk":"Напиток за појадок","emoji":"🥛","cat":"cereal","icon":"","pop":4,"aliases":["up n go","breakfast shake"]},
+  {"en":"Cornflakes","mk":"Пченкарни снегулки","emoji":"🥣","cat":"cereal","icon":"cornflakes","pop":4,"aliases":["bran flakes"]},
+  {"en":"Laundry liquid","mk":"Течен детергент за алишта","emoji":"🧺","cat":"house","icon":"laundry","pop":4,"aliases":["laundry detergent","washing liquid","laundry pods"]},
+  {"en":"Laundry powder","mk":"Прашок за перење","emoji":"🧺","cat":"house","icon":"laundry","pop":8,"aliases":["washing powder"]},
+  {"en":"Fabric softener","mk":"Омекнувач за алишта","emoji":"🧺","cat":"house","icon":"laundry","pop":4,"aliases":["comfort","cuddly"]},
+  {"en":"Stain remover","mk":"Средство за дамки","emoji":"🧺","cat":"house","icon":"stainremover","pop":4,"aliases":["napisan","vanish","prewash"]},
+  {"en":"Dishwashing liquid","mk":"Течност за миење садови","emoji":"🧽","cat":"house","icon":"dishliquid","pop":8,"aliases":["dish soap","detergent","dish liquid"]},
+  {"en":"Dishwasher tablets","mk":"Таблети за машина за садови","emoji":"🍽","cat":"house","icon":"dishwashertab","pop":7,"aliases":["dishy tablets","finish tablets","dishwasher pods","dishwashing tablets","dishwashing tablet","dishwasher tablet","dish washing tablets","dish washer tablets","таблети за садови"]},
+  {"en":"Sponges","mk":"Сунѓери","emoji":"🧽","cat":"house","icon":"sponge","pop":6,"aliases":["chux","cleaning cloths"]},
+  {"en":"Scourers","mk":"Жици за садови","emoji":"🧽","cat":"house","icon":"sponge","pop":4,"aliases":["scourer","steel wool","scrubbing pads"]},
+  {"en":"Dishcloths","mk":"Крпи за миење садови","emoji":"🧺","cat":"house","icon":"dishcloth","pop":4,"aliases":["dish cloth","wash cloths"]},
+  {"en":"Tea towels","mk":"Кујнски крпи","emoji":"🧻","cat":"house","icon":"dishcloth","pop":4,"aliases":["tea towel","kitchen towels"]},
+  {"en":"Wet wipes","mk":"Влажни марамчиња","emoji":"🧻","cat":"house","icon":"","pop":4,"aliases":["wet wipe","wet ones"]},
+  {"en":"Serviettes","mk":"Салфетки","emoji":"🧻","cat":"house","icon":"","pop":4,"aliases":["napkins","paper napkins"]},
+  {"en":"Insect repellent","mk":"Средство против инсекти за кожа","emoji":"🦟","cat":"house","icon":"","pop":4,"aliases":["aeroguard","bug spray","mosquito repellent"]},
+  {"en":"Rubber gloves","mk":"Гумени ракавици","emoji":"🧤","cat":"house","icon":"","pop":4,"aliases":["cleaning gloves","dish gloves","marigolds"]},
+  {"en":"Garbage bags","mk":"Кеси за ѓубре","emoji":"🗑️","cat":"house","icon":"binbag","pop":4,"aliases":["bin bags"]},
+  {"en":"Paper towel","mk":"Кујнска хартија","emoji":"🧻","cat":"house","icon":"toiletroll","pop":8,"aliases":["kitchen towel","paper towels","кујнски брисач","хартиени крпи"]},
+  {"en":"Toilet paper","mk":"Тоалетна хартија","emoji":"🧻","cat":"house","icon":"toiletroll","pop":9,"aliases":["loo paper","toilet rolls","dunny paper","tp","тоалетна","тоалет папир"]},
+  {"en":"Tissues","mk":"Хартиени марамчиња","emoji":"🤧","cat":"house","icon":"tissuebox","pop":4,"aliases":["tissue box"]},
+  {"en":"Cleaning spray","mk":"Спреј за чистење","emoji":"🧴","cat":"house","icon":"dishliquid","pop":6,"aliases":["multipurpose spray","spray and wipe","shower cleaner"]},
+  {"en":"Toilet cleaner","mk":"Средство за чистење тоалет","emoji":"🚽","cat":"house","icon":"","pop":4,"aliases":["bluey"]},
+  {"en":"Bleach","mk":"Белило","emoji":"🧪","cat":"house","icon":"dishliquid","pop":3,"aliases":[]},
+  {"en":"Disinfectant wipes","mk":"Марамчиња за дезинфекција","emoji":"🧼","cat":"house","icon":"","pop":4,"aliases":["cleaning wipes","antibacterial wipes"]},
+  {"en":"Air freshener","mk":"Освежувач за воздух","emoji":"🌸","cat":"house","icon":"","pop":2,"aliases":["glen 20","room spray"]},
+  {"en":"Insect spray","mk":"Спреј против инсекти","emoji":"🪰","cat":"house","icon":"","pop":4,"aliases":["mortein","ant killer","mozzie spray"]},
+  {"en":"Foil","mk":"Алуминиумска фолија","emoji":"🌟","cat":"house","icon":"foil","pop":4,"aliases":["aluminium foil","alfoil"]},
+  {"en":"Cling wrap","mk":"Проѕирна фолија","emoji":"🌟","cat":"house","icon":"clingwrap","pop":4,"aliases":["glad wrap","plastic wrap"]},
+  {"en":"Baking paper","mk":"Хартија за печење","emoji":"🌟","cat":"house","icon":"bakingpaper","pop":4,"aliases":[]},
+  {"en":"Zip lock bags","mk":"Кеси со затворач","emoji":"👝","cat":"house","icon":"ziplock","pop":4,"aliases":["sandwich bags","freezer bags","snap lock bags"]},
+  {"en":"Dog food","mk":"Храна за кучиња","emoji":"🐕","cat":"house","icon":"","pop":4,"aliases":["dry dog food","dog biscuits","dog roll"]},
+  {"en":"Dog treats","mk":"Награди за кучиња","emoji":"🦴","cat":"house","icon":"","pop":4,"aliases":["dental sticks","schmackos"]},
+  {"en":"Dog poo bags","mk":"Кесички за кучешки измет","emoji":"🐕","cat":"house","icon":"","pop":4,"aliases":["poo bags"]},
+  {"en":"Cat food","mk":"Храна за мачки","emoji":"🐈","cat":"house","icon":"","pop":4,"aliases":["dry cat food","wet cat food"]},
+  {"en":"Kitty litter","mk":"Песок за мачки","emoji":"🐈","cat":"house","icon":"","pop":4,"aliases":["cat litter"]},
+  {"en":"Nappies","mk":"Пелени","emoji":"👶","cat":"house","icon":"","pop":4,"aliases":["mamia nappies","nappy pants"]},
+  {"en":"Huggies","mk":"Пелени Хагис","emoji":"👶","cat":"house","icon":"","pop":4,"aliases":["huggies nappies"]},
+  {"en":"Baby wipes","mk":"Влажни марамчиња за бебиња","emoji":"👶","cat":"house","icon":"","pop":4,"aliases":["wipes"]},
+  {"en":"Baby formula","mk":"Адаптирано млеко за бебиња","emoji":"🍼","cat":"house","icon":"","pop":4,"aliases":["formula"]},
+  {"en":"Shampoo","mk":"Шампон","emoji":"🧴","cat":"house","icon":"shampoo","pop":6,"aliases":[]},
+  {"en":"Conditioner","mk":"Регенератор за коса","emoji":"💈","cat":"house","icon":"conditioner","pop":4,"aliases":[]},
+  {"en":"Body wash","mk":"Гел за туширање","emoji":"🧴","cat":"house","icon":"shampoo","pop":4,"aliases":["shower gel","body cleanser"]},
+  {"en":"Soap","mk":"Сапун","emoji":"🧼","cat":"house","icon":"barsoap","pop":4,"aliases":["bar soap","hand soap bar"]},
+  {"en":"Hand soap","mk":"Сапун за раце","emoji":"🧼","cat":"house","icon":"handsoap","pop":6,"aliases":["hand wash"]},
+  {"en":"Hand sanitiser","mk":"Средство за дезинфекција на раце","emoji":"🧼","cat":"house","icon":"sanitiser","pop":4,"aliases":["sanitiser"]},
+  {"en":"Toothpaste","mk":"Паста за заби","emoji":"🪥","cat":"house","icon":"","pop":6,"aliases":[]},
+  {"en":"Toothbrush","mk":"Четка за заби","emoji":"🪥","cat":"house","icon":"toothbrush","pop":4,"aliases":["toothbrushes","electric toothbrush heads"]},
+  {"en":"Mouthwash","mk":"Течност за плакнење на устата","emoji":"🪥","cat":"house","icon":"","pop":4,"aliases":["listerine"]},
+  {"en":"Dental floss","mk":"Конец за заби","emoji":"🦷","cat":"house","icon":"","pop":4,"aliases":["floss","floss picks","interdental"]},
+  {"en":"Deodorant","mk":"Дезодоранс","emoji":"💨","cat":"house","icon":"","pop":4,"aliases":["antiperspirant"]},
+  {"en":"Sunscreen","mk":"Крем за сончање","emoji":"🌞","cat":"house","icon":"","pop":4,"aliases":["sunblock","spf"]},
+  {"en":"Moisturiser","mk":"Хидратантна крема","emoji":"🧴","cat":"house","icon":"moisturiser","pop":4,"aliases":["face cream"]},
+  {"en":"Razors","mk":"Бричеви","emoji":"🪒","cat":"house","icon":"","pop":4,"aliases":["razor blades","disposable razors"]},
+  {"en":"Shaving cream","mk":"Крема за бричење","emoji":"🧴","cat":"house","icon":"shampoo","pop":4,"aliases":["shaving gel","shave foam"]},
+  {"en":"Paracetamol","mk":"Парацетамол","emoji":"💊","cat":"house","icon":"","pop":4,"aliases":["panadol","paracetamol tablets"]},
+  {"en":"Ibuprofen","mk":"Ибупрофен","emoji":"💊","cat":"house","icon":"","pop":4,"aliases":["nurofen","advil","anti-inflammatory"]},
+  {"en":"Vitamins","mk":"Витамини","emoji":"💊","cat":"house","icon":"vitamins","pop":4,"aliases":["multivitamin","vitamin c"]},
+  {"en":"Bandaids","mk":"Фластери","emoji":"🩹","cat":"house","icon":"","pop":4,"aliases":["band aids","plasters","first aid"]},
+  {"en":"Cotton buds","mk":"Стапчиња за уши","emoji":"🧯","cat":"house","icon":"cottonbuds","pop":2,"aliases":["cotton tips","ear buds"]},
+  {"en":"Cotton balls","mk":"Памучни топчиња","emoji":"☁️","cat":"house","icon":"cottonbuds","pop":4,"aliases":["cotton wool","makeup pads","cotton rounds"]},
+  {"en":"Pads","mk":"Хигиенски влошки","emoji":"🩸","cat":"house","icon":"padsbox","pop":4,"aliases":["sanitary pads","period pads"]},
+  {"en":"Tampons","mk":"Тампони","emoji":"🧵","cat":"house","icon":"tamponbox","pop":4,"aliases":["tampon"]},
+  {"en":"Panty liners","mk":"Дневни влошки","emoji":"🩹","cat":"house","icon":"padsbox","pop":4,"aliases":["liners","pantyliners"]},
+  {"en":"Bird seed","mk":"Храна за птици","emoji":"🐦","cat":"house","icon":"","pop":4,"aliases":["fish food","small pet food"]},
+  {"en":"Kitchen degreaser","mk":"Кујнски одмастувач","emoji":"🧴","cat":"house","icon":"dishliquid","pop":4,"aliases":["degreaser","kitchen degreaser spray","degreasing spray"]},
+  {"en":"Glass cleaner","mk":"Средство за чистење стакло","emoji":"🪟","cat":"house","icon":"stainremover","pop":4,"aliases":["window cleaner","windex"]},
+  {"en":"Bathroom cleaner","mk":"Средство за чистење бања","emoji":"🛁","cat":"house","icon":"stainremover","pop":4,"aliases":["mould spray"]},
+  {"en":"Fly spray","mk":"Спреј против муви","emoji":"🪰","cat":"house","icon":"stainremover","pop":4,"aliases":[]},
+  {"en":"Wet dog food","mk":"Влажна храна за кучиња","emoji":"🐕","cat":"house","icon":"tinned","pop":4,"aliases":[]},
+  {"en":"Fish oil","mk":"Рибино масло","emoji":"💊","cat":"house","icon":"vitamins","pop":4,"aliases":[]},
+  {"en":"Dishwasher powder","mk":"Прашок за машина за садови","emoji":"🍽️","cat":"house","icon":"dishwashertab","pop":4,"aliases":["rinse aid"]},
+  {"en":"Oven cleaner","mk":"Средство за чистење рерна","emoji":"🧴","cat":"house","icon":"stainremover","pop":4,"aliases":["floor cleaner","mould remover","drain cleaner"]},
+  {"en":"Bin liners","mk":"Кеси за канта","emoji":"🗑️","cat":"house","icon":"ziplock","pop":4,"aliases":[]},
+  {"en":"Skewers","mk":"Стапчиња за раженчиња","emoji":"🍢","cat":"house","icon":"spices","pop":4,"aliases":["bamboo skewers","toothpicks"]},
+  {"en":"Body lotion","mk":"Лосион за тело","emoji":"🫙","cat":"house","icon":"moisturiser","pop":4,"aliases":["hand cream","body butter"]},
+  {"en":"Lip balm","mk":"Балсам за усни","emoji":"💋","cat":"house","icon":"","pop":4,"aliases":["chapstick"]},
+  {"en":"Face wash","mk":"Гел за миење лице","emoji":"🧼","cat":"house","icon":"shampoo","pop":4,"aliases":["micellar water","makeup remover","cleanser"]},
+  {"en":"Hair spray","mk":"Лак за коса","emoji":"💨","cat":"house","icon":"shampoo","pop":4,"aliases":["hair gel","dry shampoo","hair mousse"]},
+  {"en":"Nail polish remover","mk":"Отстранувач на лак за нокти","emoji":"💅","cat":"house","icon":"shampoo","pop":4,"aliases":[]},
+  {"en":"Throat lozenges","mk":"Пастили за грло","emoji":"🍬","cat":"house","icon":"vitamins","pop":4,"aliases":["cough syrup","cold and flu","strepsils"]},
+  {"en":"Antihistamine","mk":"Антихистаминик","emoji":"🌸","cat":"house","icon":"vitamins","pop":4,"aliases":["hayfever tablets","zyrtec","telfast","claratyne"]},
+  {"en":"Eye drops","mk":"Капки за очи","emoji":"👁️","cat":"house","icon":"sanitiser","pop":4,"aliases":[]},
+  {"en":"Antiseptic cream","mk":"Антисептичка крема","emoji":"🩹","cat":"house","icon":"moisturiser","pop":4,"aliases":["savlon","betadine","dettol cream","антисептик"]},
+  {"en":"Baby food","mk":"Храна за бебиња","emoji":"🍼","cat":"house","icon":"dipstub","pop":4,"aliases":["baby puree","rusks","baby snacks"]},
+  {"en":"Nappy rash cream","mk":"Крема против пеленски осип","emoji":"🧴","cat":"house","icon":"moisturiser","pop":4,"aliases":["sudocrem","bepanthen"]},
+  {"en":"Baby bath","mk":"Купка за бебиња","emoji":"🛁","cat":"house","icon":"shampoo","pop":4,"aliases":["baby shampoo","baby lotion"]},
+  {"en":"Gyoza","mk":"Гјоза (јапонски кнедли)","emoji":"🥟","cat":"freezer","icon":"dumplings","pop":4,"aliases":["dumplings","dim sims","wontons"]},
+  {"en":"Sausage rolls","mk":"Ролнички со колбас","emoji":"🌭","cat":"freezer","icon":"springroll","pop":4,"aliases":["party pies"]},
+  {"en":"Shortcrust pastry","mk":"Ронливо тесто","emoji":"🥐","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["filo pastry","pastry sheets"]},
+  {"en":"Frozen broccoli","mk":"Замрзната брокула","emoji":"🥦","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["frozen cauliflower","stir fry mix"]},
+  {"en":"Wedges","mk":"Компири на кришки","emoji":"🍟","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["oven chips","fries","компир на кришки"]},
+  {"en":"Sweet potato chips","mk":"Помфрит од сладок компир","emoji":"🍠","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":[]},
+  {"en":"Frozen yoghurt","mk":"Замрзнат јогурт","emoji":"🍨","cat":"freezer","icon":"yoghurt","pop":4,"aliases":["froyo"]},
+  {"en":"Frozen fish","mk":"Замрзната риба","emoji":"🐟","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["frozen fish fillets"]},
+  {"en":"Frozen pastry","mk":"Замрзнато тесто","emoji":"🥐","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["frozen puff pastry"]},
+  {"en":"Sorbet","mk":"Сорбе","emoji":"🍨","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["gelato"]},
+  {"en":"Frozen meals","mk":"Замрзнати оброци","emoji":"🍱","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["frozen dinners","microwave meals"]},
+  {"en":"Hash browns","mk":"Плескавички од рендан компир","emoji":"🥔","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["potato gems","potato bites"]},
+  {"en":"Frozen mango","mk":"Замрзнато манго","emoji":"🥭","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["frozen spinach"]},
+  {"en":"Frozen peas","mk":"Замрзнат грашок","emoji":"🧊","cat":"freezer","icon":"frozenpeas","pop":8,"aliases":["peas"]},
+  {"en":"Frozen veg","mk":"Замрзнат зеленчук","emoji":"🧊","cat":"freezer","icon":"frozenpeas","pop":5,"aliases":["frozen vegetables","mixed veg"]},
+  {"en":"Frozen corn","mk":"Замрзната пченка","emoji":"🌽","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":[]},
+  {"en":"Frozen berries","mk":"Замрзнато шумско овошје","emoji":"🫐","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["frozen fruit","smoothie mix"]},
+  {"en":"Frozen chips","mk":"Замрзнат помфрит","emoji":"🍟","cat":"freezer","icon":"","pop":5,"aliases":["помфрит"]},
+  {"en":"Fish fingers","mk":"Рибни стапчиња","emoji":"🍤","cat":"freezer","icon":"","pop":4,"aliases":["fish fingers frozen","crumbed fish frozen","battered fish"]},
+  {"en":"Chicken nuggets","mk":"Пилешки залаци","emoji":"🍗","cat":"freezer","icon":"","pop":4,"aliases":["nuggets","chicken tenders frozen"]},
+  {"en":"Frozen pizza","mk":"Замрзната пица","emoji":"🍕","cat":"freezer","icon":"","pop":4,"aliases":[]},
+  {"en":"Frozen dumplings","mk":"Замрзнати кнедли","emoji":"🥟","cat":"freezer","icon":"dumplings","pop":4,"aliases":[]},
+  {"en":"Spring rolls","mk":"Пролетни ролнички","emoji":"🥟","cat":"freezer","icon":"springroll","pop":4,"aliases":[]},
+  {"en":"Meat pies","mk":"Пити со месо","emoji":"🥧","cat":"freezer","icon":"","pop":4,"aliases":["pies frozen"]},
+  {"en":"Frozen prawns","mk":"Замрзнати ракчиња","emoji":"🦐","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":[]},
+  {"en":"Ice cream","mk":"Сладолед","emoji":"🍨","cat":"freezer","icon":"","pop":5,"aliases":["icecream","vanilla ice cream","tubs"]},
+  {"en":"Icy poles","mk":"Овошен мраз на стапче","emoji":"🍧","cat":"freezer","icon":"","pop":4,"aliases":["zooper doopers","paddle pops","ice blocks"]},
+  {"en":"Ice","mk":"Мраз","emoji":"🧊","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["bag of ice","party ice"]},
+  {"en":"Puff pastry","mk":"Лиснато тесто","emoji":"🥐","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["shortcrust","filo"]},
+  {"en":"Garlic bread","mk":"Леб со лук","emoji":"🥖","cat":"freezer","icon":"","pop":4,"aliases":[]},
+  {"en":"Frozen edamame","mk":"Замрзнати млади зрна соја (едамаме)","emoji":"🫛","cat":"freezer","icon":"frozenpeas","pop":4,"aliases":["edamame"]},
+  {"en":"Garlic powder","mk":"Лук во прав","emoji":"🧄","cat":"pantry","icon":"spices","pop":4,"aliases":["garlic salt"]},
+  {"en":"Onion powder","mk":"Кромид во прав","emoji":"🧅","cat":"pantry","icon":"spices","pop":4,"aliases":[]},
+  {"en":"Paprika","mk":"Црвен пипер","emoji":"🌶️","cat":"pantry","icon":"spices","pop":4,"aliases":["smoked paprika","sweet paprika"]},
+  {"en":"Ground cinnamon","mk":"Мелен цимет","emoji":"🍪","cat":"pantry","icon":"spices","pop":4,"aliases":["cinnamon"]},
+  {"en":"Turmeric","mk":"Куркума","emoji":"🟡","cat":"pantry","icon":"spices","pop":4,"aliases":["ground turmeric"]},
+  {"en":"Mixed herbs","mk":"Мешавина од суви билки","emoji":"🌿","cat":"pantry","icon":"spices","pop":4,"aliases":["italian herbs","dried herbs"]},
+  {"en":"Dried oregano","mk":"Суво оригано","emoji":"🌿","cat":"pantry","icon":"spices","pop":4,"aliases":["oregano"]},
+  {"en":"Chilli flakes","mk":"Дробени лути пиперки","emoji":"🌶️","cat":"pantry","icon":"spices","pop":4,"aliases":["dried chilli","red pepper flakes"]},
+  {"en":"Bay leaves","mk":"Ловоров лист","emoji":"🍃","cat":"pantry","icon":"spices","pop":4,"aliases":[]},
+  {"en":"Nutmeg","mk":"Мускатно оревче","emoji":"🌰","cat":"pantry","icon":"spices","pop":4,"aliases":["ground ginger","mixed spice"]},
+  {"en":"Tomato paste","mk":"Доматно пире","emoji":"🍅","cat":"pantry","icon":"saucejar","pop":4,"aliases":["tomato puree"]},
+  {"en":"Passata","mk":"Пасирани домати","emoji":"🍝","cat":"pantry","icon":"saucejar","pop":4,"aliases":["tomato passata","pureed tomatoes"]},
+  {"en":"Nori","mk":"Нори алги","emoji":"🍛","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["seaweed sheets","sushi nori"]},
+  {"en":"Wasabi","mk":"Васаби","emoji":"🟢","cat":"pantry","icon":"squeezebottle","pop":4,"aliases":[]},
+  {"en":"Mirin","mk":"Мирин","emoji":"🍶","cat":"pantry","icon":"syrupbottle","pop":4,"aliases":["rice wine"]},
+  {"en":"Rice paper","mk":"Оризова хартија","emoji":"🥘","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["rice paper rolls","spring roll wrappers"]},
+  {"en":"Gochujang","mk":"Корејска лута паста (гочуџанг)","emoji":"🌶️","cat":"pantry","icon":"saucejar","pop":4,"aliases":["korean chilli paste"]},
+  {"en":"Dijon mustard","mk":"Дижон сенф","emoji":"🍯","cat":"pantry","icon":"squeezebottle","pop":4,"aliases":["dijon"]},
+  {"en":"Wholegrain mustard","mk":"Сенф со цели зрна","emoji":"🍯","cat":"pantry","icon":"squeezebottle","pop":4,"aliases":["seeded mustard"]},
+  {"en":"Pickles","mk":"Кисели краставички","emoji":"🥒","cat":"pantry","icon":"jam","pop":4,"aliases":["gherkins","dill pickles"]},
+  {"en":"Capers","mk":"Капари","emoji":"🫒","cat":"pantry","icon":"jam","pop":4,"aliases":[]},
+  {"en":"Chutney","mk":"Чатни","emoji":"🍓","cat":"pantry","icon":"jam","pop":4,"aliases":["fruit chutney"]},
+  {"en":"Marmalade","mk":"Мармалад од цитрус","emoji":"🍊","cat":"pantry","icon":"jam","pop":4,"aliases":[]},
+  {"en":"Aioli","mk":"Ајоли (мајонез со лук)","emoji":"🧄","cat":"pantry","icon":"squeezebottle","pop":4,"aliases":["garlic aioli"]},
+  {"en":"Cashews","mk":"Индиски ореви","emoji":"🥜","cat":"pantry","icon":"nuts","pop":4,"aliases":[]},
+  {"en":"Peanuts","mk":"Кикирики","emoji":"🥜","cat":"pantry","icon":"nuts","pop":4,"aliases":["salted peanuts"]},
+  {"en":"Trail mix","mk":"Мешавина од јатки и суво овошје","emoji":"🌰","cat":"pantry","icon":"nuts","pop":4,"aliases":["scroggin","mixed nuts"]},
+  {"en":"Sardines","mk":"Сардини во конзерва","emoji":"🐟","cat":"pantry","icon":"tinnedfish","pop":4,"aliases":[]},
+  {"en":"Anchovies","mk":"Инчуни","emoji":"🐟","cat":"pantry","icon":"tinnedfish","pop":4,"aliases":[]},
+  {"en":"Canned peaches","mk":"Праски во конзерва","emoji":"🍑","cat":"pantry","icon":"tinned","pop":4,"aliases":["tinned peaches","fruit cups","tinned fruit"]},
+  {"en":"Stock cubes","mk":"Коцки за супа","emoji":"🧊","cat":"pantry","icon":"tinned","pop":4,"aliases":["bone broth","liquid stock"]},
+  {"en":"Instant noodles","mk":"Инстант нудли","emoji":"🍜","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["2 minute noodles","mi goreng"]},
+  {"en":"Ramen noodles","mk":"Рамен нудли","emoji":"🍜","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["ramen"]},
+  {"en":"Udon noodles","mk":"Удон нудли","emoji":"🍜","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["udon"]},
+  {"en":"Rice noodles","mk":"Оризови нудли","emoji":"🍜","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["vermicelli","pad thai noodles"]},
+  {"en":"Hokkien noodles","mk":"Хокиен нудли","emoji":"🍜","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["egg noodles"]},
+  {"en":"Curry paste","mk":"Кари паста","emoji":"🍛","cat":"pantry","icon":"saucejar","pop":4,"aliases":["laksa paste","red curry paste","green curry paste"]},
+  {"en":"Taco kit","mk":"Комплет за тако","emoji":"🌮","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["taco seasoning","burrito kit"]},
+  {"en":"Simmer sauce","mk":"Готов сос за готвење","emoji":"🥘","cat":"pantry","icon":"saucejar","pop":4,"aliases":["stir fry sauce","butter chicken jar","meal base"]},
+  {"en":"Canola oil","mk":"Масло од канола","emoji":"🫒","cat":"pantry","icon":"oilbottle","pop":4,"aliases":["sunflower oil","rice bran oil"]},
+  {"en":"Corn chips","mk":"Пченкарен чипс","emoji":"🌯","cat":"pantry","icon":"chippacket","pop":4,"aliases":["tortilla chips","doritos"]},
+  {"en":"Potato chips","mk":"Компиров чипс","emoji":"🥔","cat":"pantry","icon":"chippacket","pop":4,"aliases":["crisps","smiths","pringles"]},
+  {"en":"Evaporated milk","mk":"Незасладено кондензирано млеко","emoji":"🥛","cat":"pantry","icon":"tinnedfish","pop":4,"aliases":[]},
+  {"en":"Basmati rice","mk":"Басмати ориз","emoji":"🍚","cat":"pantry","icon":"ricebag","pop":4,"aliases":["jasmine rice","arborio rice","brown rice","long grain rice"]},
+  {"en":"Quinoa","mk":"Киноа","emoji":"🌾","cat":"pantry","icon":"ricebag","pop":4,"aliases":["burghul","freekeh","pearl barley"]},
+  {"en":"Semolina","mk":"Гриз","emoji":"🍚","cat":"pantry","icon":"flour","pop":4,"aliases":["polenta"]},
+  {"en":"Brown lentils","mk":"Кафеава леќа","emoji":"🍛","cat":"pantry","icon":"tinned","pop":4,"aliases":["red lentils","split peas"]},
+  {"en":"Chia seeds","mk":"Чиа семе","emoji":"🌰","cat":"pantry","icon":"nuts","pop":4,"aliases":["linseed","flaxseed","sunflower seeds","pepitas"]},
+  {"en":"Walnuts","mk":"Ореви","emoji":"🥜","cat":"pantry","icon":"nuts","pop":4,"aliases":["pecans","pistachios","hazelnuts","macadamias","pine nuts","almonds"]},
+  {"en":"Currants","mk":"Ситно суво грозје","emoji":"🍇","cat":"pantry","icon":"sultanas","pop":4,"aliases":["prunes","dried apricots","dried fruit"]},
+  {"en":"Extra virgin olive oil","mk":"Екстра девствено маслиново масло","emoji":"🫒","cat":"pantry","icon":"oilbottle","pop":4,"aliases":["evoo"]},
+  {"en":"Ghee","mk":"Пречистен путер (ги)","emoji":"🧈","cat":"pantry","icon":"butter","pop":4,"aliases":[]},
+  {"en":"Cooking wine","mk":"Вино за готвење","emoji":"🍶","cat":"pantry","icon":"oilbottle","pop":4,"aliases":["sake","shaoxing","cooking sherry"]},
+  {"en":"Curry powder","mk":"Кари во прав","emoji":"🌶️","cat":"pantry","icon":"spices","pop":4,"aliases":["garam masala","masala","five spice"]},
+  {"en":"Ground cumin","mk":"Мелен кимин","emoji":"🧂","cat":"pantry","icon":"spices","pop":4,"aliases":["coriander seeds","cayenne","chilli powder","allspice"]},
+  {"en":"Chips","mk":"Чипс","emoji":"🥔","cat":"pantry","icon":"chippacket","pop":6,"aliases":[]},
+  {"en":"Salsa","mk":"Салса","emoji":"🌶","cat":"pantry","icon":"saucejar","pop":4,"aliases":[]},
+  {"en":"Popcorn","mk":"Пуканки","emoji":"🍿","cat":"pantry","icon":"popcorn","pop":4,"aliases":[]},
+  {"en":"Rice cakes","mk":"Оризови галети","emoji":"🍘","cat":"pantry","icon":"biscuits","pop":4,"aliases":["corn thins","rice crackers plain"]},
+  {"en":"Nuts","mk":"Јаткасти плодови","emoji":"🥜","cat":"pantry","icon":"nuts","pop":4,"aliases":[]},
+  {"en":"Sultanas","mk":"Суво грозје","emoji":"🍇","cat":"pantry","icon":"sultanas","pop":4,"aliases":["raisins","craisins"]},
+  {"en":"Pasta","mk":"Тестенини","emoji":"🍝","cat":"pantry","icon":"pasta","pop":8,"aliases":["spaghetti","penne","fusilli","macaroni","lasagne sheets","spirals","макарони","шпагети"]},
+  {"en":"Pasta sauce","mk":"Сос за тестенини","emoji":"🍅","cat":"pantry","icon":"saucejar","pop":4,"aliases":["bolognese sauce","napoletana","carbonara jar"]},
+  {"en":"Pesto","mk":"Песто","emoji":"🌿","cat":"pantry","icon":"pesto","pop":4,"aliases":["basil pesto","sun-dried tomatoes"]},
+  {"en":"Mac and cheese","mk":"Макарони со сирење","emoji":"🍝","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["macaroni cheese box","kraft"]},
+  {"en":"Rice","mk":"Ориз","emoji":"🍚","cat":"pantry","icon":"ricebag","pop":8,"aliases":["basmati","arborio","long grain"]},
+  {"en":"Microwave rice","mk":"Ориз за микробранова","emoji":"🍚","cat":"pantry","icon":"riceboxpack","pop":4,"aliases":["rice cups","90 second rice"]},
+  {"en":"Cous cous","mk":"Кус-кус","emoji":"🍚","cat":"pantry","icon":"riceboxpack","pop":4,"aliases":["couscous"]},
+  {"en":"Noodles","mk":"Нудли","emoji":"🍜","cat":"pantry","icon":"noodlepack","pop":5,"aliases":["hokkien"]},
+  {"en":"Recipe base","mk":"Мешавина за готвење","emoji":"🥘","cat":"pantry","icon":"saucejar","pop":4,"aliases":[]},
+  {"en":"Taco shells","mk":"Тако школки","emoji":"🌮","cat":"pantry","icon":"noodlepack","pop":4,"aliases":["tortilla wraps hard","taco"]},
+  {"en":"Olive oil","mk":"Маслиново масло","emoji":"🫒","cat":"pantry","icon":"oil","pop":8,"aliases":["extra virgin","маслиново","зејтин од маслинки"]},
+  {"en":"Vegetable oil","mk":"Растително масло","emoji":"🫗","cat":"pantry","icon":"oil","pop":4,"aliases":["cooking oil","зејтин","масло за готвење"]},
+  {"en":"Sesame oil","mk":"Масло од сусам","emoji":"🫗","cat":"pantry","icon":"oilbottle","pop":4,"aliases":[]},
+  {"en":"Cooking spray","mk":"Спреј со масло за готвење","emoji":"🫗","cat":"pantry","icon":"oilbottle","pop":4,"aliases":["oil spray"]},
+  {"en":"Balsamic vinegar","mk":"Балсамико оцет","emoji":"🫗","cat":"pantry","icon":"oilbottle","pop":4,"aliases":[]},
+  {"en":"Vinegar","mk":"Оцет","emoji":"🍷","cat":"pantry","icon":"oilbottle","pop":5,"aliases":["white vinegar","apple cider vinegar","acv"]},
+  {"en":"Soy sauce","mk":"Соја сос","emoji":"🍶","cat":"pantry","icon":"syrupbottle","pop":7,"aliases":["tamari"]},
+  {"en":"Fish sauce","mk":"Рибен сос","emoji":"🐟","cat":"pantry","icon":"syrupbottle","pop":4,"aliases":[]},
+  {"en":"Oyster sauce","mk":"Сос од остриги","emoji":"🦪","cat":"pantry","icon":"syrupbottle","pop":4,"aliases":["hoisin","hoisin sauce"]},
+  {"en":"Miso paste","mk":"Мисо паста","emoji":"🍜","cat":"pantry","icon":"jarspread","pop":4,"aliases":["miso","sushi seasoning"]},
+  {"en":"Teriyaki sauce","mk":"Теријаки сос","emoji":"🍶","cat":"pantry","icon":"syrupbottle","pop":4,"aliases":["sweet soy","kecap manis"]},
+  {"en":"Sriracha","mk":"Срирача","emoji":"🌶️","cat":"pantry","icon":"squeezebottle","pop":4,"aliases":["hot sauce","tabasco","chilli sauce"]},
+  {"en":"Worcestershire sauce","mk":"Вустершир сос","emoji":"🫙","cat":"pantry","icon":"bbqsauce","pop":4,"aliases":["worcestershire"]},
+  {"en":"Canned tomatoes","mk":"Домати во конзерва","emoji":"🍅","cat":"pantry","icon":"tinned","pop":8,"aliases":["tinned tomatoes","diced tomatoes","crushed tomatoes"]},
+  {"en":"Tuna","mk":"Туна во конзерва","emoji":"🐠","cat":"pantry","icon":"tinnedfish","pop":7,"aliases":["canned tuna","tinned tuna","tuna in oil","tuna in springwater"]},
+  {"en":"Canned salmon","mk":"Лосос во конзерва","emoji":"🐠","cat":"pantry","icon":"tinnedfish","pop":4,"aliases":["tinned salmon"]},
+  {"en":"Canned corn","mk":"Пченка во конзерва","emoji":"🌽","cat":"pantry","icon":"tinned","pop":4,"aliases":["tinned corn","creamed corn"]},
+  {"en":"Canned beetroot","mk":"Цвекло во конзерва","emoji":"🟣","cat":"pantry","icon":"tinned","pop":4,"aliases":["tinned beetroot","sliced beetroot"]},
+  {"en":"Canned pineapple","mk":"Ананас во конзерва","emoji":"🍍","cat":"pantry","icon":"tinned","pop":4,"aliases":["tinned pineapple"]},
+  {"en":"Chickpeas","mk":"Наут","emoji":"🧆","cat":"pantry","icon":"tinned","pop":5,"aliases":["canned chickpeas","леблебија"]},
+  {"en":"Lentils","mk":"Леќа","emoji":"🍛","cat":"pantry","icon":"tinned","pop":5,"aliases":["canned lentils"]},
+  {"en":"Kidney beans","mk":"Црвен грав","emoji":"🫘","cat":"pantry","icon":"tinned","pop":5,"aliases":["red kidney beans","refried beans"]},
+  {"en":"Black beans","mk":"Црн грав","emoji":"🥘","cat":"pantry","icon":"tinned","pop":4,"aliases":["black bean tin"]},
+  {"en":"Butter beans","mk":"Крупен бел грав","emoji":"🫘","cat":"pantry","icon":"tinned","pop":4,"aliases":["lima beans","бел грав","грав","тетовски грав"]},
+  {"en":"Cannellini beans","mk":"Ситен бел грав (канелини)","emoji":"🍲","cat":"pantry","icon":"tinned","pop":4,"aliases":["white beans","four bean mix","bean mix"]},
+  {"en":"Coconut oil","mk":"Кокосово масло","emoji":"🪕","cat":"pantry","icon":"oil","pop":4,"aliases":[]},
+  {"en":"Baked beans","mk":"Грав во доматен сос","emoji":"🥫","cat":"pantry","icon":"tinned","pop":7,"aliases":["гравче во сос"]},
+  {"en":"Tinned spaghetti","mk":"Шпагети во конзерва","emoji":"🥫","cat":"pantry","icon":"tinned","pop":4,"aliases":["canned spaghetti"]},
+  {"en":"Soup","mk":"Супа","emoji":"🍲","cat":"pantry","icon":"tinned","pop":4,"aliases":["canned soup","cup a soup","packet soup"]},
+  {"en":"Stock","mk":"Бујон","emoji":"🥫","cat":"pantry","icon":"tinned","pop":5,"aliases":["chicken stock","beef stock","veg stock"]},
+  {"en":"Gravy","mk":"Сос за печено месо","emoji":"🥫","cat":"pantry","icon":"bakingpowder","pop":4,"aliases":["gravox","gravy powder"]},
+  {"en":"Tomato sauce","mk":"Кечап","emoji":"🍅","cat":"pantry","icon":"squeezebottle","pop":7,"aliases":["ketchup","tomato ketchup"]},
+  {"en":"BBQ sauce","mk":"Сос за скара","emoji":"🍖","cat":"pantry","icon":"bbqsauce","pop":4,"aliases":["barbecue sauce"]},
+  {"en":"Mayonnaise","mk":"Мајонез","emoji":"🥚","cat":"pantry","icon":"squeezebottle","pop":7,"aliases":["mayo","whole egg mayo","мајонез"]},
+  {"en":"Mustard","mk":"Сенф","emoji":"🌭","cat":"pantry","icon":"mustard","pop":5,"aliases":["hot english"]},
+  {"en":"Sweet chilli sauce","mk":"Сладок чили сос","emoji":"🌶","cat":"pantry","icon":"squeezebottle","pop":5,"aliases":["sweet chili"]},
+  {"en":"Relish","mk":"Релиш (зеленчуков прелив)","emoji":"🫙","cat":"pantry","icon":"relish","pop":4,"aliases":["pickled onions"]},
+  {"en":"Honey","mk":"Мед","emoji":"🍯","cat":"pantry","icon":"syrupbottle","pop":6,"aliases":[]},
+  {"en":"Maple syrup","mk":"Јаворов сируп","emoji":"🍯","cat":"pantry","icon":"syrupbottle","pop":4,"aliases":["golden syrup","pancake syrup"]},
+  {"en":"Peanut butter","mk":"Путер од кикирики","emoji":"🥜","cat":"pantry","icon":"jarspread","pop":6,"aliases":["pb","crunchy peanut butter"]},
+  {"en":"Vegemite","mk":"Веџимајт","emoji":"🍞","cat":"pantry","icon":"vegemite","pop":6,"aliases":[]},
+  {"en":"Jam","mk":"Џем","emoji":"🍓","cat":"pantry","icon":"jam","pop":6,"aliases":["strawberry jam","apricot jam"]},
+  {"en":"Hazelnut spread","mk":"Намаз од лешници","emoji":"🫙","cat":"pantry","icon":"jarspread","pop":4,"aliases":["nutella","choc spread"]},
+  {"en":"Tahini","mk":"Таан","emoji":"🫙","cat":"pantry","icon":"tahini","pop":4,"aliases":["тахини","таан"]},
+  {"en":"Salt","mk":"Сол","emoji":"🧂","cat":"pantry","icon":"salt","pop":4,"aliases":["sea salt","table salt","salt flakes"]},
+  {"en":"Pepper","mk":"Црн бибер","emoji":"🧂","cat":"pantry","icon":"pepper","pop":4,"aliases":["black pepper","peppercorns"]},
+  {"en":"Spices","mk":"Зачини","emoji":"🧂","cat":"pantry","icon":"spices","pop":4,"aliases":["cumin"]},
+  {"en":"Specialty spices","mk":"Посебни зачини","emoji":"🧂","cat":"pantry","icon":"spices","pop":4,"aliases":["star anise","sumac","saffron","cardamom","fennel seeds"]},
+  {"en":"Coconut milk","mk":"Кокосово млеко","emoji":"🥥","cat":"pantry","icon":"tinnedfish","pop":5,"aliases":["coconut cream"]},
+  {"en":"Breadcrumbs","mk":"Лебни трошки","emoji":"🍞","cat":"pantry","icon":"bakingpowder","pop":4,"aliases":["panko","crumbs"]},
+  {"en":"Condensed milk","mk":"Засладено кондензирано млеко","emoji":"🥛","cat":"pantry","icon":"tinnedfish","pop":4,"aliases":[]},
+  {"en":"Cornflour","mk":"Пченкарен скроб","emoji":"🌾","cat":"bakery","icon":"flour","pop":4,"aliases":["corn flour","corn starch","густин","нишесте"]},
+  {"en":"Caster sugar","mk":"Ситен кристален шеќер","emoji":"🍬","cat":"bakery","icon":"sugar","pop":4,"aliases":["raw sugar","white sugar"]},
+  {"en":"Desiccated coconut","mk":"Рендан сув кокос","emoji":"🥥","cat":"bakery","icon":"flour","pop":4,"aliases":["shredded coconut"]},
+  {"en":"Jelly crystals","mk":"Желатински десерт во прав","emoji":"🍮","cat":"bakery","icon":"cakemix","pop":4,"aliases":["jelly"]},
+  {"en":"Sprinkles","mk":"Шарени трошки за украсување","emoji":"🎂","cat":"bakery","icon":"cakemix","pop":4,"aliases":["cake decorations","hundreds and thousands"]},
+  {"en":"White bread","mk":"Бел леб","emoji":"🍞","cat":"bakery","icon":"bread","pop":4,"aliases":["sandwich bread","toast bread"]},
+  {"en":"Multigrain bread","mk":"Леб со повеќе житарки","emoji":"🍞","cat":"bakery","icon":"bread","pop":4,"aliases":["grain bread","hi fibre bread"]},
+  {"en":"Ciabatta","mk":"Леб чабата","emoji":"🥖","cat":"bakery","icon":"bread","pop":4,"aliases":["pane di casa","vienna loaf"]},
+  {"en":"Baguette","mk":"Багет","emoji":"🥖","cat":"bakery","icon":"bread","pop":4,"aliases":["french stick"]},
+  {"en":"Naan bread","mk":"Леб наан","emoji":"🫓","cat":"bakery","icon":"bread","pop":4,"aliases":["naan"]},
+  {"en":"Roti","mk":"Леб роти","emoji":"🫓","cat":"bakery","icon":"bread","pop":4,"aliases":[]},
+  {"en":"Lebanese bread","mk":"Либански леб","emoji":"🫓","cat":"bakery","icon":"bread","pop":4,"aliases":[]},
+  {"en":"Banana bread","mk":"Банана леб","emoji":"🍌","cat":"bakery","icon":"bread","pop":4,"aliases":[]},
+  {"en":"Lamingtons","mk":"Ламингтони","emoji":"🍫","cat":"bakery","icon":"cakemix","pop":4,"aliases":[]},
+  {"en":"Wholemeal bread","mk":"Интегрален леб","emoji":"🍞","cat":"bakery","icon":"bread","pop":4,"aliases":[]},
+  {"en":"Hot cross buns","mk":"Велигденски лепчиња со крст","emoji":"✝️","cat":"bakery","icon":"bread","pop":4,"aliases":[]},
+  {"en":"Scones","mk":"Сконс (меки лепчиња)","emoji":"🧁","cat":"bakery","icon":"englishmuffin","pop":4,"aliases":[]},
+  {"en":"Donuts","mk":"Крофни","emoji":"🍩","cat":"bakery","icon":"cakemix","pop":4,"aliases":["doughnuts"]},
+  {"en":"Muffins","mk":"Мафини","emoji":"🧁","cat":"bakery","icon":"cakemix","pop":4,"aliases":["choc chip muffins","blueberry muffins"]},
+  {"en":"Burger buns","mk":"Лепчиња за хамбургери","emoji":"🍔","cat":"bakery","icon":"bread","pop":4,"aliases":["hot dog buns","brioche buns"]},
+  {"en":"Self raising flour","mk":"Брашно со прашок за печиво","emoji":"🌾","cat":"bakery","icon":"flour","pop":4,"aliases":["plain flour","bread flour"]},
+  {"en":"Baking soda","mk":"Сода бикарбона","emoji":"🧂","cat":"bakery","icon":"bakingpowder","pop":4,"aliases":["bicarb","bicarbonate of soda","yeast","gelatine"]},
+  {"en":"Baking cups","mk":"Хартиени корпички за мафини","emoji":"🧁","cat":"bakery","icon":"bakingpowder","pop":4,"aliases":["patty pans","cupcake cases"]},
+  {"en":"Bread","mk":"Леб","emoji":"🍞","cat":"bakery","icon":"bread","pop":10,"aliases":["wholemeal","multigrain","loaf","hi fibre","леп","леб"]},
+  {"en":"Turkish bread","mk":"Турски леб","emoji":"🥖","cat":"bakery","icon":"","pop":4,"aliases":["turkish loaf","turkish rolls","pide"]},
+  {"en":"Sourdough","mk":"Леб со квас","emoji":"🥖","cat":"bakery","icon":"bread","pop":4,"aliases":["sour dough","vienna","леб со природен квас","квасен леб"]},
+  {"en":"Bread rolls","mk":"Лепчиња","emoji":"🥖","cat":"bakery","icon":"bread","pop":7,"aliases":["rolls","hot dog rolls","dinner rolls","kaiser rolls","лепче"]},
+  {"en":"Pita bread","mk":"Пита лепчиња","emoji":"🫓","cat":"bakery","icon":"","pop":4,"aliases":["pita","flatbread"]},
+  {"en":"Wraps","mk":"Тортиљи","emoji":"🌯","cat":"bakery","icon":"","pop":7,"aliases":["tortillas","wholemeal wraps"]},
+  {"en":"English muffins","mk":"Англиски мафини","emoji":"🧁","cat":"bakery","icon":"englishmuffin","pop":4,"aliases":["muffins breakfast"]},
+  {"en":"Crumpets","mk":"Крампети","emoji":"🥞","cat":"bakery","icon":"","pop":4,"aliases":[]},
+  {"en":"Bagels","mk":"Бејгли","emoji":"🥯","cat":"bakery","icon":"","pop":4,"aliases":[]},
+  {"en":"Raisin toast","mk":"Тост леб со суво грозје","emoji":"🍞","cat":"bakery","icon":"bread","pop":4,"aliases":["fruit loaf","fruit bread"]},
+  {"en":"Croissants","mk":"Кроасани","emoji":"🥐","cat":"bakery","icon":"","pop":4,"aliases":["pain au chocolat"]},
+  {"en":"Cake","mk":"Торта","emoji":"🍰","cat":"bakery","icon":"","pop":4,"aliases":["mud cake","sponge","muffins sweet"]},
+  {"en":"Eggs","mk":"Јајца","emoji":"🥚","cat":"bakery","icon":"eggs","pop":10,"aliases":["free range eggs","dozen eggs","egg carton","јајце","јајца"]},
+  {"en":"Flour","mk":"Брашно","emoji":"🌾","cat":"bakery","icon":"flour","pop":7,"aliases":["self-raising","wholemeal flour"]},
+  {"en":"Sugar","mk":"Шеќер","emoji":"🍬","cat":"bakery","icon":"sugar","pop":7,"aliases":[]},
+  {"en":"Brown sugar","mk":"Кафеав шеќер","emoji":"🍬","cat":"bakery","icon":"sugar","pop":4,"aliases":[]},
+  {"en":"Icing sugar","mk":"Шеќер во прав","emoji":"🍬","cat":"bakery","icon":"sugar","pop":4,"aliases":[]},
+  {"en":"Baking powder","mk":"Прашок за печиво","emoji":"🧁","cat":"bakery","icon":"bakingpowder","pop":4,"aliases":["bi-carb soda","dry yeast","пециво","прашок за печење"]},
+  {"en":"Vanilla essence","mk":"Есенција од ванила","emoji":"🧁","cat":"bakery","icon":"vanilla","pop":4,"aliases":["vanilla extract"]},
+  {"en":"Choc chips","mk":"Чоколадни капки","emoji":"🍫","cat":"bakery","icon":"chocblock","pop":4,"aliases":["chocolate chips","choc melts"]},
+  {"en":"Cake mix","mk":"Мешавина за торта","emoji":"🧁","cat":"bakery","icon":"cakemix","pop":4,"aliases":["brownie mix","muffin mix","cookie mix","pavlova base"]},
+  {"en":"Custard powder","mk":"Прашок за ванила крем","emoji":"🧁","cat":"bakery","icon":"bakingpowder","pop":4,"aliases":[]},
+  {"en":"Cocoa","mk":"Какао","emoji":"🍫","cat":"bakery","icon":"cocoa","pop":4,"aliases":["cocoa powder","cacao"]}
+];
+const byId = (id) => document.getElementById(id);
+const listInput = byId("itemInput");
+const aisleInput = byId("aisleInput");
+const editor = byId("editor");
+const editName = byId("editName");
+const storageKey = "aldi-run-mk-v1";
+const productById = new Map(products.map(product => [product.en, product]));
+const departmentById = new Map(departments.map(department => [department.id, department]));
+const views = ["list", "aisles", "specials"];
+const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+})[character]);
+
+const transliteration = {
+  а:"a", б:"b", в:"v", г:"g", д:"d", ѓ:"gj", е:"e", ж:"zh", з:"z", ѕ:"dz",
+  и:"i", ј:"j", к:"k", л:"l", љ:"lj", м:"m", н:"n", њ:"nj", о:"o", п:"p",
+  р:"r", с:"s", т:"t", ќ:"kj", у:"u", ф:"f", х:"h", ц:"c", ч:"ch", џ:"dzh", ш:"sh"
+};
+
+function normalize(value) {
+  return value.toLocaleLowerCase("mk").normalize("NFD").replace(/([a-z])\p{M}+/gu, "$1")
+    .normalize("NFC").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+}
+
+function latinize(value) {
+  return value.replace(/[а-яѓѕјљњќџ]/g, character => transliteration[character] ?? character);
+}
+
+for (const product of products) {
+  const terms = [product.mk, product.en, ...product.aliases].map(normalize).filter(Boolean);
+  product.terms = [...new Set(terms.flatMap(term => [term, latinize(term)]))];
+}
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    return {};
+  }
+}
+
+const saved = loadState();
+let items = Array.isArray(saved.items) ? saved.items.filter(item => item && typeof item.id === "string" &&
+  (productById.has(item.productId) || typeof item.name === "string")) : [];
+let showEnglish = saved.showEnglish === true;
+let currentView = "list";
+let editingId = null;
+let pendingAisle = null;
+let undoAction = null;
+let toastTimer;
+const openAisles = new Set();
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({items, showEnglish}));
+    byId("storageWarning").hidden = true;
+  } catch {
+    byId("storageWarning").hidden = false;
+  }
+}
+
+function itemTitle(item) {
+  return productById.get(item.productId)?.mk ?? item.name;
+}
+
+function productNames(product) {
+  return escapeHTML(product.mk) + englishName(product);
+}
+
+function englishName(product) {
+  return showEnglish ? '<span class="en-name" lang="en">' + escapeHTML(product.en) + "</span>" : "";
+}
+
+function matchScore(product, query) {
+  let score = 0;
+  for (const term of product.terms) {
+    if (term === query) return 5;
+    if (term.startsWith(query)) score = Math.max(score, 4);
+    else if ((" " + term).includes(" " + query)) score = Math.max(score, 3);
+    else if (query.length >= 3 && term.includes(query)) score = Math.max(score, 2);
+  }
+  return score;
+}
+
+function search(value) {
+  const query = normalize(value);
+  if (!query) return [];
+  return products.map(product => [product, matchScore(product, query)])
+    .filter(([,score]) => score)
+    .sort(([first, firstScore], [second, secondScore]) =>
+      secondScore - firstScore || second.pop - first.pop || first.mk.localeCompare(second.mk, "mk"))
+    .map(([product]) => product);
+}
+
+function notify(message, action = null) {
+  clearTimeout(toastTimer);
+  undoAction = action;
+  byId("undo").hidden = !action;
+  byId("toast").hidden = false;
+  byId("toastText").textContent = message;
+  toastTimer = setTimeout(() => {
+    byId("toast").hidden = true;
+    undoAction = null;
+  }, action ? 9000 : 2600);
+}
+
+function render() {
+  renderList();
+  if (currentView === "aisles") renderAisles();
+}
+
+function commit() {
+  persist();
+  render();
+}
+
+function addProduct(product) {
+  const prior = items.find(item => item.productId === product.en);
+  if (prior) {
+    notify("Веќе е во списокот: " + product.mk);
+    return;
+  }
+  items.push({id:globalThis.crypto?.randomUUID?.() ?? Date.now() + "-" + Math.random(),
+    productId:product.en, cat:product.cat, qty:1, done:false});
+  commit();
+  notify("Додадено: " + product.mk);
+}
+
+function renderList() {
+  const remaining = items.filter(item => !item.done).length;
+  const count = byId("remaining");
+  count.hidden = items.length === 0;
+  count.textContent = remaining + " од " + items.length + " за купување";
+  byId("listActions").hidden = remaining === items.length;
+
+  if (items.length === 0) {
+    byId("shoppingList").innerHTML = '<div class="empty"><div class="empty-graphic" aria-hidden="true">🛒</div>' +
+      '<h2>Списокот е празен</h2><p>Напиши што ти треба или избери производ од одделите.</p>' +
+      '<div class="shortcuts">' + ["Milk","Bread","Eggs","Tomatoes"].map(key => {
+        const product = productById.get(key);
+        return '<button type="button" data-add="' + escapeHTML(key) + '">' + product.emoji + " " + escapeHTML(product.mk) + "</button>";
+      }).join("") + '</div></div>';
+    return;
+  }
+
+  const renderRow = item => {
+    const product = productById.get(item.productId);
+    const quantity = item.qty > 1 ? '<span class="quantity">×' + escapeHTML(item.qty) + "</span>" : "";
+    const name = escapeHTML(itemTitle(item)) + quantity + (product ? englishName(product) : "");
+    return '<div class="item' + (item.done ? " is-done" : "") + '">' +
+      '<button type="button" class="check" role="checkbox" aria-checked="' + !!item.done + '" data-check="' + escapeHTML(item.id) + '">' +
+      '<span class="box" aria-hidden="true">✓</span><span class="names">' + name + '</span></button>' +
+      '<button type="button" class="edit" data-edit="' + escapeHTML(item.id) +
+      '" aria-label="Уреди ' + escapeHTML(itemTitle(item)) + '">✎</button></div>';
+  };
+
+  byId("shoppingList").innerHTML = departments.map(department => {
+    const group = items.filter(item => (departmentById.has(item.cat) ? item.cat : "other") === department.id);
+    if (!group.length) return "";
+    group.sort((first, second) => Number(first.done) - Number(second.done));
+    return '<section class="list-group"><h2 class="group-title"><span aria-hidden="true">' +
+      department.emoji + "</span>" + escapeHTML(department.name) + "</h2>" + group.map(renderRow).join("") + "</section>";
+  }).join("");
+}
+
+function renderSuggestions() {
+  const value = listInput.value.trim();
+  byId("addButton").disabled = !value;
+  byId("suggestions").innerHTML = value ? search(value).slice(0, 6).map(product =>
+    '<button type="button" data-add="' + escapeHTML(product.en) + '"><span class="symbol" aria-hidden="true">' +
+    product.emoji + '</span><span class="names">' + productNames(product) +
+    '<span class="result-cat">' + escapeHTML(departmentById.get(product.cat).name) +
+    '</span></span><span class="result-add" aria-hidden="true">+</span></button>').join("") : "";
+}
+
+function renderAisles() {
+  const query = aisleInput.value.trim();
+  const matches = query ? search(query) : productsByPopularity;
+  const listed = new Set(items.map(item => item.productId));
+  byId("aisleIntro").hidden = Boolean(query);
+  byId("aisleList").innerHTML = departments.map(department => {
+    const group = matches.filter(product => product.cat === department.id);
+    if (!group.length) return "";
+    const tiles = group.map(product => {
+      const symbol = product.icon
+        ? '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic_' + product.icon + '"></use></svg>'
+        : product.emoji;
+      const has = listed.has(product.en);
+      return '<button class="product" type="button" data-add="' + escapeHTML(product.en) +
+        '" aria-disabled="' + has + '"' + (has ? ' aria-describedby="alreadyListed"' : "") + '>' +
+        '<span class="product-icon" aria-hidden="true">' + symbol + '</span><span class="names">' +
+        productNames(product) + "</span>" + (has ? '<span class="selected" aria-hidden="true">✓</span>' : "") + "</button>";
+    }).join("");
+    const expanded = query || openAisles.has(department.id);
+    return '<details class="aisle" data-aisle="' + department.id + '"' + (expanded ? " open" : "") + '>' +
+      '<summary><span class="aisle-emoji" aria-hidden="true">' + department.emoji + "</span>" +
+      escapeHTML(department.name) + '</summary><div class="aisle-products">' + tiles + "</div></details>";
+  }).join("") || '<div class="empty"><h2>Нема таков производ</h2><p>Пробај со друго име или додај го во својот список.</p>' +
+    '<button type="button" class="secondary" id="addAisleCustom" style="margin-top:.7rem">Додај во списокот</button></div>';
+  for (const details of byId("aisleList").querySelectorAll("details")) {
+    details.querySelector("summary").addEventListener("click", () => {
+      if (query) return;
+      if (details.open) openAisles.delete(details.dataset.aisle);
+      else openAisles.add(details.dataset.aisle);
+    });
+  }
+}
+
+function activate(view) {
+  currentView = view;
+  for (const target of views) {
+    const active = target === view;
+    const button = document.querySelector('[data-view="' + target + '"]');
+    if (active) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+    byId(target + "View").hidden = !active;
+  }
+  if (view === "aisles") renderAisles();
+}
+
+function bindKeypad(field, toggle, pad) {
+  const rows = ["љ њ е р т ѕ у и о п ш", "а с д ф г х ј к л ч ќ", "з џ ц в б н м ѓ ж"];
+  let upper = false;
+  function draw() {
+    pad.innerHTML = rows.map(row => {
+      const letters = row.split(" ");
+      return '<div class="key-row letters" style="--keys:' + letters.length + '">' +
+        letters.map(letter => {
+          const character = upper ? letter.toLocaleUpperCase("mk") : letter;
+          return '<button type="button" data-key="' + character + '">' + character + "</button>";
+        }).join("") + "</div>";
+    }).join("") + '<div class="key-row controls">' +
+      '<button type="button" class="key-action" data-key="shift" aria-label="Големи букви" aria-pressed="' + upper + '">⇧ Аа</button>' +
+      '<button type="button" data-key="space">Празно место</button>' +
+      '<button type="button" class="key-action" data-key="backspace" aria-label="Избриши буква">⌫</button>' +
+      '<button type="button" class="key-action" data-key="close">Затвори</button></div>';
+  }
+  function close() {
+    pad.hidden = true;
+    field.removeAttribute("inputmode");
+    toggle.setAttribute("aria-expanded","false");
+  }
+  toggle.addEventListener("click", () => {
+    if (!pad.hidden) {
+      close();
+      return;
+    }
+    field.setAttribute("inputmode","none");
+    if (document.activeElement === field) field.blur();
+    pad.hidden = false;
+    toggle.setAttribute("aria-expanded","true");
+  });
+  let cursorStart = 0;
+  let cursorEnd = 0;
+  function rememberSelection() {
+    if (field.selectionStart === null) return;
+    cursorStart = field.selectionStart;
+    cursorEnd = field.selectionEnd;
+  }
+  for (const event of ["focus","blur","select","click","keyup","input"]) field.addEventListener(event, rememberSelection);
+  pad.addEventListener("pointerdown", event => {
+    if (event.target instanceof HTMLButtonElement && event.pointerType !== "touch") event.preventDefault();
+  });
+  pad.addEventListener("click", event => {
+    const key = event.target.closest("[data-key]")?.dataset.key;
+    if (!key) return;
+    if (key === "close") {
+      close();
+      toggle.focus();
+      return;
+    }
+    if (key === "shift") {
+      upper = !upper;
+      const focusShift = event.detail === 0;
+      draw();
+      if (focusShift) pad.querySelector('[data-key="shift"]').focus();
+      return;
+    }
+    if (document.activeElement === field) rememberSelection();
+    const start = Math.min(cursorStart, field.value.length);
+    const end = Math.min(cursorEnd, field.value.length);
+    const isDelete = key === "backspace";
+    const from = isDelete && start === end ? Math.max(0, start - 1) : start;
+    const inserted = isDelete ? "" : key === "space" ? " " : key;
+    if (field.value.length - (end - from) + inserted.length > field.maxLength) return;
+    field.setRangeText(inserted, from, end, "end");
+    rememberSelection();
+    field.dispatchEvent(new Event("input", {bubbles:true}));
+  });
+  draw();
+  return close;
+}
+
+const closeListPad = bindKeypad(listInput, byId("listPadToggle"), byId("listPad"));
+bindKeypad(aisleInput, byId("aislePadToggle"), byId("aislePad"));
+const closeEditPad = bindKeypad(editName, byId("editPadToggle"), byId("editPad"));
+
+function resetComposer() {
+  listInput.value = "";
+  renderSuggestions();
+  closeListPad();
+  listInput.blur();
+}
+
+function openEditor(item, custom = "") {
+  editingId = item?.id ?? null;
+  const product = productById.get(item?.productId);
+  byId("editorTitle").textContent = item ? "Уреди производ" : "Нов производ";
+  byId("saveItem").textContent = item ? "Зачувај" : "Додај";
+  byId("editNameGroup").hidden = Boolean(product);
+  byId("editProduct").hidden = !product;
+  byId("editProduct").innerHTML = product ? productNames(product) : "";
+  byId("deleteItem").hidden = !item;
+  editName.setCustomValidity("");
+  editName.value = product ? product.mk : item?.name ?? custom;
+  editName.required = !product;
+  byId("editCategory").value = departmentById.has(item?.cat) ? item.cat : "other";
+  byId("editQuantity").value = item?.qty ?? 1;
+  editor.showModal();
+  if (product || !item) byId("editCategory").focus();
+}
+
+function removeItems(remove, message) {
+  const previous = items;
+  const removed = previous.filter(remove);
+  if (!removed.length) return;
+  items = previous.filter(item => !remove(item));
+  commit();
+  notify(message, () => {
+    const existing = new Set(items.map(item => item.productId || "custom:" + normalize(item.name)));
+    for (const item of removed) {
+      const key = item.productId || "custom:" + normalize(item.name);
+      if (!existing.has(key)) {
+        items.push(item);
+        existing.add(key);
+      }
+    }
+    commit();
+    notify("Вратено во списокот.");
+  });
+}
+
+const productsByPopularity = [...products].sort((first, second) =>
+  second.pop - first.pop || first.mk.localeCompare(second.mk, "mk"));
+byId("editCategory").innerHTML = departments.map(department =>
+  '<option value="' + department.id + '">' + escapeHTML(department.name) + "</option>").join("");
+byId("english").setAttribute("aria-pressed", showEnglish);
+byId("english").addEventListener("click", () => {
+  showEnglish = !showEnglish;
+  byId("english").setAttribute("aria-pressed", showEnglish);
+  commit();
+  renderSuggestions();
+});
+
+document.querySelector("nav").addEventListener("click", event => {
+  const view = event.target.closest("[data-view]")?.dataset.view;
+  if (view && view !== currentView) activate(view);
+});
+listInput.addEventListener("input", renderSuggestions);
+aisleInput.addEventListener("input", renderAisles);
+editName.addEventListener("input", () => editName.setCustomValidity(""));
+byId("addForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const text = listInput.value.trim();
+  if (!text) return;
+  const hit = search(text).find(product => product.terms.includes(normalize(text)));
+  if (hit) {
+    addProduct(hit);
+    resetComposer();
+  } else {
+    pendingAisle = null;
+    openEditor(null, text);
+  }
+});
+
+document.querySelector("main").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.id === "addAisleCustom") {
+    pendingAisle = aisleInput.value.trim();
+    openEditor(null, pendingAisle);
+  }
+  if (button.dataset.add && button.getAttribute("aria-disabled") !== "true") {
+    const product = productById.get(button.dataset.add);
+    if (product) addProduct(product);
+    if (currentView === "list") resetComposer();
+    else [...byId("aisleList").querySelectorAll("[data-add]")]
+      .find(tile => tile.dataset.add === button.dataset.add)?.focus({preventScroll:true});
+  }
+  const item = items.find(value => value.id === (button.dataset.check ?? button.dataset.edit));
+  if (!item) return;
+  if (button.dataset.check) {
+    item.done = !item.done;
+    commit();
+    [...byId("shoppingList").querySelectorAll("[data-check]")]
+      .find(control => control.dataset.check === item.id)?.focus({preventScroll:true});
+  } else {
+    pendingAisle = null;
+    openEditor(item);
+  }
+});
+
+editor.addEventListener("close", () => {
+  closeEditPad();
+  editingId = null;
+  pendingAisle = null;
+});
+byId("cancelEdit").addEventListener("click", () => editor.close());
+byId("editForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const prior = items.find(item => item.id === editingId);
+  const name = editName.value.trim();
+  if (!name && !prior?.productId) {
+    editName.focus();
+    return;
+  }
+  if (!prior?.productId && items.some(item => item.id !== editingId && !item.productId &&
+      normalize(item.name) === normalize(name))) {
+    editName.setCustomValidity("Овој производ е веќе во списокот.");
+    editName.reportValidity();
+    return;
+  }
+  const item = prior ?? {id:globalThis.crypto?.randomUUID?.() ?? Date.now() + "-" + Math.random(), done:false};
+  if (!item.productId) item.name = name;
+  item.cat = byId("editCategory").value;
+  item.qty = Number(byId("editQuantity").value) || 1;
+  if (!prior) items.push(item);
+  editor.close();
+  if (!prior && !pendingAisle) resetComposer();
+  commit();
+  notify((prior ? "Зачувано: " : "Додадено: ") + itemTitle(item));
+});
+byId("deleteItem").addEventListener("click", () => {
+  const id = editingId;
+  editor.close();
+  removeItems(item => item.id === id, "Производот е избришан.");
+});
+byId("clearChecked").addEventListener("click", () => removeItems(item => item.done, "Купените производи се тргнати."));
+byId("undo").addEventListener("click", () => undoAction?.());
+
+render();
+</script>
+<span id="alreadyListed" hidden>Веќе е во списокот.</span>
+</body>
+</html>
