@@ -125,12 +125,10 @@ header{
 }
 .item:last-child{border-bottom:0}
 /* --- swipe-to-action --- */
-.item,.shopitem{position:relative;overflow:hidden}
+.item{position:relative;overflow:hidden}
 .item{padding:0!important;display:block!important}
 .item .swipefg{display:flex;align-items:center;gap:10px;padding:11px 12px;min-height:56px;background:var(--paper);position:relative;z-index:1;will-change:transform}
 .item.done .swipefg{background:var(--paper)}
-.shopitem{padding:0!important;display:block!important}
-.shopitem .swipefg{display:flex;align-items:center;gap:11px;padding:13px 14px;background:var(--paper);position:relative;z-index:1;will-change:transform}
 .swipetray{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:19px;z-index:0;background:#EEF2F7}
 .swipetray .tr-right{color:#fff}
 .swipetray .tr-left{margin-left:auto}
@@ -194,12 +192,6 @@ header{
   border-radius:12px;width:46px;height:46px;font-size:19px;display:flex;align-items:center;justify-content:center;
   margin-right:8px;color:#fff}
 .clearbtn:active{transform:scale(.92);background:rgba(255,255,255,.2)}
-.shopbtn{
-  background:var(--orange);border-radius:12px;padding:11px 16px;
-  font-size:15px;font-weight:900;color:#fff;flex-shrink:0;
-}
-.shopbtn.subtle{background:rgba(255,255,255,.14);font-size:13px;padding:9px 13px}
-
 /* ---------- Sheets ---------- */
 .scrim{position:fixed;inset:0;background:rgba(0,19,60,.45);z-index:100;display:none}
 .scrim.show{display:block}
@@ -350,46 +342,6 @@ body.sheet-open .bottom{
 .specrefresh:disabled{opacity:.5}
 .specnote{font-size:12.5px;color:var(--ink-soft);text-align:center;padding:4px 10px 14px;line-height:1.45}
 
-/* ---------- Shop mode ---------- */
-#shop{position:fixed;inset:0;z-index:70;background:var(--paper);display:none;flex-direction:column}
-#shop.show{display:flex}
-.shophead{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;flex-shrink:0}
-.shoprow1{display:flex;align-items:center;gap:10px}
-.shoprow1 .exit{font-size:14px;font-weight:800;color:#BFD3F5;padding:6px 4px}
-.shoprow1 h2{font-size:18px;font-weight:900;flex:1;text-align:center}
-.shoprow1 .fin{background:var(--orange);color:#fff;font-weight:900;font-size:14px;border-radius:10px;padding:8px 13px}
-.progressbar{height:7px;border-radius:5px;background:rgba(255,255,255,.18);margin-top:11px;overflow:hidden}
-.progressbar i{display:block;height:100%;background:var(--yellow);border-radius:5px;transition:width .25s}
-.shopstats{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;font-weight:700;color:#9FB4DC;text-transform:uppercase;letter-spacing:.5px}
-.shopstats b{color:#fff;font-size:14.5px;display:block;text-transform:none;font-variant-numeric:tabular-nums}
-.shopbody{flex:1;overflow-y:auto;padding:10px 12px calc(30px + env(safe-area-inset-bottom))}
-.shopsec{margin-bottom:12px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(18,32,59,.07)}
-.shopsec.current{box-shadow:0 0 0 3px var(--cyan),0 2px 8px rgba(18,32,59,.13)}
-.shopsec.donesec{opacity:.62}
-.shopsechead{display:flex;align-items:center;gap:9px;padding:13px 14px;background:#fff;width:100%;text-align:left}
-.shopsec.current .shopsechead{background:var(--navy);color:#fff}
-.shopsechead .no{
-  width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:12.5px;font-weight:900;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.shopsec.current .shopsechead .no{background:var(--cyan)}
-.shopsec.donesec .shopsechead .no{background:var(--green)}
-.shopsechead h3{font-size:15px;font-weight:900;flex:1}
-.shopsechead .cnt{font-size:12px;font-weight:800;color:var(--ink-soft)}
-.shopsec.current .shopsechead .cnt{color:#BFD3F5}
-.shopsechead .here{font-size:11.5px;font-weight:900;color:var(--cyan);border:1.5px solid var(--cyan);border-radius:8px;padding:4px 8px}
-.shopitem{display:flex;align-items:center;gap:11px;padding:13px 14px;border-top:1px solid var(--line)}
-.shopitem .bigtick{
-  width:42px;height:42px;border-radius:50%;border:3px solid #C0CEDF;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff;font-weight:900;
-}
-.shopitem.done .bigtick{background:var(--green);border-color:var(--green)}
-.shopitem .meta{padding:0}
-.shopitem .iname{font-size:18px}
-.shopitem.done .iname{text-decoration:line-through;color:var(--ink-soft)}
-.shopitem .skipb{font-size:12px;font-weight:900;color:var(--ink-soft);border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;flex-shrink:0}
-.shopitem.skipped{background:#F6F8FC}
-.shopitem.skipped .iname{color:var(--ink-soft)}
 .snack{
   position:fixed;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;
   background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:700;
@@ -427,13 +379,9 @@ body.sheet-open .bottom{
 .wordmark small{font-size:11px;font-style:normal;color:#BFD3F5;margin-left:4px}
 .english-toggle,.mk-key-toggle{font-weight:800;font-size:13px;border-radius:10px;border:1.5px solid var(--line);padding:6px 10px;min-height:42px}
 .english-toggle{border-color:#7C96C3;color:#fff;min-height:36px}
-.english-toggle[aria-pressed="true"]{color:var(--navy);background:#DDF5FF;border-color:#DDF5FF}
 .mk-key-toggle{background:#EAF1FB;color:var(--navy)}
 .mk-key-toggle[aria-expanded="true"]{background:var(--navy);color:#fff}
-.english-name{display:block;font-size:11px;line-height:1.2;color:var(--ink-soft);font-weight:600;text-decoration:none}
-.sugg .english-name{font-size:11px;white-space:nowrap}
 .prod .pn{max-width:100%;overflow-wrap:anywhere;-webkit-line-clamp:3}
-.prod .english-name{font-size:10px;text-align:center}
 .prod .pt{pointer-events:none}
 .keypad{background:#E3EBF6;border-radius:12px;padding:4px;margin:6px 0}
 .key-row{display:grid;gap:3px;margin:3px 0}
@@ -446,14 +394,12 @@ body.sheet-open .bottom{
 .count{white-space:nowrap}
 .rowdelete{flex:none;min-width:44px;min-height:44px;font-size:17px;color:var(--ink-soft);border-radius:10px}
 .rowdelete:active{background:var(--line)}
-.mk-remaining{padding-left:24px;margin-top:8px}
 .speclink-alt{display:block;text-align:center;text-decoration:none}
 #totLeft,#totDone{font-size:16px}
-#shopStart:disabled,#clearDone:disabled{opacity:.5;cursor:default}
+#clearDone:disabled{opacity:.5;cursor:default}
 .clearbtn{margin-right:0}
 .sheet:not(.show){visibility:hidden}
-.shoprow1 .fin{white-space:nowrap}
-@media(max-width:360px){.addrow{gap:5px}.addrow .go{padding:0 10px}.totrow{padding-inline:10px;gap:5px}.shopbtn{padding-inline:9px}.totcell{font-size:9px}}
+@media(max-width:360px){.addrow{gap:5px}.addrow .go{padding:0 10px}.totrow{padding-inline:10px;gap:5px}.totcell{font-size:9px}}
 
 .keypad .phone-keyboard{display:block;width:100%;min-height:38px;font-size:13px;font-weight:800;color:var(--navy)}
 </style>
@@ -461,9 +407,9 @@ body.sheet-open .bottom{
 <body>
 <header>
   <div class="brandrow">
-    <div class="wordmark"><span lang="en" style="color:inherit">ALDI</span> <span lang="en">RUN</span> <small>МК</small></div>
+    <div class="wordmark"><span lang="en" style="color:inherit">ALDI</span> <span lang="en">RUN</span> <small id="languageBadge">МК</small></div>
     <div class="headright">
-      <button class="english-toggle" id="englishToggle" type="button" aria-label="Прикажи ги англиските имиња" aria-pressed="false"><span lang="en">EN</span></button>
+      <button class="english-toggle" id="englishToggle" type="button" aria-label="Switch to English" lang="en"><span lang="en">EN</span></button>
       <button class="gear" id="gearBtn" aria-label="Распоред на продавницата">&#9881;&#65039;</button>
     </div>
   </div>
@@ -645,7 +591,7 @@ body.sheet-open .bottom{
     <input id="aisleInput" type="text" inputmode="none" readonly aria-label="Најди производ" placeholder="Најди производ" maxlength="100" autocomplete="off">
     <button class="mk-key-toggle" id="aislePadToggle" aria-label="Македонска тастатура" aria-controls="aislePad" aria-expanded="false">АБВ</button>
   </div><div class="keypad" id="aislePad" hidden></div></div>
-  <div class="vaisle-hint">Допри производ на полица за да го ставиш во списокот.</div>
+  <div class="vaisle-hint" id="aisleHint">Допри производ на полица за да го ставиш во списокот.</div>
   <div id="aisleWrap"></div>
 </div>
 
@@ -655,27 +601,10 @@ body.sheet-open .bottom{
 
 <div class="bottom" id="bottomBar">
   <div class="totrow">
-    <div class="totcell">За купување<b id="totLeft">0</b></div>
-    <div class="totcell trolley">Во количка<b id="totDone">0</b></div>
+    <div class="totcell"><span id="totLeftLabel">За купување</span><b id="totLeft">0</b></div>
+    <div class="totcell trolley"><span id="totDoneLabel">Во количка</span><b id="totDone">0</b></div>
     <button class="clearbtn" id="clearDone" aria-label="Тргни ги купените" title="Тргни ги купените">&#129529;</button>
-    <button class="shopbtn" id="shopStart">&#128722; Пазарење</button>
   </div>
-</div>
-
-<!-- Shop mode -->
-<div id="shop">
-  <div class="shophead">
-    <div class="shoprow1">
-      <button class="exit" id="shopExit">&#10005; Пауза</button>
-      <h2 id="shopTitle">Пазарење</h2>
-      <button class="fin" id="shopFinish">Заврши</button>
-    </div>
-    <div class="progressbar"><i id="shopProg" style="width:0%"></i></div>
-    <div class="shopstats">
-      <div>Купено<b id="ssCount">0 од 0</b></div>
-    </div>
-  </div>
-  <div class="shopbody" id="shopBody"></div>
 </div>
 
 <div class="snack" id="snack"><span id="snackMsg"></span><button class="u" id="snackUndo">Врати</button></div>
@@ -686,7 +615,7 @@ body.sheet-open .bottom{
 
 <script>
 "use strict";
-const CATS = [{"id":"fresh","n":"Овошје и зеленчук","e":"🥕"},{"id":"meat","n":"Месо, риба и морски плодови","e":"🥩"},{"id":"deli","n":"Готови јадења и деликатеси","e":"🍱"},{"id":"coffee","n":"Бисквити, кафе и чај","e":"☕"},{"id":"dairy","n":"Млечни производи и намази","e":"🧀"},{"id":"centre","n":"Средишни оддели и понуди","e":"🛍️"},{"id":"cereal","n":"Житарки и појадок","e":"🥣"},{"id":"house","n":"За дома, хигиена и миленици","e":"🧺"},{"id":"freezer","n":"Замрзнати производи","e":"🧊"},{"id":"pantry","n":"Чипс, тестенини и намирници","e":"🍝"},{"id":"bakery","n":"Леб, јајца и производи за печење","e":"🥖"},{"id":"other","n":"Други производи","e":"❓"}];
+const CATS = [{"id":"fresh","n":"Овошје и зеленчук","e":"🥕","en":"Fruit & Veg"},{"id":"meat","n":"Месо, риба и морски плодови","e":"🥩","en":"Meat & Seafood"},{"id":"deli","n":"Готови јадења и деликатеси","e":"🍱","en":"Ready Meals & Deli"},{"id":"coffee","n":"Бисквити, кафе и чај","e":"☕","en":"Biscuits, Coffee & Tea"},{"id":"dairy","n":"Млечни производи и намази","e":"🧀","en":"Dairy, Dips & Cheese"},{"id":"centre","n":"Средишни оддели и понуди","e":"🛍️","en":"Centre Aisles & Specials"},{"id":"cereal","n":"Житарки и појадок","e":"🥣","en":"Cereal & Breakfast"},{"id":"house","n":"За дома, хигиена и миленици","e":"🧺","en":"Laundry, Cleaning & Pet"},{"id":"freezer","n":"Замрзнати производи","e":"🧊","en":"Freezer"},{"id":"pantry","n":"Чипс, тестенини и намирници","e":"🍝","en":"Chips, Pasta & Pantry"},{"id":"bakery","n":"Леб, јајца и производи за печење","e":"🥖","en":"Bakery, Eggs & Baking"},{"id":"other","n":"Други производи","e":"❓","en":"Not sure yet"}];
 const CAT_BY_ID = Object.fromEntries(CATS.map(cat=>[cat.id,cat]));
 const DEFAULT_ORDER = CATS.map(cat=>cat.id);
 const ENTRIES = [
@@ -1225,9 +1154,10 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
 })[character]);
 function buzz(ms) { try { navigator.vibrate?.(ms); } catch {} }
 
-let state = {items:[], layouts:[{id:"default", name:"Мојата ALDI", order:DEFAULT_ORDER.slice(), notes:{}}], activeLayout:"default", session:null};
+let state = {items:[], layouts:[{id:"default", name:"Мојата ALDI", order:DEFAULT_ORDER.slice(), notes:{}}], activeLayout:"default"};
 let know = {mem:{}};
-let prefs = {showEnglish:false, aisleShut:[]};
+let prefs = {language:"mk", aisleShut:[]};
+const t = (mk, en) => prefs.language === "en" ? en : mk;
 let view = "list";
 
 function liveItems() { return state.items.filter(item => !item.deleted); }
@@ -1237,7 +1167,6 @@ function orderedCats() {
   return [...new Set([...order, ...DEFAULT_ORDER])];
 }
 
-function shopOpen() { return $("#shop").classList.contains("show"); }
 function saveState() {
   try {
     localStorage.setItem(LKEY, JSON.stringify({state,know}));
@@ -1253,10 +1182,12 @@ function loadLocal() {
   try {
     const saved = JSON.parse(localStorage.getItem(LKEY));
     const device = JSON.parse(localStorage.getItem(PKEY));
+    if (device?.language === "en") prefs.language = "en";
+    if (Array.isArray(device?.aisleShut)) prefs.aisleShut = device.aisleShut;
     if (saved) {
-      state = saved.state;
+      const {items,layouts,activeLayout} = saved.state;
+      state = {items,layouts,activeLayout};
       know = saved.know;
-      Object.assign(prefs, device);
       return;
     }
 
@@ -1269,10 +1200,9 @@ function loadLocal() {
         emoji:entry?.emoji ?? "🛒", store:"A",
         cat:CAT_BY_ID[item.cat] ? item.cat : entry?.cat ?? "other",
         qty:item.qty > 1 ? item.qty + "×" : "", note:"", checked:!!item.done,
-        addedAt:now(), updatedAt:now(), deleted:false, skipped:false
+        addedAt:now(), updatedAt:now(), deleted:false
       };
     });
-    prefs.showEnglish = earlier.showEnglish === true;
     saveState();
     savePrefs();
   } catch {}
@@ -1310,13 +1240,22 @@ function suggestions(text, limit = 5) {
   }).filter(([,score])=>score).sort(([a,first],[b,second])=>second-first || popOf(b.name)-popOf(a.name))
     .slice(0, limit).map(([entry])=>entry);
 }
-function displayName(name) { return ENTRY_BY_NAME.get(name)?.mk ?? name; }
+function entryLabel(entry) { return t(entry.mk,entry.name); }
+function categoryLabel(cat) { return t(cat.n,cat.en); }
+function layoutLabel(layout) {
+  return layout.id === "default" && layout.name === "Мојата ALDI" ? t("Мојата ALDI","My ALDI") : layout.name;
+}
+function displayName(name) {
+  const entry = ENTRY_BY_NAME.get(name);
+  return entry ? entryLabel(entry) : name;
+}
 function itemLabel(item) { return item.product === item.name ? displayName(item.name) : item.name; }
-function englishLabel(english) {
-  return prefs.showEnglish && english ? '<small class="english-name" lang="en">'+esc(english)+'</small>' : "";
+function displayQty(qty) {
+  return t(qty,qty.replace(/(\d)\s*(кг|мл|г|л)$/u, (_,number,unit) =>
+    number + " " + ({кг:"kg",мл:"mL",г:"g",л:"L"})[unit]));
 }
 function rowName(item) {
-  return esc(itemLabel(item))+(item.qty?'<span class="qbadge">'+esc(item.qty)+'</span>':'')+englishLabel(item.product);
+  return esc(itemLabel(item))+(item.qty?'<span class="qbadge">'+esc(displayQty(item.qty))+'</span>':'');
 }
 function memKey(name) { return norm(name); }
 function getMem(name) { return know.mem[memKey(name)] || null; }
@@ -1347,7 +1286,7 @@ function addItem(raw, entry) {
     id:uid(), name, product:product?.name ?? null, emoji:product?.emoji ?? "🛒",
     cat:memory?.cat ?? product?.cat ?? "other",
     store:memory?.store ?? (product?.store === "W" ? "W" : "A"),
-    note:"", qty:parsed.qty, checked:false, skipped:false, deleted:false,
+    note:"", qty:parsed.qty, checked:false, deleted:false,
     addedAt:now(), updatedAt:now()
   };
   state.items.push(item);
@@ -1362,7 +1301,7 @@ function deleteWithUndo(item) {
   removeItem(item.id);
   saveState();
   renderAll();
-  showUndo("Избришано: " + itemLabel(item), () => {
+  showUndo(() => t("Избришано: ", "Deleted: ") + itemLabel(item), () => {
     item.deleted = false;
     item.updatedAt = now();
     saveState();
@@ -1378,7 +1317,7 @@ function finishAdd(text, entry) {
   closeListPad();
   saveState();
   renderAll();
-  toast("Додадено: " + itemLabel(item));
+  toast(t("Додадено: ", "Added: ") + itemLabel(item));
   buzz(12);
 }
 function renderSuggestions() {
@@ -1387,7 +1326,7 @@ function renderSuggestions() {
   for (const entry of suggestions(splitQty(raw).rest)) {
     const button = document.createElement("button");
     button.type = "button";
-    button.innerHTML = entry.emoji + " " + esc(entry.mk) + englishLabel(entry.name);
+    button.innerHTML = entry.emoji + " " + esc(entryLabel(entry));
     button.onclick = () => {
       const {qty} = splitQty(raw);
       const text = qty && /^\d+×$/.test(qty) ? qty.replace("×","x") + " " + entry.mk :
@@ -1400,36 +1339,32 @@ function renderSuggestions() {
 
 function renderAll() {
   if (view === "aisles") renderAisles();
+  if (view === "spec") renderSpecials();
   renderList();
   renderRegulars();
   updateCounts();
-  if (shopOpen()) renderShop();
 }
+
 function updateCounts() {
   const items = liveItems();
   const got = items.filter(item => item.checked).length;
   $("#totLeft").textContent = items.length - got;
   $("#totDone").textContent = got;
   $("#clearDone").disabled = !got;
-  $("#shopStart").disabled = !itemsFor("A").length;
 }
 
-function itemFlags(item) {
-  return item.skipped ? '<span class="flag skip">Прескокнато</span>' : "";
-}
 function accessories(item) {
-  return (itemFlags(item) ? '<div class="tagsrow">' + itemFlags(item) + '</div>' : "") +
-    (item.note ? '<div class="notepeek">' + esc(item.note) + '</div>' : "");
+  return item.note ? '<div class="notepeek">' + esc(item.note) + '</div>' : "";
 }
 
 function renderSpecials() {
   $("#specWrap").innerHTML = '<div class="speccard">' +
     '<div class="specthumb"><div class="stripe"><i></i><i></i><i></i><i></i></div>' +
-    '<div class="bag" aria-hidden="true">🛍️</div><div class="lbl" lang="en">Special Buys</div></div>' +
-    '<div class="spectop"><h3>Специјални понуди</h3></div>' +
-    '<a class="speclink" href="https://catalogues.aldi.com.au/" target="_blank" rel="noopener noreferrer">Разгледај ги каталозите ↗</a>' +
-    '<a class="ghostact speclink-alt" href="https://www.aldi.com.au/special-buys" target="_blank" rel="noopener noreferrer">Понуди за среда и сабота ↗</a>' +
-    '</div><p class="specnote">Каталозите на ALDI Australia се на англиски.</p>';
+    '<div class="bag" aria-hidden="true">🛍️</div><div class="lbl">' + t("Каталози","Catalogues") + '</div></div>' +
+    '<div class="spectop"><h3>' + t("Специјални понуди","Special Buys") + '</h3></div>' +
+    '<a class="speclink" href="https://catalogues.aldi.com.au/" target="_blank" rel="noopener noreferrer">' + t("Разгледај ги каталозите","Browse catalogues") + ' ↗</a>' +
+    '<a class="ghostact speclink-alt" href="https://www.aldi.com.au/special-buys" target="_blank" rel="noopener noreferrer">' + t("Понуди за среда и сабота","Wednesday and Saturday Special Buys") + ' ↗</a>' +
+    '</div><p class="specnote">' + t("Каталозите на ALDI Australia се на англиски.","Catalogues open on ALDI Australia.") + '</p>';
 }
 
 function switchTab(tab) {
@@ -1445,9 +1380,44 @@ function switchTab(tab) {
   if (tab === "aisles") renderAisles();
 }
 
-function updateEnglishToggle() {
-  $("#englishToggle").setAttribute("aria-pressed", String(prefs.showEnglish));
-  $("#englishToggle").setAttribute("aria-label", prefs.showEnglish ? "Скриј ги англиските имиња" : "Прикажи ги и англиските имиња");
+function syncLanguage() {
+  const english = prefs.language === "en";
+  document.documentElement.lang = english ? "en-AU" : "mk";
+  document.title = t("ALDI Run – Македонски","ALDI Run – English");
+  const label = $("#englishToggle");
+  label.textContent = t("EN","МК");
+  label.setAttribute("lang",t("en","mk"));
+  label.setAttribute("aria-label",t("Switch to English","Префрли на македонски"));
+  $("#languageBadge").textContent = t("МК","EN");
+
+  const captions = [
+    ["#tabList","Список","List"],
+    ["#tabAisles","Оддели","Aisles"],
+    ["#tabSpec","Каталози","Catalogues"],
+    ["#storageError","Списокот не може да се зачува во овој прелистувач.","This browser couldn’t save the list."],
+    ["#addBtn","Додај","Add"],
+    ["#listPadToggle","АБВ","ABC"],
+    ["#aislePadToggle","АБВ","ABC"],
+    ["#aisleHint","Допри производ на полица за да го ставиш во списокот.","Tap a product on the shelf to add it to your list."],
+    ["#totLeftLabel","За купување","Still to get"],
+    ["#totDoneLabel","Во количка","In trolley"],
+    ["#snackUndo","Врати","Undo"]
+  ];
+  for (const [selector,mk,en] of captions) $(selector).textContent = t(mk,en);
+
+  const labels = [
+    [".tabs","Главно мени","Main menu"],
+    ["#gearBtn","Распоред на продавницата","Store layout"],
+    ["#addInput","Додај производ","Add a product"],
+    ["#aisleInput","Најди производ","Find a product"],
+    ["#listPadToggle","Македонска тастатура","English keyboard"],
+    ["#aislePadToggle","Македонска тастатура","English keyboard"],
+    ["#clearDone","Тргни ги купените","Clear ticked items"]
+  ];
+  for (const [selector,mk,en] of labels) $(selector).setAttribute("aria-label",t(mk,en));
+  $("#addInput").placeholder = t("Пр. млеко","E.g. milk");
+  $("#aisleInput").placeholder = t("Најди производ","Find a product");
+  $("#clearDone").title = t("Тргни ги купените","Clear ticked items");
 }
 
 var QTY_UNIT = "(?:kgs?|kg|grams?|g|litres?|liters?|ltr|l|mls?|ml|packs?|pks?|pk|dozen|doz|bunch|tins?|cans?|jars?|bottles?|кг|г|мл|л)";
@@ -1494,7 +1464,7 @@ function renderList(){
   const wool = itemsFor("W");
   const coles = itemsFor("C");
   if(aldi.length+wool.length+coles.length===0){
-    wrap.innerHTML = '<div class="empty"><b>Списокот е празен.</b><br>Напиши производ или избери го од полиците.</div>';
+    wrap.innerHTML = '<div class="empty"><b>' + t("Списокот е празен.","Your list is empty.") + '</b><br>' + t("Напиши производ или избери го од полиците.","Type a product or choose one from the shelves.") + '</div>';
     return;
   }
   // ALDI follows the active store layout.
@@ -1508,7 +1478,7 @@ function renderList(){
     aisle.className = "aisle";
     aisle.innerHTML =
       '<div class="aislebody">'+
-        '<div class="aislehead"><h2>'+c.e+" "+esc(c.n)+'</h2><span class="count">'+catItems.filter(i=>!i.checked).length+' за купување'+(note?' \u00B7 '+esc(note):'')+'</span></div>'+
+        '<div class="aislehead"><h2>'+c.e+" "+esc(categoryLabel(c))+'</h2><span class="count">'+catItems.filter(i=>!i.checked).length+t(' за купување',' to get')+(note?' \u00B7 '+esc(note):'')+'</span></div>'+
         '<div class="items"></div>'+
       '</div>';
     const box = aisle.querySelector(".items");
@@ -1525,7 +1495,7 @@ function renderStoreBlock(wrap, store, label, its){
   const hdr = document.createElement("div");
   hdr.className = "storehdr "+store;
   hdr.style.paddingLeft = "8px";
-  hdr.innerHTML = '<span class="dot"></span><h2>'+esc(label)+'</h2><span class="sub">'+left+' за купување</span>';
+  hdr.innerHTML = '<span class="dot"></span><h2>'+esc(label)+'</h2><span class="sub">'+left+t(' за купување',' to get')+'</span>';
   wrap.appendChild(hdr);
   const box = document.createElement("div");
   box.className = "secstore";
@@ -1539,12 +1509,12 @@ function itemRow(it){
   row.innerHTML =
     '<div class="swipetray"><span class="tr-right">\u2713</span><span class="tr-left">\u{1F5D1}\uFE0F</span></div>'+
     '<div class="swipefg">'+
-    '<button class="tick" aria-pressed="'+it.checked+'" aria-label="Означи '+esc(itemLabel(it))+'">'+(it.checked?"\u2713":"")+'</button>'+
+    '<button class="tick" aria-pressed="'+it.checked+'" aria-label="' + t("Означи ","Tick off ") + esc(itemLabel(it))+'">'+(it.checked?"\u2713":"")+'</button>'+
     '<div class="emo">'+it.emoji+'</div>'+
     '<div class="meta">'+
       '<div class="iname">'+rowName(it)+'</div>'+accessories(it)+
     '</div>'+
-    '<button type="button" class="rowdelete" aria-label="Избриши '+esc(itemLabel(it))+'"><span aria-hidden="true">🗑</span></button>'+
+    '<button type="button" class="rowdelete" aria-label="'+t("Избриши ","Delete ")+esc(itemLabel(it))+'"><span aria-hidden="true">🗑</span></button>'+
     '</div>';
   row.querySelector(".tick").addEventListener("click", e=>{
     e.stopPropagation();
@@ -1564,11 +1534,11 @@ function itemRow(it){
 
 function clearChecked(){
   const done = liveItems().filter(i => i.checked);
-  if(!done.length){ toast("Сè уште нема означени производи."); return; }
+  if(!done.length){ toast(t("Сè уште нема означени производи.","No items ticked off yet.")); return; }
   const ids = done.map(i => i.id);
   done.forEach(i => { i.deleted = true; i.updatedAt = now(); });
   saveState(); renderAll();
-  showUndo("Тргнати се купените производи.", () => {
+  showUndo(() => t("Тргнати се купените производи.","Ticked items cleared."), () => {
     ids.forEach(id => { const it = state.items.find(x => x.id === id); if(it){ it.deleted = false; it.updatedAt = now(); } });
     saveState(); renderAll();
   });
@@ -1600,7 +1570,7 @@ function renderRegulars(){
   if(regs.length<3){ wrap.innerHTML=""; return; }  // needs a little history first
   const onList = new Set(liveItems().filter(i=>!i.checked).map(i=>norm(i.name)));
   wrap.innerHTML =
-    '<div class="reghead">\u2B50 Купуваш често</div>'+
+    '<div class="reghead">\u2B50 ' + t('Купуваш често','Your regulars') + '</div>'+
     '<div class="regchips">'+regs.map(r=>{
       const here = onList.has(r.key);
       return '<button data-name="'+esc(r.name)+'"'+(here?' class="on"':'')+'>'+r.emoji+' '+esc(displayName(r.name))+(here?' \u2713':'<span class="add">+</span>')+'</button>';
@@ -1609,7 +1579,7 @@ function renderRegulars(){
     b.onclick=()=>{
       const nm=b.dataset.name;
       const existing = liveItems().find(i=>norm(i.name)===norm(nm) && !i.checked);
-      if(existing){ removeItem(existing.id); toast("Избришано: "+displayName(nm)); }
+      if(existing){ removeItem(existing.id); toast(t("Избришано: ","Deleted: ")+displayName(nm)); }
       else { addItem(nm); toast("\u2795 "+displayName(nm)); buzz(12); }
       saveState(); renderAll();
     };
@@ -1780,163 +1750,11 @@ function attachRowSwipe(row, opts){
 })();
 
 
-function finishShop() {
-  const session = state.session;
-  if (!session) return;
-  const remaining = sessItems().filter(item => !item.checked && (session.startIds.includes(item.id) || item.addedAt >= session.startedAt));
-  openSheetHtml(
-    '<div class="sheethead"><div class="emo">🛒</div><h3>Заврши со пазарење?</h3></div>'+
-    (remaining.length
-      ? '<p>Остануваат во списокот:</p><ul class="mk-remaining">'+remaining.map(item=>'<li>'+esc(itemLabel(item))+'</li>').join("")+'</ul>'
-      : '<p>Сè е купено.</p>')+
-    '<button class="bigact orange" id="finGo">Заврши</button>'+
-    '<button class="ghostact" id="finBack">Продолжи со пазарење</button>'
-  );
-  $("#finBack").onclick = closeSheetPlain;
-  $("#finGo").onclick = () => {
-    session.finishedAt = now();
-    sessItems().forEach(item => { item.skipped = false; });
-    saveState();
-    closeSheetPlain();
-    exitShop();
-  };
-}
-
-let wakeLock=null, undoStack=null, snackTimer=null;
-async function grabWake(){
-  try{ if("wakeLock" in navigator){ wakeLock = await navigator.wakeLock.request("screen"); } }catch(e){}
-}
-function releaseWake(){ try{ wakeLock && wakeLock.release(); }catch(e){} wakeLock=null; }
-
-function startShop(){
-  let sess = state.session;
-  if (!sess || sess.finishedAt) {
-    sess = {
-      id:uid(), store:"A", layoutId:activeLayout().id,
-      startedAt:now(), finishedAt:null, updatedAt:now(),
-      startIds: itemsFor("A").filter(i=>!i.checked).map(i=>i.id),
-      currentCat:null,
-    };
-    liveItems().forEach(i=>{ if(i.store===sess.store){ i.skipped=false; i.updatedAt=now(); } });
-    state.session = sess;
-  }
-  sess.updatedAt=now();
-  saveState();
-  $("#shop").classList.add("show");
-  document.body.style.overflow="hidden";
-  grabWake();
-  renderShop();
-}
-function exitShop(){
-  $("#shop").classList.remove("show");
-  document.body.style.overflow="";
-  releaseWake();
-  if(state.session){ state.session.updatedAt=now(); saveState(); }
-  renderAll();
-}
-function sessItems(){
-  const s=state.session; if(!s) return [];
-  return liveItems().filter(i=>i.store===s.store);
-}
-function currentCatId(){
-  const s=state.session; if(!s) return null;
-  if(s.currentCat) return s.currentCat;
-  const layout = state.layouts.find(l=>l.id===s.layoutId)||activeLayout();
-  const its = sessItems();
-  // infer from most recently checked item, else first section with items
-  let best=null, bestAt=0;
-  its.forEach(i=>{ if(i.checked && (i.updatedAt||0)>bestAt){best=i;bestAt=i.updatedAt;} });
-  if(best) return best.cat;
-  const first = layout.order.find(cid=>its.some(i=>i.cat===cid && !i.checked));
-  return first||layout.order[0];
-}
-function renderShop(){
-  const s=state.session;
-  if(!s || s.finishedAt){ exitShop(); return; }
-  const layout = state.layouts.find(l=>l.id===s.layoutId)||activeLayout();
-  const its = sessItems();
-  const active = its.filter(i=>!i.checked || s.startIds.includes(i.id) || i.addedAt>=s.startedAt);
-  const total = active.length;
-  const got = active.filter(i=>i.checked).length;
-  $("#shopTitle").textContent = "ALDI · " + layout.name;
-  $("#shopProg").style.width = (total? Math.round(got/total*100):0)+"%";
-  $("#ssCount").textContent = got+" од "+total;
-  const cur = currentCatId();
-  const body = $("#shopBody");
-  body.innerHTML = "";
-  const order = layout.order.filter(cid=>its.some(i=>i.cat===cid));
-  for(const c of CATS) if(!order.includes(c.id) && its.some(i=>i.cat===c.id)) order.push(c.id);
-  let no=0;
-  order.forEach(cid=>{
-    no++;
-    const c = CAT_BY_ID[cid];
-    const catIts = its.filter(i=>i.cat===cid);
-    catIts.sort((a,b)=>(a.checked?1:0)-(b.checked?1:0));
-    const remaining = catIts.filter(i=>!i.checked && !i.skipped).length;
-    const allDone = remaining===0;
-    const isCur = cid===cur;
-    const sec = document.createElement("div");
-    sec.className = "shopsec"+(isCur?" current":"")+(allDone&&!isCur?" donesec":"");
-    sec.innerHTML =
-      '<button class="shopsechead">'+
-        '<span class="no">'+(allDone?"\u2713":no)+'</span>'+
-        '<h3>'+c.e+' '+esc(c.n)+'</h3>'+
-        '<span class="cnt">'+remaining+' остануваат</span>'+
-        (isCur?'':'<span class="here">ТУКА СУМ</span>')+
-      '</button>'+
-      '<div class="secitems"'+(allDone&&!isCur?' style="display:none"':'')+'></div>';
-    sec.querySelector(".shopsechead").onclick = ()=>{
-      state.session.currentCat = cid; state.session.updatedAt=now();
-      const si = sec.querySelector(".secitems");
-      si.style.display = si.style.display==="none"?"":si.style.display; // reveal collapsed
-      saveState(); renderShop();
-    };
-    const box = sec.querySelector(".secitems");
-    catIts.forEach(it=>{
-      const row = document.createElement("div");
-      row.className = "shopitem"+(it.checked?" done":"")+(it.skipped?" skipped":"");
-      row.innerHTML =
-        '<div class="swipetray"><span class="tr-right">\u2713</span><span class="tr-left">\u{1F5D1}\uFE0F</span></div>'+
-        '<div class="swipefg">'+
-        '<button class="bigtick" aria-label="Стави во количка" aria-pressed="'+it.checked+'">'+(it.checked?"\u2713":"")+'</button>'+
-        '<div class="meta"><div class="iname">'+rowName(it)+'</div>'+accessories(it)+'</div>'+
-        (!it.checked?'<button class="skipb">'+(it.skipped?"Врати":"Прескокни")+'</button>':"")+
-        '</div>';
-      row.querySelector(".bigtick").onclick = ()=>{
-        it.checked = !it.checked; it.updatedAt=now();
-        if(it.checked){
-          it.skipped=false;
-          recordPurchase(it.name);
-          buzz(18);
-          state.session.currentCat = it.cat; state.session.updatedAt=now();
-          showUndo("\u2713 "+itemLabel(it), ()=>{ it.checked=false; it.updatedAt=now(); saveState(); renderShop(); });
-        }
-        saveState(); renderShop();
-      };
-      attachRowSwipe(row, {
-        onRemove: ()=>deleteWithUndo(it),
-        onTick:   ()=>{ if(!it.checked){
-                          it.checked = true; it.skipped=false; it.updatedAt=now();
-                          recordPurchase(it.name); buzz(18);
-                          state.session.currentCat = it.cat; state.session.updatedAt=now();
-                          showUndo("\u2713 "+itemLabel(it), ()=>{ it.checked=false; it.updatedAt=now(); saveState(); renderShop(); });
-                        } else { it.checked = false; it.updatedAt=now(); }
-                        saveState(); renderShop(); }
-      });
-      const sk = row.querySelector(".skipb");
-      if(sk) sk.onclick = ()=>{ it.skipped=!it.skipped; it.updatedAt=now(); saveState(); renderShop(); };
-      box.appendChild(row);
-    });
-    body.appendChild(sec);
-  });
-  if(!order.length){
-    body.innerHTML = '<div class="empty"><b>Списокот за ALDI е празен.</b><br>Додај производ за да почнеш.</div>';
-  }
-}
-
+let undoStack=null, snackTimer=null, undoMessage=null;
 function showUndo(msg, fn){
   undoStack = fn;
-  $("#snackMsg").textContent = msg;
+  undoMessage = msg;
+  $("#snackMsg").textContent = undoMessage();
   $("#snack").classList.add("show");
   clearTimeout(snackTimer);
   snackTimer = setTimeout(()=>$("#snack").classList.remove("show"), 4500);
@@ -1947,15 +1765,15 @@ $("#snackUndo").onclick = ()=>{ if(undoStack){undoStack(); undoStack=null;} $("#
 function openLayouts(){
   const lays = state.layouts.filter(l=>!l.deleted);
   openSheetHtml(
-    '<div class="sheethead"><div class="emo">\u{1F5FA}\uFE0F</div><h3>Распоред на продавницата</h3></div>'+
+    '<div class="sheethead"><div class="emo">\u{1F5FA}\uFE0F</div><h3>' + t("Распоред на продавницата","Store layouts") + '</h3></div>'+
     '<div class="rowbtns">'+lays.map(l=>
-      '<button data-id="'+l.id+'" class="layopen">'+(l.id===state.activeLayout?"\u2705 ":"")+esc(l.name)+' <b>Уреди</b></button>').join("")+
+      '<button data-id="'+l.id+'" class="layopen">'+(l.id===state.activeLayout?"\u2705 ":"")+esc(layoutLabel(l))+' <b>' + t("Уреди","Edit") + '</b></button>').join("")+
     '</div>'+
-    '<button class="bigact" id="layNew">\u2795 Нов распоред</button>'
+    '<button class="bigact" id="layNew">\u2795 ' + t("Нов распоред","New layout") + '</button>'
   );
   document.querySelectorAll(".layopen").forEach(b=>b.onclick=()=>openLayoutEditor(b.dataset.id));
   $("#layNew").onclick=()=>{
-    const name = prompt("Како се вика продавницата?");
+    const name = prompt(t("Како се вика продавницата?","What’s the store called?"));
     if(!name?.trim()) return;
     const l={id:uid(),name:name.trim(),order:DEFAULT_ORDER.slice(),notes:{},updatedAt:now(),deleted:false};
     state.layouts.push(l); saveState(); openLayoutEditor(l.id);
@@ -1967,20 +1785,20 @@ function openLayoutEditor(id){
     const c=CAT_BY_ID[cid];
     return '<div class="layrow" data-cid="'+cid+'">'+
       '<span class="handle">\u2630</span>'+
-      '<span class="nm">'+c.e+' '+esc(c.n)+(l.notes[cid]?'<span class="locnote">\u{1F4CD} '+esc(l.notes[cid])+'</span>':'')+'</span>'+
+      '<span class="nm">'+c.e+' '+esc(categoryLabel(c))+(l.notes[cid]?'<span class="locnote">\u{1F4CD} '+esc(l.notes[cid])+'</span>':'')+'</span>'+
       '<button class="mv up">\u25B2</button><button class="mv dn">\u25BC</button>'+
     '</div>';
   }).join("");
   openSheetHtml(
-    '<div class="sheethead"><div class="emo">\u{1F6D2}</div><h3>'+esc(l.name)+'</h3></div>'+
-    '<div class="hint" style="margin:-8px 0 12px">Повлечи ги одделите или користи ги стрелките за да го смениш редоследот. Допри го името на одделот за да внесеш белешка.</div>'+
+    '<div class="sheethead"><div class="emo">\u{1F6D2}</div><h3>'+esc(layoutLabel(l))+'</h3></div>'+
+    '<div class="hint" style="margin:-8px 0 12px">' + t("Повлечи ги одделите или користи ги стрелките за да го смениш редоследот. Допри го името на одделот за да внесеш белешка.","Drag the aisles or use the arrows to reorder them. Tap an aisle name to add a note.") + '</div>'+
     '<div class="laylist" id="layList">'+rows+'</div>'+
     '<div class="rowbtns">'+
-      '<button id="layUse">\u2705 Користи го распоредот '+(l.id===state.activeLayout?"<b>(тековен)</b>":"")+'</button>'+
-      '<button id="layRen">\u270F\uFE0F Преименувај</button>'+
-      (state.layouts.filter(x=>!x.deleted).length>1?'<button id="layDel" style="color:var(--red)">\u{1F5D1}\uFE0F Избриши распоред</button>':'')+
+      '<button id="layUse">\u2705 ' + t("Користи го распоредот","Use this layout") + ' '+(l.id===state.activeLayout?"<b>" + t("(тековен)","(current)") + "</b>":"")+'</button>'+
+      '<button id="layRen">\u270F\uFE0F ' + t("Преименувај","Rename") + '</button>'+
+      (state.layouts.filter(x=>!x.deleted).length>1?'<button id="layDel" style="color:var(--red)">\u{1F5D1}\uFE0F ' + t("Избриши распоред","Delete layout") + '</button>':'')+
     '</div>'+
-    '<button class="bigact" id="layDone">Готово</button>'
+    '<button class="bigact" id="layDone">' + t("Готово","Done") + '</button>'
   );
   const commit=()=>{ l.updatedAt=now(); saveState(); };
   const list=$("#layList");
@@ -1990,7 +1808,7 @@ function openLayoutEditor(id){
     row.querySelector(".dn").onclick=()=>{ const n=row.nextElementSibling; if(n) list.insertBefore(n,row); orderFromDom(); };
     row.querySelector(".nm").onclick=()=>{
       const cid=row.dataset.cid;
-      const v=prompt("Белешка за "+CAT_BY_ID[cid].n+" (остави празно за да ја избришеш)", l.notes[cid]||"");
+      const v=prompt(t("Белешка за ","Note for ") + categoryLabel(CAT_BY_ID[cid]), l.notes[cid]||"");
       if(v===null) return;
       if(v.trim()) l.notes[cid]=v.trim(); else delete l.notes[cid];
       commit(); openLayoutEditor(id);
@@ -2014,9 +1832,9 @@ function openLayoutEditor(id){
     });
   });
   $("#layUse").onclick=()=>{ state.activeLayout=l.id; commit(); renderAll(); openLayoutEditor(id); };
-  $("#layRen").onclick=()=>{ const v=prompt("Ново име за распоредот", l.name); if(v){ l.name=v.trim(); commit(); openLayoutEditor(id); } };
+  $("#layRen").onclick=()=>{ const v=prompt(t("Ново име за распоредот","Rename layout"), l.name); if(v){ l.name=v.trim(); commit(); openLayoutEditor(id); } };
   const ld=document.getElementById("layDel");
-  if(ld) ld.onclick=()=>{ if(confirm("Да се избрише распоредот „"+l.name+"“?")){ l.deleted=true; commit(); if(state.activeLayout===l.id) state.activeLayout=state.layouts.find(x=>!x.deleted).id; saveState(); openLayouts(); } };
+  if(ld) ld.onclick=()=>{ if(confirm(t("Да се избрише распоредот ","Delete ") + layoutLabel(l) + "?")){ l.deleted=true; commit(); if(state.activeLayout===l.id) state.activeLayout=state.layouts.find(x=>!x.deleted).id; saveState(); openLayouts(); } };
   $("#layDone").onclick=()=>{ closeSheetPlain(); renderAll(); };
 }
 
@@ -2460,7 +2278,7 @@ function renderAisles(){
               const ic = ICON_FOR[e.name];
               return '<button class="prod' + (has ? ' on' : '') + '" data-add="' + esc(e.name) + '" aria-pressed="' + has + '">' +
                 '<span class="pe">' + (ic ? iconSVG(ic) : e.emoji) + '</span>' +
-                '<span class="pn">' + esc(e.mk) + '</span>' + englishLabel(e.name) + '' +
+                '<span class="pn">' + esc(entryLabel(e)) + '</span>' +
                 (has ? '<span class="pt">\u2713</span>' : '') +
               '</button>';
             }).join("") +
@@ -2472,14 +2290,14 @@ function renderAisles(){
     html +=
       '<section class="vaisle' + (shut ? ' shut' : '') + '" data-cat="' + catId + '">' +
         '<button class="vaisle-sign" data-toggle="' + catId + '" aria-expanded="' + !shut + '">' +
-          '<span>' + cat.e + '</span> ' + esc(cat.n) +
+          '<span>' + cat.e + '</span> ' + esc(categoryLabel(cat)) +
           '<em>' + items.length + '</em>' +
           '<i class="chev">\u25BE</i>' +
         '</button>' +
         '<div class="vaisle-unit">' + shelves + '</div>' +
       '</section>';
   });
-  wrap.innerHTML = html || '<div class="vaisle-hint">Нема производи со тоа име.</div>';
+  wrap.innerHTML = html || '<div class="vaisle-hint">' + t("Нема производи со тоа име.","No matching products.") + '</div>';
   wrap.querySelectorAll("[data-toggle]").forEach(b => {
     b.addEventListener("click", () => {
       const id = b.dataset.toggle;
@@ -2542,7 +2360,8 @@ const touchKeyboardDevice = navigator.maxTouchPoints > 0 ||
 let dismissKeypad = null;
 
 function bindKeypad(field, toggle, pad) {
-  const letters = ["љ њ е р т ѕ у и о п ш", "а с д ф г х ј к л ч ќ", "з џ ц в б н м ѓ ж"];
+  const cyrillic = ["љ њ е р т ѕ у и о п ш", "а с д ф г х ј к л ч ќ", "з џ ц в б н м ѓ ж"];
+  const latin = ["q w e r t y u i o p", "a s d f g h j k l", "z x c v b n m"];
   const symbols = ["1 2 3 4 5 6 7 8 9 0", ", . - / + × % ( )"];
   let upper = false;
   let numbers = false;
@@ -2550,7 +2369,6 @@ function bindKeypad(field, toggle, pad) {
   let phoneEditing = false;
   let cursorStart = field.value.length;
   let cursorEnd = cursorStart;
-  field.lang = "mk";
   function prepareBuiltInField() {
     field.inputMode = "none";
     field.readOnly = Boolean(touchInput);
@@ -2558,22 +2376,22 @@ function bindKeypad(field, toggle, pad) {
   prepareBuiltInField();
 
   function draw() {
-    pad.innerHTML = (numbers ? symbols : letters).map(row => {
+    pad.innerHTML = (numbers ? symbols : t(cyrillic,latin)).map(row => {
       const keys = row.split(" ");
       return '<div class="key-row letters" style="--keys:' + keys.length + '">' +
         keys.map(key => {
-          const character = upper ? key.toLocaleUpperCase("mk") : key;
+          const character = upper ? key.toLocaleUpperCase(t("mk","en-AU")) : key;
           return '<button type="button" data-key="' + character + '">' + character + "</button>";
         }).join("") + "</div>";
     }).join("") + '<div class="key-row controls">' +
       '<button type="button" class="key-action" data-key="mode" aria-label="' +
-        (numbers ? "Македонски букви" : "Бројки и знаци") + '">' + (numbers ? "АБВ" : "123") + '</button>' +
-      '<button type="button" class="key-action" data-key="shift" aria-label="Големи букви" aria-pressed="' +
-        upper + '"' + (numbers ? " disabled" : "") + '>⇧ Аа</button>' +
-      '<button type="button" data-key="space">Празно место</button>' +
-      '<button type="button" class="key-action" data-key="backspace" aria-label="Избриши буква">⌫</button>' +
-      '<button type="button" class="key-action" data-key="close">Затвори</button></div>' +
-      '<button type="button" class="phone-keyboard" data-key="phone">Тастатура на телефонот</button>';
+        (numbers ? t("Македонски букви","English letters") : t("Бројки и знаци","Numbers and symbols")) + '">' + (numbers ? t("АБВ","ABC") : "123") + '</button>' +
+      '<button type="button" class="key-action" data-key="shift" aria-label="' + t("Големи букви","Uppercase") + '" aria-pressed="' +
+        upper + '"' + (numbers ? " disabled" : "") + '>⇧</button>' +
+      '<button type="button" data-key="space">' + t("Празно место","Space") + '</button>' +
+      '<button type="button" class="key-action" data-key="backspace" aria-label="' + t("Избриши буква","Backspace") + '">⌫</button>' +
+      '<button type="button" class="key-action" data-key="close">' + t("Затвори","Close") + '</button></div>' +
+      '<button type="button" class="phone-keyboard" data-key="phone">' + t("Тастатура на телефонот","Phone keyboard") + '</button>';
   }
 
   function close() {
@@ -2591,11 +2409,9 @@ function bindKeypad(field, toggle, pad) {
     pad.hidden = false;
     toggle.setAttribute("aria-expanded","true");
     dismissKeypad = close;
-    if (numbers || upper) {
-      numbers = false;
-      upper = false;
-      draw();
-    }
+    numbers = false;
+    upper = false;
+    draw();
   }
 
   function rememberSelection() {
@@ -2697,24 +2513,24 @@ $("#tabList").onclick = () => switchTab("list");
 $("#tabAisles").onclick = () => switchTab("aisles");
 $("#tabSpec").onclick = () => switchTab("spec");
 $("#englishToggle").onclick = () => {
-  prefs.showEnglish = !prefs.showEnglish;
+  dismissKeypad?.();
+  prefs.language = t("en","mk");
   savePrefs();
-  updateEnglishToggle();
+  syncLanguage();
+  $("#toast").classList.remove("show");
+  if (undoStack) $("#snackMsg").textContent = undoMessage();
   renderSuggestions();
   renderAll();
 };
 $("#gearBtn").onclick = openLayouts;
 $("#clearDone").onclick = clearChecked;
-$("#shopStart").onclick = startShop;
-$("#shopExit").onclick = exitShop;
-$("#shopFinish").onclick = finishShop;
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
   if (dismissKeypad) dismissKeypad();
   else if ($("#sheet").classList.contains("show")) closeSheetPlain();
 });
 
-updateEnglishToggle();
+syncLanguage();
 switchTab("list");
 syncBottomBarHeight();
 renderAll();
