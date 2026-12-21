@@ -1,5 +1,5 @@
 const PREFIX = "aldirun-mk-shell-";
-const CACHE_VERSION = PREFIX + "1";
+const CACHE_VERSION = PREFIX + "2";
 const scope = self.registration.scope;
 const index = new URL("index.html", scope).href;
 const shell = [
@@ -26,7 +26,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_VERSION);
     try {
-      const response = await fetch(request);
+      const response = await (page ? fetch(request, {cache:"no-cache"}) : fetch(request));
       if (response.ok) await cache.put(page ? index : request, response.clone()).catch(() => {});
       return response;
     } catch (error) {

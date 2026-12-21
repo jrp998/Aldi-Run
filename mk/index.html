@@ -452,7 +452,7 @@ body.sheet-open .bottom{
 .keypad{background:#E3EBF6;border-radius:12px;padding:4px;margin:6px 0}
 .key-row{display:grid;gap:3px;margin:3px 0}
 .key-row.letters{grid-template-columns:repeat(var(--keys),minmax(0,1fr))}
-.key-row.controls{grid-template-columns:42px minmax(66px,1fr) 40px auto}
+.key-row.controls{grid-template-columns:38px 42px minmax(55px,1fr) 38px auto}
 .key-row button{min-height:42px;border:1px solid #BFCEE0;border-radius:6px;background:#fff;color:var(--navy);font-size:16px;font-weight:800}
 .key-row.controls button{padding-inline:4px;font-size:13px}
 .key-row .key-action{background:#DBE6F5}
@@ -468,6 +468,10 @@ body.sheet-open .bottom{
 .sheet:not(.show){visibility:hidden}
 .shoprow1 .fin{white-space:nowrap}
 @media(max-width:360px){.addrow{gap:5px}.addrow .go{padding:0 10px}.totrow{padding-inline:10px;gap:5px}.shopbtn{padding-inline:9px}.totcell{font-size:9px}}
+
+.keypad .phone-keyboard{display:block;width:100%;min-height:38px;font-size:13px;font-weight:800;color:var(--navy)}
+.note-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.note-heading label{margin:0}
 </style>
 </head>
 <body>
@@ -1432,6 +1436,7 @@ function renderSpecials() {
 }
 
 function switchTab(tab) {
+  dismissKeypad?.();
   view = tab;
   for (const [key,suffix] of [["list","List"], ["aisles","Aisles"], ["spec","Spec"]]) {
     const active = tab === key;
@@ -1616,6 +1621,7 @@ function renderRegulars(){
 
 let sheetOnClose=null;
 function openSheetHtml(html, onClose){
+  dismissKeypad?.();
   const sheet = $("#sheet");
   sheet.innerHTML = '<div class="grab"></div>'+html;
   sheetOnClose = onClose||null;
@@ -1625,6 +1631,7 @@ function openSheetHtml(html, onClose){
   requestAnimationFrame(()=>{ sheet.scrollTop=0; });
 }
 function closeSheetPlain(){
+  dismissKeypad?.();
   const sh = $("#sheet");
   sh.style.transform = ""; sh.style.transition = "";
   sh.classList.remove("show");
@@ -1785,7 +1792,10 @@ function openItemSheet(id) {
       '<input id="shName" class="name-edit" value="'+esc(name)+'" aria-label="Име на производот" maxlength="100" autocomplete="off">'+
       '<button class="mk-key-toggle" id="detailPadToggle" type="button" aria-label="Македонска тастатура" aria-controls="detailPad" aria-expanded="false">АБВ</button></div>'+
     '<div class="keypad" id="detailPad" hidden></div>'+
-    '<div class="field"><label for="shNote">Белешка</label><textarea id="shNote">'+esc(item.note)+'</textarea></div>'+
+    '<div class="field"><div class="note-heading"><label for="shNote">Белешка</label>'+
+      '<button class="mk-key-toggle" id="notePadToggle" type="button" aria-label="Македонска тастатура за белешка" aria-controls="notePad" aria-expanded="false">АБВ</button></div>'+
+      '<textarea id="shNote" maxlength="300">'+esc(item.note)+'</textarea>'+
+      '<div id="notePad" class="keypad" hidden></div></div>'+
     '<div class="field"><label for="shQty">Количина</label>'+
       '<div class="qtyrow"><div class="qstep"><button id="qMinus" aria-label="Намали ја количината">−</button></div>'+
         '<input type="text" id="shQty" value="'+esc(item.qty)+'" placeholder="Колку?" maxlength="40" autocomplete="off">'+
@@ -1805,6 +1815,7 @@ function openItemSheet(id) {
   const sheet = $("#sheet");
   const quantity = $("#shQty");
   bindKeypad($("#shName"), $("#detailPadToggle"), $("#detailPad"));
+  bindKeypad($("#shNote"), $("#notePadToggle"), $("#notePad"));
   function bump(delta) {
     const value = quantity.value.trim();
     const match = value.match(/^(\d+)\s*×?$/);
@@ -2608,46 +2619,96 @@ function toast(msg){
 }
 
 
+const androidDevice = navigator.userAgentData?.platform === "Android" || /Android/i.test(navigator.userAgent || "");
+const useDefaultKeypad = () => androidDevice && !prefs.usePhoneKeyboard;
+let dismissKeypad = null;
+
+function updateKeyboardHints() {
+  for (const field of document.querySelectorAll("[data-mk-input]")) {
+    field.inputMode = useDefaultKeypad() ? "none" : "text";
+  }
+}
+
 function bindKeypad(field, toggle, pad) {
-  const rows = ["љ њ е р т ѕ у и о п ш", "а с д ф г х ј к л ч ќ", "з џ ц в б н м ѓ ж"];
+  const letters = ["љ њ е р т ѕ у и о п ш", "а с д ф г х ј к л ч ќ", "з џ ц в б н м ѓ ж"];
+  const symbols = ["1 2 3 4 5 6 7 8 9 0", ", . - / + × % ( )"];
   let upper = false;
+  let numbers = false;
+  let cursorStart = field.value.length;
+  let cursorEnd = cursorStart;
+  field.lang = "mk";
+  field.setAttribute("data-mk-input","");
+  field.inputMode = useDefaultKeypad() ? "none" : "text";
+
   function draw() {
-    pad.innerHTML = rows.map(row => {
-      const letters = row.split(" ");
-      return '<div class="key-row letters" style="--keys:' + letters.length + '">' +
-        letters.map(letter => {
-          const character = upper ? letter.toLocaleUpperCase("mk") : letter;
+    pad.innerHTML = (numbers ? symbols : letters).map(row => {
+      const keys = row.split(" ");
+      return '<div class="key-row letters" style="--keys:' + keys.length + '">' +
+        keys.map(key => {
+          const character = upper ? key.toLocaleUpperCase("mk") : key;
           return '<button type="button" data-key="' + character + '">' + character + "</button>";
         }).join("") + "</div>";
     }).join("") + '<div class="key-row controls">' +
-      '<button type="button" class="key-action" data-key="shift" aria-label="Големи букви" aria-pressed="' + upper + '">⇧ Аа</button>' +
+      '<button type="button" class="key-action" data-key="mode" aria-label="' +
+        (numbers ? "Македонски букви" : "Бројки и знаци") + '">' + (numbers ? "АБВ" : "123") + '</button>' +
+      '<button type="button" class="key-action" data-key="shift" aria-label="Големи букви" aria-pressed="' +
+        upper + '"' + (numbers ? " disabled" : "") + '>⇧ Аа</button>' +
       '<button type="button" data-key="space">Празно место</button>' +
       '<button type="button" class="key-action" data-key="backspace" aria-label="Избриши буква">⌫</button>' +
-      '<button type="button" class="key-action" data-key="close">Затвори</button></div>';
+      '<button type="button" class="key-action" data-key="close">Затвори</button></div>' +
+      '<button type="button" class="phone-keyboard" data-key="phone">Тастатура на телефонот</button>';
   }
+
   function close() {
     pad.hidden = true;
-    field.removeAttribute("inputmode");
+    if (dismissKeypad === close) dismissKeypad = null;
+    field.inputMode = useDefaultKeypad() ? "none" : "text";
     toggle.setAttribute("aria-expanded","false");
+    if (document.activeElement === field) field.blur();
   }
+
+  function open() {
+    if (!pad.hidden) return;
+    dismissKeypad?.();
+    field.inputMode = "none";
+    pad.hidden = false;
+    toggle.setAttribute("aria-expanded","true");
+    dismissKeypad = close;
+    if (numbers || upper) {
+      numbers = false;
+      upper = false;
+      draw();
+    }
+  }
+
+  function rememberSelection() {
+    cursorStart = field.selectionStart ?? field.value.length;
+    cursorEnd = field.selectionEnd ?? cursorStart;
+  }
+
+  for (const event of ["focus","blur","select","click","keyup","input"]) {
+    field.addEventListener(event, rememberSelection);
+  }
+  function openByDefault() {
+    if (useDefaultKeypad()) open();
+  }
+  field.addEventListener("focus",openByDefault);
+  field.addEventListener("click",openByDefault);
+
   toggle.addEventListener("click", () => {
     if (!pad.hidden) {
       close();
       return;
     }
-    field.setAttribute("inputmode","none");
+    if (prefs.usePhoneKeyboard) {
+      prefs.usePhoneKeyboard = false;
+      savePrefs();
+      updateKeyboardHints();
+    }
     if (document.activeElement === field) field.blur();
-    pad.hidden = false;
-    toggle.setAttribute("aria-expanded","true");
+    open();
   });
-  let cursorStart = 0;
-  let cursorEnd = 0;
-  function rememberSelection() {
-    if (field.selectionStart === null) return;
-    cursorStart = field.selectionStart;
-    cursorEnd = field.selectionEnd;
-  }
-  for (const event of ["focus","blur","select","click","keyup","input"]) field.addEventListener(event, rememberSelection);
+
   pad.addEventListener("pointerdown", event => {
     if (event.target instanceof HTMLButtonElement && event.pointerType !== "touch") event.preventDefault();
   });
@@ -2659,28 +2720,38 @@ function bindKeypad(field, toggle, pad) {
       toggle.focus();
       return;
     }
-    if (key === "shift") {
-      upper = !upper;
-      const focusShift = event.detail === 0;
+    if (key === "phone") {
+      prefs.usePhoneKeyboard = true;
+      savePrefs();
+      close();
+      updateKeyboardHints();
+      field.focus({preventScroll:true});
+      return;
+    }
+    if (key === "shift" || key === "mode") {
+      if (key === "shift") upper = !upper;
+      else numbers = !numbers;
       draw();
-      if (focusShift) pad.querySelector('[data-key="shift"]').focus();
+      if (event.detail === 0) pad.querySelector('[data-key="' + key + '"]').focus();
       return;
     }
     if (document.activeElement === field) rememberSelection();
     const start = Math.min(cursorStart, field.value.length);
     const end = Math.min(cursorEnd, field.value.length);
     const isDelete = key === "backspace";
-    const from = isDelete && start === end ? Math.max(0, start - 1) : start;
+    const priorLength = Array.from(field.value.slice(0,start)).at(-1)?.length ?? 0;
+    const from = isDelete && start === end ? start - priorLength : start;
     const inserted = isDelete ? "" : key === "space" ? " " : key;
-    if (field.value.length - (end - from) + inserted.length > field.maxLength) return;
+    if (field.maxLength >= 0 && field.value.length - (end - from) + inserted.length > field.maxLength) return;
     field.setRangeText(inserted, from, end, "end");
     rememberSelection();
-    field.dispatchEvent(new Event("input", {bubbles:true}));
+    field.dispatchEvent(new Event("input",{bubbles:true}));
   });
   draw();
   return close;
 }
 
+loadLocal();
 
 const addInput = $("#addInput");
 const closeListPad = bindKeypad(addInput, $("#listPadToggle"), $("#listPad"));
@@ -2710,10 +2781,11 @@ $("#shopStart").onclick = startShop;
 $("#shopExit").onclick = exitShop;
 $("#shopFinish").onclick = finishShop;
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && $("#sheet").classList.contains("show")) closeSheetPlain();
+  if (event.key !== "Escape") return;
+  if (dismissKeypad) dismissKeypad();
+  else if ($("#sheet").classList.contains("show")) closeSheetPlain();
 });
 
-loadLocal();
 updateEnglishToggle();
 switchTab("list");
 syncBottomBarHeight();
