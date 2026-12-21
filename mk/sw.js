@@ -1,5 +1,5 @@
 const PREFIX = "aldirun-mk-shell-";
-const CACHE_VERSION = PREFIX + "3";
+const CACHE_VERSION = PREFIX + "4";
 const scope = self.registration.scope;
 const index = new URL("index.html", scope).href;
 const shell = [

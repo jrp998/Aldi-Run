@@ -303,16 +303,6 @@ body.sheet-open .bottom{
 .storepick button.on.sW{background:var(--wool);border-color:var(--wool);color:#fff}
 .storepick button.on.sC{background:var(--coles);border-color:var(--coles);color:#fff}
 .segpick button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.qtyrow{display:flex;gap:8px;align-items:center}
-.qtyrow input{flex:1;border:2px solid var(--line);border-radius:12px;padding:11px;font-size:16px;outline:none}
-.qtyrow input:focus{border-color:var(--cyan)}
-.qstep{display:flex;gap:6px;flex-shrink:0}
-.qstep button{width:44px;border:2px solid var(--line);border-radius:12px;font-size:20px;font-weight:900;color:var(--navy)}
-.qchips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.qchips button{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:800;color:var(--ink-soft)}
-.sheetacts{display:flex;gap:10px;margin-top:6px}
-.sheetacts .del{flex:1;background:#FBE9ED;color:var(--red);font-weight:900;border-radius:12px;padding:14px 0;font-size:16px}
-.sheetacts .ok{flex:2;background:var(--navy);color:#fff;font-weight:900;border-radius:12px;padding:14px 0;font-size:16px}
 .rowbtns{display:flex;flex-direction:column;gap:9px}
 .rowbtns button{
   border:2px solid var(--line);border-radius:12px;padding:13px;font-weight:800;font-size:15.5px;text-align:left;background:#fff;
@@ -398,10 +388,6 @@ body.sheet-open .bottom{
 .shopitem .iname{font-size:18px}
 .shopitem.done .iname{text-decoration:line-through;color:var(--ink-soft)}
 .shopitem .skipb{font-size:12px;font-weight:900;color:var(--ink-soft);border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;flex-shrink:0}
-.shopitem .infob{flex-shrink:0;font-size:15px;background:var(--wash);border:1.5px solid var(--line);border-radius:9px;width:38px;height:34px;display:flex;align-items:center;justify-content:center;opacity:.8}
-.shopitem .infob:active{transform:scale(.92)}
-.name-edit{flex:1;min-width:0;font-family:var(--head-font,inherit);font-size:20px;font-weight:800;color:var(--ink);border:1.5px solid transparent;border-radius:10px;padding:6px 8px;margin:-6px 0;background:transparent;transition:border-color .15s,background .15s}
-.name-edit:focus{border-color:var(--line);background:var(--paper);outline:none}
 .shopitem.skipped{background:#F6F8FC}
 .shopitem.skipped .iname{color:var(--ink-soft)}
 .snack{
@@ -458,8 +444,8 @@ body.sheet-open .bottom{
 .key-row .key-action{background:#DBE6F5}
 .aisle-search{padding:8px 12px 0}
 .count{white-space:nowrap}
-.rowedit{min-width:40px;min-height:38px}
-.qtyrow input{min-width:0}
+.rowdelete{flex:none;min-width:44px;min-height:44px;font-size:17px;color:var(--ink-soft);border-radius:10px}
+.rowdelete:active{background:var(--line)}
 .mk-remaining{padding-left:24px;margin-top:8px}
 .speclink-alt{display:block;text-align:center;text-decoration:none}
 #totLeft,#totDone{font-size:16px}
@@ -470,8 +456,6 @@ body.sheet-open .bottom{
 @media(max-width:360px){.addrow{gap:5px}.addrow .go{padding:0 10px}.totrow{padding-inline:10px;gap:5px}.shopbtn{padding-inline:9px}.totcell{font-size:9px}}
 
 .keypad .phone-keyboard{display:block;width:100%;min-height:38px;font-size:13px;font-weight:800;color:var(--navy)}
-.note-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
-.note-heading label{margin:0}
 </style>
 </head>
 <body>
@@ -1373,6 +1357,19 @@ function removeItem(id) {
   const item = liveItems().find(item => item.id === id);
   if (item) { item.deleted = true; item.updatedAt = now(); }
 }
+function deleteWithUndo(item) {
+  if (item.deleted) return;
+  removeItem(item.id);
+  saveState();
+  renderAll();
+  showUndo("Избришано: " + itemLabel(item), () => {
+    item.deleted = false;
+    item.updatedAt = now();
+    saveState();
+    renderAll();
+  });
+  buzz(12);
+}
 function finishAdd(text, entry) {
   const item = addItem(text, entry);
   if (!item) return;
@@ -1547,7 +1544,7 @@ function itemRow(it){
     '<div class="meta">'+
       '<div class="iname">'+rowName(it)+'</div>'+accessories(it)+
     '</div>'+
-    '<button class="rowedit" aria-label="Уреди '+esc(itemLabel(it))+'">✎</button>'+
+    '<button type="button" class="rowdelete" aria-label="Избриши '+esc(itemLabel(it))+'"><span aria-hidden="true">🗑</span></button>'+
     '</div>';
   row.querySelector(".tick").addEventListener("click", e=>{
     e.stopPropagation();
@@ -1555,9 +1552,9 @@ function itemRow(it){
     if(it.checked){ recordPurchase(it.name); buzz(15); }
     saveState(); renderAll();
   });
-  row.querySelector(".swipefg").addEventListener("click", ()=>openItemSheet(it.id));
+  row.querySelector(".rowdelete").addEventListener("click", ()=>deleteWithUndo(it));
   attachRowSwipe(row, {
-    onRemove: ()=>{ const nm = itemLabel(it); removeItem(it.id); saveState(); renderAll(); toast("Избришано: "+nm); buzz(12); },
+    onRemove: ()=>deleteWithUndo(it),
     onTick:   ()=>{ it.checked = !it.checked; it.updatedAt=now();
                     if(it.checked){ recordPurchase(it.name); buzz(15); }
                     saveState(); renderAll(); }
@@ -1783,84 +1780,6 @@ function attachRowSwipe(row, opts){
 })();
 
 
-function openItemSheet(id) {
-  const item = liveItems().find(item => item.id === id);
-  if (!item) return;
-  const name = itemLabel(item);
-  openSheetHtml(
-    '<div class="sheethead"><div class="emo">'+item.emoji+'</div>'+
-      '<input id="shName" class="name-edit" inputmode="none" readonly value="'+esc(name)+'" aria-label="Име на производот" maxlength="100" autocomplete="off">'+
-      '<button class="mk-key-toggle" id="detailPadToggle" type="button" aria-label="Македонска тастатура" aria-controls="detailPad" aria-expanded="false">АБВ</button></div>'+
-    '<div class="keypad" id="detailPad" hidden></div>'+
-    '<div class="field"><div class="note-heading"><label for="shNote">Белешка</label>'+
-      '<button class="mk-key-toggle" id="notePadToggle" type="button" aria-label="Македонска тастатура за белешка" aria-controls="notePad" aria-expanded="false">АБВ</button></div>'+
-      '<textarea id="shNote" maxlength="300" inputmode="none" readonly>'+esc(item.note)+'</textarea>'+
-      '<div id="notePad" class="keypad" hidden></div></div>'+
-    '<div class="field"><label for="shQty">Количина</label>'+
-      '<div class="qtyrow"><div class="qstep"><button id="qMinus" aria-label="Намали ја количината">−</button></div>'+
-        '<input type="text" id="shQty" value="'+esc(item.qty)+'" placeholder="Колку?" maxlength="40" autocomplete="off">'+
-        '<div class="qstep"><button id="qPlus" aria-label="Зголеми ја количината">+</button></div></div>'+
-      '<div class="qchips"><button data-q="">Исчисти</button><button data-q="2×">2×</button><button data-q="3×">3×</button>'+
-        '<button data-q="500 г">500 г</button><button data-q="1 кг">1 кг</button></div></div>'+
-    '<div class="field"><label>Продавница</label><div class="storepick">'+
-      [["A","ALDI"],["W","Woolworths"],["C","Coles"]].map(([code,label]) =>
-        '<button class="s'+code+(item.store===code?" on":"")+'" data-s="'+code+'" lang="en">'+label+'</button>').join("")+
-    '</div></div>'+
-    '<div class="field"><label for="shCat">Оддел</label><select id="shCat">'+CATS.map(cat =>
-      '<option value="'+cat.id+'"'+(cat.id===item.cat?" selected":"")+'>'+cat.e+" "+esc(cat.n)+'</option>').join("")+
-    '</select></div>'+
-    '<div class="sheetacts"><button class="del" id="shDel">Избриши</button><button class="ok" id="shOk">Зачувај</button></div>'+
-    '<button class="ghostact" id="shCancel">Откажи</button>'
-  );
-  const sheet = $("#sheet");
-  const quantity = $("#shQty");
-  bindKeypad($("#shName"), $("#detailPadToggle"), $("#detailPad"));
-  bindKeypad($("#shNote"), $("#notePadToggle"), $("#notePad"));
-  function bump(delta) {
-    const value = quantity.value.trim();
-    const match = value.match(/^(\d+)\s*×?$/);
-    if (match) {
-      const count = Math.max(1,Number(match[1])+delta);
-      quantity.value = count > 1 ? count + "×" : "";
-    } else if (!value && delta > 0) {
-      quantity.value = "2×";
-    }
-  }
-  $("#qPlus").onclick = () => bump(1);
-  $("#qMinus").onclick = () => bump(-1);
-  sheet.querySelectorAll(".qchips button").forEach(button => button.onclick = () => { quantity.value = button.dataset.q; });
-  sheet.querySelectorAll(".storepick button").forEach(button => button.onclick = () => {
-    sheet.querySelector(".storepick .on")?.classList.remove("on");
-    button.classList.add("on");
-  });
-  $("#shDel").onclick = () => {
-    removeItem(id);
-    closeSheetPlain();
-    saveState();
-    renderAll();
-    showUndo("Производот е избришан.", () => { item.deleted=false; saveState(); renderAll(); });
-  };
-  $("#shCancel").onclick = closeSheetPlain;
-  $("#shOk").onclick = () => {
-    const typed = $("#shName").value.trim() || name;
-    if (typed !== name) {
-      const match = findMatch(typed);
-      item.name = match?.name ?? typed;
-      item.product = match?.name ?? null;
-      if (match) item.emoji = match.emoji;
-    }
-    item.note = $("#shNote").value.trim();
-    item.qty = quantity.value.trim();
-    item.cat = $("#shCat").value;
-    item.store = sheet.querySelector(".storepick .on").dataset.s;
-    item.updatedAt = now();
-    touchMem(item.name, {cat:item.cat,store:item.store});
-    closeSheetPlain();
-    saveState();
-    renderAll();
-  };
-}
-
 function finishShop() {
   const session = state.session;
   if (!session) return;
@@ -1981,7 +1900,6 @@ function renderShop(){
         '<div class="swipefg">'+
         '<button class="bigtick" aria-label="Стави во количка" aria-pressed="'+it.checked+'">'+(it.checked?"\u2713":"")+'</button>'+
         '<div class="meta"><div class="iname">'+rowName(it)+'</div>'+accessories(it)+'</div>'+
-        '<button class="infob" aria-label="Уреди производ">\u{1F441}</button>'+
         (!it.checked?'<button class="skipb">'+(it.skipped?"Врати":"Прескокни")+'</button>':"")+
         '</div>';
       row.querySelector(".bigtick").onclick = ()=>{
@@ -1996,7 +1914,7 @@ function renderShop(){
         saveState(); renderShop();
       };
       attachRowSwipe(row, {
-        onRemove: ()=>{ const nm = itemLabel(it); removeItem(it.id); saveState(); renderShop(); toast("Избришано: "+nm); buzz(12); },
+        onRemove: ()=>deleteWithUndo(it),
         onTick:   ()=>{ if(!it.checked){
                           it.checked = true; it.skipped=false; it.updatedAt=now();
                           recordPurchase(it.name); buzz(18);
@@ -2005,8 +1923,6 @@ function renderShop(){
                         } else { it.checked = false; it.updatedAt=now(); }
                         saveState(); renderShop(); }
       });
-      const eye = row.querySelector(".infob");
-      if(eye) eye.addEventListener("click", e=>{ e.stopPropagation(); openItemSheet(it.id); });
       const sk = row.querySelector(".skipb");
       if(sk) sk.onclick = ()=>{ it.skipped=!it.skipped; it.updatedAt=now(); saveState(); renderShop(); };
       box.appendChild(row);
