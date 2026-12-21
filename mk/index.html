@@ -645,7 +645,7 @@ body.sheet-open .bottom{
 <div id="pageList" role="tabpanel" aria-labelledby="tabList">
   <div class="addbar">
     <div class="addrow">
-      <input id="addInput" type="text" aria-label="Додај производ" placeholder="Пр. млеко" maxlength="100" autocapitalize="none" autocomplete="off" enterkeyhint="done">
+      <input id="addInput" type="text" aria-label="Додај производ" placeholder="Пр. млеко" maxlength="100" autocapitalize="none" inputmode="none" readonly autocomplete="off" enterkeyhint="done">
       <button class="mk-key-toggle" id="listPadToggle" aria-label="Македонска тастатура" aria-controls="listPad" aria-expanded="false">АБВ</button>
       <button class="go" id="addBtn">Додај</button>
     </div>
@@ -658,7 +658,7 @@ body.sheet-open .bottom{
 
 <div id="pageAisles" role="tabpanel" aria-labelledby="tabAisles" hidden>
   <div class="aisle-search"><div class="addrow">
-    <input id="aisleInput" type="text" aria-label="Најди производ" placeholder="Најди производ" maxlength="100" autocomplete="off">
+    <input id="aisleInput" type="text" inputmode="none" readonly aria-label="Најди производ" placeholder="Најди производ" maxlength="100" autocomplete="off">
     <button class="mk-key-toggle" id="aislePadToggle" aria-label="Македонска тастатура" aria-controls="aislePad" aria-expanded="false">АБВ</button>
   </div><div class="keypad" id="aislePad" hidden></div></div>
   <div class="vaisle-hint">Допри производ на полица за да го ставиш во списокот.</div>
@@ -1789,12 +1789,12 @@ function openItemSheet(id) {
   const name = itemLabel(item);
   openSheetHtml(
     '<div class="sheethead"><div class="emo">'+item.emoji+'</div>'+
-      '<input id="shName" class="name-edit" value="'+esc(name)+'" aria-label="Име на производот" maxlength="100" autocomplete="off">'+
+      '<input id="shName" class="name-edit" inputmode="none" readonly value="'+esc(name)+'" aria-label="Име на производот" maxlength="100" autocomplete="off">'+
       '<button class="mk-key-toggle" id="detailPadToggle" type="button" aria-label="Македонска тастатура" aria-controls="detailPad" aria-expanded="false">АБВ</button></div>'+
     '<div class="keypad" id="detailPad" hidden></div>'+
     '<div class="field"><div class="note-heading"><label for="shNote">Белешка</label>'+
       '<button class="mk-key-toggle" id="notePadToggle" type="button" aria-label="Македонска тастатура за белешка" aria-controls="notePad" aria-expanded="false">АБВ</button></div>'+
-      '<textarea id="shNote" maxlength="300">'+esc(item.note)+'</textarea>'+
+      '<textarea id="shNote" maxlength="300" inputmode="none" readonly>'+esc(item.note)+'</textarea>'+
       '<div id="notePad" class="keypad" hidden></div></div>'+
     '<div class="field"><label for="shQty">Количина</label>'+
       '<div class="qtyrow"><div class="qstep"><button id="qMinus" aria-label="Намали ја количината">−</button></div>'+
@@ -2619,26 +2619,27 @@ function toast(msg){
 }
 
 
-const androidDevice = navigator.userAgentData?.platform === "Android" || /Android/i.test(navigator.userAgent || "");
-const useDefaultKeypad = () => androidDevice && !prefs.usePhoneKeyboard;
+const touchKeyboardDevice = navigator.maxTouchPoints > 0 ||
+  globalThis.matchMedia?.("(any-pointer: coarse)")?.matches ||
+  navigator.userAgentData?.platform === "Android" ||
+  /Android/i.test(navigator.userAgent || "");
 let dismissKeypad = null;
-
-function updateKeyboardHints() {
-  for (const field of document.querySelectorAll("[data-mk-input]")) {
-    field.inputMode = useDefaultKeypad() ? "none" : "text";
-  }
-}
 
 function bindKeypad(field, toggle, pad) {
   const letters = ["љ њ е р т ѕ у и о п ш", "а с д ф г х ј к л ч ќ", "з џ ц в б н м ѓ ж"];
   const symbols = ["1 2 3 4 5 6 7 8 9 0", ", . - / + × % ( )"];
   let upper = false;
   let numbers = false;
+  let touchInput = touchKeyboardDevice;
+  let phoneEditing = false;
   let cursorStart = field.value.length;
   let cursorEnd = cursorStart;
   field.lang = "mk";
-  field.setAttribute("data-mk-input","");
-  field.inputMode = useDefaultKeypad() ? "none" : "text";
+  function prepareBuiltInField() {
+    field.inputMode = "none";
+    field.readOnly = Boolean(touchInput);
+  }
+  prepareBuiltInField();
 
   function draw() {
     pad.innerHTML = (numbers ? symbols : letters).map(row => {
@@ -2662,7 +2663,7 @@ function bindKeypad(field, toggle, pad) {
   function close() {
     pad.hidden = true;
     if (dismissKeypad === close) dismissKeypad = null;
-    field.inputMode = useDefaultKeypad() ? "none" : "text";
+    prepareBuiltInField();
     toggle.setAttribute("aria-expanded","false");
     if (document.activeElement === field) field.blur();
   }
@@ -2670,7 +2671,7 @@ function bindKeypad(field, toggle, pad) {
   function open() {
     if (!pad.hidden) return;
     dismissKeypad?.();
-    field.inputMode = "none";
+    prepareBuiltInField();
     pad.hidden = false;
     toggle.setAttribute("aria-expanded","true");
     dismissKeypad = close;
@@ -2689,22 +2690,33 @@ function bindKeypad(field, toggle, pad) {
   for (const event of ["focus","blur","select","click","keyup","input"]) {
     field.addEventListener(event, rememberSelection);
   }
+  // Guard the field before it receives touch focus, including in webviews
+  // that ignore inputmode or report a desktop user agent.
+  field.addEventListener("pointerdown", event => {
+    if (phoneEditing) return;
+    if (event.pointerType === "touch" || event.pointerType === "pen") {
+      touchInput = true;
+      prepareBuiltInField();
+    }
+  }, {capture:true});
+
   function openByDefault() {
-    if (useDefaultKeypad()) open();
+    if (!phoneEditing) open();
   }
   field.addEventListener("focus",openByDefault);
   field.addEventListener("click",openByDefault);
+  field.addEventListener("blur", () => {
+    if (!phoneEditing) return;
+    phoneEditing = false;
+    prepareBuiltInField();
+  });
 
   toggle.addEventListener("click", () => {
     if (!pad.hidden) {
       close();
       return;
     }
-    if (prefs.usePhoneKeyboard) {
-      prefs.usePhoneKeyboard = false;
-      savePrefs();
-      updateKeyboardHints();
-    }
+
     if (document.activeElement === field) field.blur();
     open();
   });
@@ -2721,10 +2733,10 @@ function bindKeypad(field, toggle, pad) {
       return;
     }
     if (key === "phone") {
-      prefs.usePhoneKeyboard = true;
-      savePrefs();
       close();
-      updateKeyboardHints();
+      phoneEditing = true;
+      field.readOnly = false;
+      field.inputMode = "text";
       field.focus({preventScroll:true});
       return;
     }
