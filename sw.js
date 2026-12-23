@@ -1,5 +1,5 @@
 /* Aldi Run service worker — bump CACHE_VERSION whenever index.html changes */
-const CACHE_VERSION = "aldirun-v23";
+const CACHE_VERSION = "aldirun-v24";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -19,7 +19,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith("aldirun-v") && k !== CACHE_VERSION).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
